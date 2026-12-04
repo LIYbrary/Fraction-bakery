@@ -125,7 +125,8 @@ header{flex-wrap:wrap}.links{display:flex;gap:6px;flex-wrap:wrap}
  box-shadow:0 10px 0 rgba(0,0,0,.2);transition:transform .15s}
 .door:hover,.door:focus-visible{transform:translateY(-4px) rotate(-.6deg)}
 .door.fr{background:linear-gradient(150deg,#ff7a59,#d93a3a)}.door.de{background:linear-gradient(150deg,#3cc9a0,#1f8f86)}.door.bk{background:linear-gradient(150deg,#b07cf0,#6a3fc0)}
-.custw{display:flex;align-items:center;gap:10px;width:100%;justify-content:center}.custw .bubble{margin:0;font-size:18px;max-width:420px}#cust{flex:none}#cust svg{display:block}
+.custw{display:flex;align-items:center;gap:10px;width:100%;justify-content:center}.cname{font-size:18px;text-align:center;margin-top:4px}.cname span{color:var(--soft);font-size:15px;text-transform:uppercase;letter-spacing:.06em}
+.custw{flex-direction:column}.custw .bubble{margin:0;font-size:18px;max-width:420px}#cust{flex:none}#cust svg{display:block}
 .recipe{padding:12px 18px;border-style:dashed;font-size:18px;text-align:center;background:var(--empty)}
 .bill{border-collapse:collapse;font-size:20px;min-width:260px}.bill td{padding:6px 10px;border-bottom:2px dashed var(--line)}.bill td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .oops{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 auto 8px;max-width:520px;font-size:17px;color:var(--ink);text-align:left}.oops svg{flex:none;width:84px;height:auto}
@@ -460,7 +461,19 @@ const T=[
   return{q:'Ring up the order. What is the total?',vis:custBox(c,`I'd like ${items.map(x=>`a ${x[0]}`).join(' and ')}, please.`)+`<table class="bill">${items.map(x=>`<tr><td>${x[0]}</td><td>$${(x[1]/100).toFixed(2)}</td></tr>`).join('')}<tr><td><b>Total</b></td><td>$ <input class="n" id="in" inputmode="decimal" aria-label="total in dollars" style="width:120px;font-size:22px"></td></tr></table>`,cust:c,inline:true,num:true,ans:(tot/100).toFixed(2),why:placeWhy,hint:`Add the cents: ${items.map(x=>x[1]).join(' + ')} = ${tot} cents.`}}},
 {id:'ordChange',name:'Giving change',learn:'Change is what the customer paid <b>minus</b> the price. Count up from the price to what they paid.',
  gen(){const c=cust(),price=R(10,190)*5,paid=price<500?pick([500,1000].filter(x=>x>price)):1000;
-  return{q:'How much change do you give back?',vis:custBox(c,`That's $${(price/100).toFixed(2)}? Here's $${(paid/100).toFixed(2)}.`)+`<div class="big">$${(paid/100).toFixed(2)} − $${(price/100).toFixed(2)} = $</div>`,cust:c,input:true,num:true,ans:((paid-price)/100).toFixed(2),why:placeWhy,hint:`Count up from $${(price/100).toFixed(2)} to $${(paid/100).toFixed(2)}.`}}}
+  return{q:'How much change do you give back?',vis:custBox(c,`That's $${(price/100).toFixed(2)}? Here's $${(paid/100).toFixed(2)}.`)+`<div class="big">$${(paid/100).toFixed(2)} − $${(price/100).toFixed(2)} = $</div>`,cust:c,input:true,num:true,ans:((paid-price)/100).toFixed(2),why:placeWhy,hint:`Count up from $${(price/100).toFixed(2)} to $${(paid/100).toFixed(2)}.`}}},
+{id:'wpFrac',name:'Story: part of a whole',learn:'Read the story, find the whole, then multiply by the fraction. "Of" means times: 3/8 of 24 = 24 ÷ 8 × 3 = 9.',
+ gen(){const c=cust(),who=c.name,b=pick([2,3,4,5,6,8]),a=R(1,b-1),k=R(2,6),tot=b*k,item=pick(['cookies','muffins','cupcakes','rolls']),give=pick(['gives away','sells','packs into bags']);
+  return{q:`${who} has ${tot} ${item}. ${who} ${give} ${F(a,b)} of them. How many ${item} is that?`,vis:custCard(c),cust:c,input:true,num:true,ans:String(a*k),hint:`Split ${tot} into ${b} equal groups: each group has ${k}. Then take ${a} groups.`}}},
+{id:'wpFracLeft',name:'Story: what is left?',learn:'Add the parts that were taken, then take that from the whole. Use the same bottom number for all the parts.',
+ gen(){const c=cust(),who=c.name,d=pick([4,6,8,12]),a=R(1,d-2),b=R(1,d-1-a),n=d-a-b,g=gcd(n,d);
+  return{q:`A cake is cut into ${d} equal slices. ${who} eats ${F(a,d)} of the cake and a friend eats ${F(b,d)}. What fraction of the cake is left?`,vis:custCard(c)+`<div class="big row">${fbox()}</div>`,cust:c,inline:true,fracAns:[n,d],ans:`${n/g}/${d/g}`,show:`${n/g}/${d/g}`,hint:`Taken: ${a} + ${b} = ${a+b} slices. Left: ${d} − ${a+b}.`}}},
+{id:'wpMoney',name:'Story: shopping change',learn:'Find the total cost first, then find the change: paid − total. Keep two decimal places.',
+ gen(){const c=cust(),p1=R(5,40)*5,p2=R(5,40)*5,q=R(1,3),cost=p1*q+p2,paid=pick([1000,2000,500].filter(x=>x>cost))||1000,who=c.name;
+  return{q:`${who} buys ${q} ${q>1?'muffins':'muffin'} at $${(p1/100).toFixed(2)} each and a juice for $${(p2/100).toFixed(2)}. ${who} pays with $${(paid/100).toFixed(2)}. How much change?`,vis:custCard(c),cust:c,input:true,num:true,ans:((paid-cost)/100).toFixed(2),why:placeWhy,hint:`First find the total: ${q} × $${(p1/100).toFixed(2)} + $${(p2/100).toFixed(2)}.`}}},
+{id:'wpDec',name:'Story: tenths and hundredths',learn:'Decimals in stories: a length of 2.5 m plus 1.75 m is 4.25 m. Line up the points before you add.',
+ gen(){const c=cust(),who=c.name,x=R(15,60)/10,y=R(5,40)/100,tot=(x+y).toFixed(2);
+  return{q:`${who} walks ${x.toFixed(1)} km on Monday and ${y.toFixed(2)} km on Tuesday. How far in total?`,vis:custCard(c),cust:c,input:true,num:true,ans:tot,why:placeWhy,hint:`Write them one above the other with the points lined up, then add.`}}}
 ];
 const CUSTS=[['Bea','bear','#c98a4b',0],['Pip','bunny','#f3d6e4',0],['Rusty','fox','#ff8a3d',0],['Coco','cat','#9aa0a6',90],['Ollie','owl','#8a6bbe',50]];
 const totCookies=()=>T.reduce((a,t)=>a+((S[t.id]||{}).r||0),0);
@@ -469,6 +482,7 @@ function custSvg(c,m){const ear={bear:'<circle cx="26" cy="22" r="11"/><circle c
  const mouth=m==='happy'?'<path d="M40 66q10 10 20 0" fill="none" stroke="#3a1f17" stroke-width="3.5" stroke-linecap="round"/>':m==='frown'?'<path d="M40 70q10 -9 20 0" fill="none" stroke="#3a1f17" stroke-width="3.5" stroke-linecap="round"/>':'<path d="M42 67h16" stroke="#3a1f17" stroke-width="3.5" stroke-linecap="round"/>';
  const brow=m==='frown'?'<path d="M30 40l10 4M70 40l-10 4" stroke="#3a1f17" stroke-width="3" stroke-linecap="round"/>':'';
  return `<svg viewBox="0 0 100 100" width="84" height="84" role="img" aria-label="${c.name} the ${c.kind}, looking ${m==='happy'?'happy':m==='frown'?'puzzled':'hopeful'}"><g fill="${c.col}" stroke="#3a1f17" stroke-width="3">${ear}<circle cx="50" cy="54" r="36"/></g>${c.kind==='owl'?'<circle cx="38" cy="50" r="11" fill="#fff"/><circle cx="62" cy="50" r="11" fill="#fff"/>':''}<circle cx="38" cy="50" r="4.5" fill="#3a1f17"/><circle cx="62" cy="50" r="4.5" fill="#3a1f17"/>${brow}<ellipse cx="50" cy="${c.kind==='owl'?60:58}" rx="${c.kind==='owl'?4:5}" ry="4" fill="${c.kind==='owl'?'#ffb547':'#3a1f17'}"/>${mouth}<circle cx="28" cy="64" r="5" fill="#ff9a8a" opacity=".6"/><circle cx="72" cy="64" r="5" fill="#ff9a8a" opacity=".6"/></svg>`}
+function custCard(c){return `<div class="custw"><div id="cust">${custSvg(c,'wait')}</div><div class="cname"><span>Customer</span> <b>${c.name}</b></div></div>`}
 function custBox(c,t){return `<div class="custw"><div id="cust">${custSvg(c,'wait')}</div><div class="bubble cb"><b>${c.name}:</b> <span id="custSay">${t}</span></div></div>`}
 function fbox(){return F('<input class="n small" id="in" inputmode="numeric" aria-label="numerator">','<input class="n small" id="in2" inputmode="numeric" aria-label="denominator">')}
 function ubar(ws){const tot=ws.reduce((a,b)=>a+b,0);let x=3,s='<svg width="320" height="62" viewBox="0 0 320 62" role="img" aria-label="bar cut into '+ws.length+' pieces'+(Math.max(...ws)==Math.min(...ws)?' of equal size':' of different sizes')+', the first piece shaded">';
@@ -487,11 +501,11 @@ const drawSlots=()=>{document.getElementById('slots').innerHTML=ordSel.length?or
  document.querySelectorAll('#pool .opt').forEach(b=>b.disabled=ordSel.includes(+b.dataset.o))};
 
 const nav=document.getElementById('nav'),stage=document.getElementById('stage');
-const G=[['Fractions',['name','build','fair','wholes','bigpiece','set','whole','equiv','simplify','compare','bench','estimate','oddone','orderF','fline','fline2','add','addwrong','makewhole','multw','mixed','mixconv','addunlike','multfrac','divfrac','cutpie','jugF']],['Decimals',['todec','common','match','line','place','zeros','expand','cmpdec','traps','orderD','between','round','setup','dadd','dmake1','times10','money','truth','decmul','decdiv','jugD']],['Bakery',['ordCake','ordShare','ordScoop','ordScale','ordTill','ordChange']]];
+const G=[['Fractions',['name','build','fair','wholes','bigpiece','set','whole','equiv','simplify','compare','bench','estimate','oddone','orderF','fline','fline2','add','addwrong','makewhole','multw','mixed','mixconv','addunlike','multfrac','divfrac','cutpie','jugF']],['Decimals',['todec','common','match','line','place','zeros','expand','cmpdec','traps','orderD','between','round','setup','dadd','dmake1','times10','money','truth','decmul','decdiv','jugD']],['Bakery',['ordCake','ordShare','ordScoop','ordScale','ordTill','ordChange','wpFrac','wpFracLeft','wpMoney','wpDec']]];
 let RS={};try{RS=JSON.parse(localStorage.getItem(K+'r'))||{}}catch(e){}
 const GL={name:'¾',build:'◔',set:'●●',whole:'?',equiv:'=',simplify:'÷',compare:'<>',bench:'½',oddone:'≠',orderF:'1·2·3',fline:'⟷',add:'+',makewhole:'1',multw:'×',mixed:'2¾',
  todec:'.3',common:'.25',line:'0.5',place:'.07',expand:'4.36',cmpdec:'>',orderD:'↑',between:'.35',round:'≈',dadd:'+.1',dmake1:'=1',times10:'×10',money:'$',truth:'✓✗',fair:'▭▭',wholes:'○◯',bigpiece:'⅓⅛',fline2:'0·1·2',addwrong:'+?',estimate:'≈2',traps:'.5 .45',zeros:'.4 .40',match:'¼=.25',setup:'.|.',mixconv:'2¾⇄11/4',addunlike:'½+⅓',multfrac:'⅔×¾',divfrac:'3÷¼',decmul:'.3×.4',decdiv:'4.8÷4'};
-GL.cutpie='✂◔';GL.ordCake='¾🎂'.slice(0,1)+'◕';GL.ordShare='3÷4';GL.ordScoop='⅓×2';GL.ordScale='×2 ½';GL.ordTill='$+';GL.ordChange='$−';GL.jugF='⅔▯';GL.jugD='0.6L';
+GL.cutpie='✂◔';GL.wpFrac='📖';GL.wpFracLeft='✂︎';GL.wpMoney='🛒';GL.wpDec='0.7';GL.ordCake='¾🎂'.slice(0,1)+'◕';GL.ordShare='3÷4';GL.ordScoop='⅓×2';GL.ordScale='×2 ½';GL.ordTill='$+';GL.ordChange='$−';GL.jugF='⅔▯';GL.jugD='0.6L';
 const ADV=new Set(['addunlike','multfrac','divfrac','decmul','decdiv']);
 const NEW=new Set(['fair','wholes','bigpiece','fline2','addwrong','estimate','traps','zeros','match','setup']);
 let grp='fractions';
@@ -524,7 +538,8 @@ const SG={fractions:[
  bakery:[
  ['Cakes to order','Uses: What is a fraction? · Grades 3–4',['ordCake','ordShare'],'What is a fraction? (in Fractions)'],
  ['Recipes','Uses: Same size, different names; Multiply and divide · Grades 4–6',['ordScoop','ordScale'],'Same size, different names (in Fractions)'],
- ['The till','Uses: Decimals add and subtract · Grades 4–5',['ordTill','ordChange'],'Fractions, decimals and money (in Decimals)']]};
+ ['The till','Uses: Decimals add and subtract · Grades 4–5',['ordTill','ordChange'],'Fractions, decimals and money (in Decimals)'],
+ ['Customer stories','Word problems with customers · Grades 3–5',['wpFrac','wpFracLeft','wpMoney','wpDec'],'Any skill group above']]};
 const PATH={bakery:['ordCake','ordShare','ordScoop','ordTill','ordScale','ordChange'],fractions:['name','build','equiv','compare','add','mixconv','multw'],decimals:['todec','place','common','cmpdec','dadd','times10']};
 function drawNav(){const ids=G.find(g=>g[0].toLowerCase()===grp)[1];let ci=0;
  const tile=(id,i)=>{const t=T.find(x=>x.id===id),s=S[id]||{r:0,a:0};return`<button class="tile c${i%6}" data-t="${id}"><span class="g">${GL[id]}</span><span><b>${t.name}</b><br>${pbar(pctOf(id))}<small>${pctOf(id)>=100?'Complete! ★':s.a?`${pctOf(id)}% · Lv ${s.lv||1}`:ADV.has(id)?'Grades 5–6':NEW.has(id)?'Tricky one!':'New!'}${s.a&&pctOf(id)<100?` · ${left(id)} to go`:''}</small></span></button>`};
@@ -649,7 +664,7 @@ function ding(){if(muted)return;try{AC=AC||new (window.AudioContext||window.webk
 }catch(e){}}
 const sb=document.getElementById('sound');const drawSb=()=>{sb.textContent=muted?'Sound off':'Sound on';sb.setAttribute('aria-pressed',String(!muted))};drawSb();
 sb.addEventListener('click',()=>{muted=!muted;try{localStorage.setItem(K+'m',muted?'1':'0')}catch(e){}drawSb();if(!muted)ding()});
-function feedback(ok,msg){if(P&&P.cust&&document.getElementById('cust')){document.getElementById('cust').innerHTML=custSvg(P.cust,ok?'happy':'frown');document.getElementById('custSay').innerHTML=ok?pick(['Thank you! It looks delicious!','Perfect! You\'re the best baker in town!','Yum! Just what I wanted!']):pick(['Hmm, that\'s not quite what I asked for.','Ooh, close! Could you try again?'])}
+function feedback(ok,msg){if(P&&P.cust&&document.getElementById('cust')){document.getElementById('cust').innerHTML=custSvg(P.cust,ok?'happy':'frown');const cs=document.getElementById('custSay');if(cs)cs.innerHTML=ok?pick(['Thank you! It looks delicious!','Perfect! You\'re the best baker in town!','Yum! Just what I wanted!']):pick(['Hmm, that\'s not quite what I asked for.','Ooh, close! Could you try again?'])}
  if(lvMsg){say('sayP',lvMsg,ok?'wow':'happy');lvMsg='';const fb=document.getElementById('fb');fb.className=ok?'ok pop':'no pop';fb.innerHTML=msg;return}
  if(document.getElementById('sayP'))say('sayP',ok?pick(['Delicious!','Chef\'s kiss!','Bravo!','Yummy work!']):pick(['Hmm, let\'s think…','Almost! Check the hint.','Try another way!']),ok?'wow':'think');const fb=document.getElementById('fb');fb.className=ok?'ok pop':'no pop';fb.innerHTML=msg;void fb.offsetWidth}
 const LVN=['','Apprentice','Baker','Master Chef'],LVD=['','smaller, friendlier numbers','bigger numbers and more pieces','the biggest numbers and trickiest problems'];
