@@ -11,7 +11,7 @@ Fraction Bakery: Math Practice
 
 ## Short description (Play: 80 max)
 ```
-Fractions and decimals practice for grades 3-5, with pies, cakes and coins.
+Fractions and decimals practice for grades 3-6, with pies, cakes and coins.
 ```
 (75/80)
 
@@ -19,27 +19,28 @@ Fractions and decimals practice for grades 3-5, with pies, cakes and coins.
 ```
 Fraction Bakery turns fractions and decimals into a trip to a friendly bakery. Chef Pip cheers kids on as they slice pies, share cakes and count coins. It's free, with no ads, no accounts and no in-app purchases, and it works offline.
 
-Made for grades 3 to 5, with 40 practice stations:
+Made for grades 3 to 6, with 45 practice stations:
 
 Fractions
 • Name and shade fractions on pies and bars
 • Fractions of a group, and finding the whole
 • Equivalent fractions and simplest form
 • Comparing and ordering fractions, and fractions on a number line (including past 1)
-• Adding and subtracting with like denominators, and making a whole
-• Multiplying a fraction by a whole number
+• Adding and subtracting with like and unlike denominators, and making a whole
+• Multiplying fractions, by whole numbers and by other fractions
+• Dividing fractions: how many quarters fit in 3, sharing a fraction, and fraction ÷ fraction
 • Mixed numbers and improper fractions, both ways
 
 Decimals
 • Tenths and hundredths, as fractions and as decimals
 • Place value, expanded form and rounding
 • Comparing and ordering decimals, and decimals on a number line
-• Adding and subtracting decimals, and multiplying and dividing by 10 and 100
+• Adding, subtracting, multiplying and dividing decimals, including by 10 and 100
 • Money: counting coins in dollars and cents
 
 Tricky-one stations target the mistakes kids make most, such as thinking 0.45 is bigger than 0.5, adding the bottom numbers of fractions, or calling unequal pieces "fourths".
 
-Problems are made fresh every time, and recent problems aren't repeated. Every station starts with a short tip, offers a hint after a wrong answer, and shows the answer after a second try. Right answers fill a cookie jar and play a cheerful chime (which can be turned off). Progress is saved on the device.
+Each station adapts to your child: three right answers in a row move up a level (Apprentice, Baker, Master Chef) with harder numbers, and two misses in a row step back down. Problems are made fresh every time, and recent problems aren't repeated. Every station starts with a short tip, offers a hint after a wrong answer, and shows the answer after a second try. Right answers fill a cookie jar and play a cheerful chime (which can be turned off). Progress is saved on the device.
 
 Good for homework practice, summer review, homeschool and classroom centers.
 

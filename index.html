@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fraction Bakery</title>
-<meta name="description" content="Free fraction and decimal practice for grades 3 to 5. Slice pies, share cakes and count coins with Chef Pip in 40 practice stations. No ads, no accounts, works offline.">
+<meta name="description" content="Free fraction and decimal practice for grades 3 to 6. Slice pies, share cakes and count coins with Chef Pip in 45 practice stations. No ads, no accounts, works offline.">
 <meta name="theme-color" content="#d93a3a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
@@ -13,10 +13,10 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LIYbrary">
 <meta property="og:title" content="Fraction Bakery: fractions and decimals practice">
-<meta property="og:description" content="Free fraction and decimal practice for grades 3 to 5, with Chef Pip.">
+<meta property="og:description" content="Free fraction and decimal practice for grades 3 to 6, with Chef Pip.">
 <meta property="og:url" content="https://liybrary.github.io/Fraction-bakery/">
 <meta property="og:image" content="https://liybrary.github.io/Fraction-bakery/icons/icon-512.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Fraction Bakery","url":"https://liybrary.github.io/Fraction-bakery/","description":"Free fraction and decimal practice for grades 3 to 5.","educationalLevel":"Grades 3-5","teaches":["Fractions","Decimals","Equivalent fractions","Mixed numbers","Decimal place value"],"isAccessibleForFree":true,"inLanguage":"en","isPartOf":{"@type":"WebSite","name":"LIYbrary","url":"https://liybrary.github.io/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Fraction Bakery","url":"https://liybrary.github.io/Fraction-bakery/","description":"Free fraction and decimal practice for grades 3 to 6.","educationalLevel":"Grades 3-6","teaches":["Fractions","Decimals","Equivalent fractions","Mixed numbers","Decimal place value"],"isAccessibleForFree":true,"inLanguage":"en","isPartOf":{"@type":"WebSite","name":"LIYbrary","url":"https://liybrary.github.io/"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -45,6 +45,9 @@ nav button.on{background:var(--butter);border-color:var(--butter);color:#3a1f17;
 nav .st{font-size:13px;color:var(--soft)}nav button.on .st{color:#5b3a2a}
 main{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:20px;padding:18px max(5vw,16px) 40px;max-width:1240px;margin:auto}
 .card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,30px)}
+.lvl{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:16px;margin-bottom:12px}
+.lvl small{color:var(--soft);font-size:14px}.lvl b{color:var(--redd)}
+.dots{display:inline-flex;gap:4px}.dots i{width:14px;height:14px;border-radius:50%;background:var(--empty);border:2px solid var(--fill)}.dots i.on{background:var(--fill)}
 .learn{background:var(--empty);border-radius:14px;padding:10px 14px;color:var(--soft);font-size:15px;margin-bottom:16px}
 .learn b{color:var(--ink)}
 .q{font-size:clamp(22px,3.2vw,30px);font-weight:600;line-height:1.2;margin:0 0 14px}
@@ -359,7 +362,28 @@ const T=[
   const p=d<=8&&w<=3?`<div class="row">${Array(w).fill(pie(d,d,70)).join('')}${pie(n,d,70)}</div>`:'';
   if(Math.random()<.5)return{q:'Write the mixed number as an improper fraction.',vis:`${p}<div class="big">${w}${F(n,d)} = ${F(box('in','numerator'),d)}</div>`,inline:true,ans:String(N),show:`${N}/${d}`,hint:`${w} × ${d} = ${w*d}. Then add ${n}.`};
   return{q:'Write the improper fraction as a mixed number.',vis:`${p}<div class="big">${F(N,d)} = ${box('in','whole number')}${F(box('in2','numerator'),d)}</div>`,inline:true,ans:String(w),ans2:String(n),show:`${w} ${n}/${d}`,hint:`How many ${d}s fit in ${N}? ${N} ÷ ${d} = ${w}, with ${n} left over.`}}}
+,
+{id:'addunlike',name:'Unlike bottoms',learn:'Different bottoms? Find a <b>common bottom</b> first. 1/2 + 1/3 → 3/6 + 2/6 = <b>5/6</b>. Any equal answer counts.',
+ gen(){let b,d;do{b=R(2,10);d=R(2,10)}while(b==d);let a=R(1,b-1),c=R(1,d-1);const add=Math.random()<.55||a/b==c/d;if(!add&&a/b<c/d){[a,b,c,d]=[c,d,a,b]}
+  const n=add?a*d+c*b:a*d-c*b,den=b*d,g=gcd(n,den),l=b*d/gcd(b,d);
+  return{q:`${add?'Add':'Subtract'} the fractions.`,vis:`<div class="big row">${F(a,b)} ${add?'+':'−'} ${F(c,d)} = ${fbox()}</div><div class="row">${bar(a,b,220,34)}${bar(c,d,220,34)}</div>`,inline:true,fracAns:[n,den],ans:`${n/g}/${den/g}`,show:`${n/g}/${den/g}`,hint:`Change both to ${l}ths: ${a}/${b} = ${a*l/b}/${l} and ${c}/${d} = ${c*l/d}/${l}.`}}},
+{id:'multfrac',name:'Fraction × fraction',learn:'Multiply the <b>tops</b>, multiply the <b>bottoms</b>. 2/3 × 3/4 = 6/12 = ½. "Of" means times: ½ of ¾ = 3/8.',
+ gen(){const b=R(2,9),d=R(2,9),a=R(1,b-1),c=R(1,d-1),n=a*c,den=b*d,g=gcd(n,den);const word=Math.random()<.35;
+  return{q:word?`What is ${F(a,b)} of ${F(c,d)} of a cake?`:'Multiply.',vis:`<div class="big row">${F(a,b)} × ${F(c,d)} = ${fbox()}</div>`,inline:true,fracAns:[n,den],ans:`${n/g}/${den/g}`,show:`${n/g}/${den/g}`,hint:`${a} × ${c} = ${n} and ${b} × ${d} = ${den}.`}}},
+{id:'divfrac',name:'Dividing fractions',learn:'3 ÷ ¼ asks "how many quarters fit in 3?" (12). To divide by a fraction, <b>flip it and multiply</b>: ½ ÷ ¾ = ½ × 4/3 = 4/6.',
+ gen(){const k=R(0,2);
+  if(k==0){const w=R(2,8),d=R(2,6);return{q:`How many ${F(1,d)} pieces fit in ${w} whole cakes?`,vis:`<div class="row">${Array(Math.min(w,4)).fill(pie(d,d,60)).join('')}${w>4?'…':''}</div><div class="big">${w} ÷ ${F(1,d)} =</div>`,input:true,num:true,ans:String(w*d),hint:`Each cake has ${d} pieces. ${w} cakes × ${d}.`}}
+  if(k==1){const d=R(2,6),w=R(2,5),g=1;return{q:`Share ${F(1,d)} of a pie equally between ${w} friends. How much does each get?`,vis:`${pie(1,d,110)}<div class="big row">${F(1,d)} ÷ ${w} = ${fbox()}</div>`,inline:true,fracAns:[1,d*w],ans:`1/${d*w}`,show:`1/${d*w}`,hint:`Cut ${F(1,d)} into ${w} parts: the bottom becomes ${d} × ${w}.`}}
+  const b=R(2,9),d=R(2,9),a=R(1,b-1),c=R(1,d-1),n=a*d,den=b*c,g=gcd(n,den);
+  return{q:'Divide.',vis:`<div class="big row">${F(a,b)} ÷ ${F(c,d)} = ${fbox()}</div>`,inline:true,fracAns:[n,den],ans:`${n/g}/${den/g}`,show:`${n/g}/${den/g}`,hint:`Flip ${c}/${d} to ${d}/${c}, then multiply: ${a}/${b} × ${d}/${c}.`}}},
+{id:'decmul',name:'Multiply decimals',learn:'Multiply as if there were no points, then count the decimal places: 0.3 × 0.4 → 3 × 4 = 12, two places → <b>0.12</b>.',
+ gen(){let x,y,px,py;if(Math.random()<.5){x=R(1,9);px=1;y=R(1,9);py=1}else{x=R(11,99);px=1;y=R(2,9);py=0}
+  const a=x/10**px,b=y/10**py;return{q:'Multiply.',vis:`<div class="big">${f4(a)} × ${f4(b)} =</div>`,input:true,num:true,ans:f4(x*y/10**(px+py)),hint:`${x} × ${y} = ${x*y}. Then put back ${px+py} decimal place${px+py>1?'s':''}.`}}},
+{id:'decdiv',name:'Divide decimals',learn:'Divide like whole numbers and keep the point in the same place: 4.8 ÷ 4 = <b>1.2</b>. Dividing by 0.5 is like asking how many halves fit.',
+ gen(){if(Math.random()<.7){const q=R(11,99),w=R(2,9);return{q:'Divide.',vis:`<div class="big">${f4(q*w/10)} ÷ ${w} =</div>`,input:true,num:true,ans:f4(q/10),hint:`${q*w} ÷ ${w} = ${q}. Now put the point back.`}}
+  const w=R(2,9),d=pick([0.5,0.1,0.2,0.25]);return{q:'Divide.',vis:`<div class="big">${w} ÷ ${d} =</div>`,input:true,num:true,ans:String(Math.round(w/d)),hint:`How many ${d}s fit in 1? Then multiply by ${w}.`}}}
 ];
+function fbox(){return F('<input class="n small" id="in" inputmode="numeric" aria-label="numerator">','<input class="n small" id="in2" inputmode="numeric" aria-label="denominator">')}
 function ubar(ws){const tot=ws.reduce((a,b)=>a+b,0);let x=3,s='<svg width="320" height="62" viewBox="0 0 320 62" role="img" aria-label="bar">';
  ws.forEach((w,i)=>{const pw=w/tot*314;s+=`<rect x="${x}" y="3" width="${pw}" height="56" fill="${i==0?'var(--fill)':'var(--empty)'}" stroke="var(--redd)" stroke-width="3"/>`;x+=pw});return s+'</svg>'}
 function cookies(rows,cols){let s=`<svg width="${cols*34}" height="${rows*34}" viewBox="0 0 ${cols*34} ${rows*34}" role="img" aria-label="${rows*cols} cookies">`;
@@ -376,10 +400,11 @@ const drawSlots=()=>{document.getElementById('slots').innerHTML=ordSel.length?or
  document.querySelectorAll('#pool .opt').forEach(b=>b.disabled=ordSel.includes(+b.dataset.o))};
 
 const nav=document.getElementById('nav'),stage=document.getElementById('stage');
-const G=[['Fractions',['name','build','fair','wholes','bigpiece','set','whole','equiv','simplify','compare','bench','estimate','oddone','orderF','fline','fline2','add','addwrong','makewhole','multw','mixed','mixconv']],['Decimals',['todec','common','match','line','place','zeros','expand','cmpdec','traps','orderD','between','round','setup','dadd','dmake1','times10','money','truth']]];
+const G=[['Fractions',['name','build','fair','wholes','bigpiece','set','whole','equiv','simplify','compare','bench','estimate','oddone','orderF','fline','fline2','add','addwrong','makewhole','multw','mixed','mixconv','addunlike','multfrac','divfrac']],['Decimals',['todec','common','match','line','place','zeros','expand','cmpdec','traps','orderD','between','round','setup','dadd','dmake1','times10','money','truth','decmul','decdiv']]];
 let RS={};try{RS=JSON.parse(localStorage.getItem(K+'r'))||{}}catch(e){}
 const GL={name:'¾',build:'◔',set:'●●',whole:'?',equiv:'=',simplify:'÷',compare:'<>',bench:'½',oddone:'≠',orderF:'1·2·3',fline:'⟷',add:'+',makewhole:'1',multw:'×',mixed:'2¾',
- todec:'.3',common:'.25',line:'0.5',place:'.07',expand:'4.36',cmpdec:'>',orderD:'↑',between:'.35',round:'≈',dadd:'+.1',dmake1:'=1',times10:'×10',money:'$',truth:'✓✗',fair:'▭▭',wholes:'○◯',bigpiece:'⅓⅛',fline2:'0·1·2',addwrong:'+?',estimate:'≈2',traps:'.5 .45',zeros:'.4 .40',match:'¼=.25',setup:'.|.',mixconv:'2¾⇄11/4'};
+ todec:'.3',common:'.25',line:'0.5',place:'.07',expand:'4.36',cmpdec:'>',orderD:'↑',between:'.35',round:'≈',dadd:'+.1',dmake1:'=1',times10:'×10',money:'$',truth:'✓✗',fair:'▭▭',wholes:'○◯',bigpiece:'⅓⅛',fline2:'0·1·2',addwrong:'+?',estimate:'≈2',traps:'.5 .45',zeros:'.4 .40',match:'¼=.25',setup:'.|.',mixconv:'2¾⇄11/4',addunlike:'½+⅓',multfrac:'⅔×¾',divfrac:'3÷¼',decmul:'.3×.4',decdiv:'4.8÷4'};
+const ADV=new Set(['addunlike','multfrac','divfrac','decmul','decdiv']);
 const NEW=new Set(['fair','wholes','bigpiece','fline2','addwrong','estimate','traps','zeros','match','setup']);
 let grp='fractions';
 function chef(id,mood='happy'){const el=document.getElementById(id);if(!el)return;const big=id==='chefH',w=big?170:id==='chefP'?92:110;
@@ -396,7 +421,7 @@ function chef(id,mood='happy'){const el=document.getElementById(id);if(!el)retur
  <path d="M30 40q-14-22 8-26q6-14 22-10q16-4 22 10q22 4 8 26z" fill="#fff" stroke="#3a1f17" stroke-width="3"/><rect x="30" y="34" width="60" height="10" rx="3" fill="#fff" stroke="#3a1f17" stroke-width="3"/></svg>`}
 function say(id,t,mood){const b=document.getElementById(id);if(b)b.innerHTML=t;chef(id.replace('say','chef'),mood)}
 function drawNav(){const ids=G.find(g=>g[0].toLowerCase()===grp)[1];
- nav.innerHTML=ids.map((id,i)=>{const t=T.find(x=>x.id===id),s=S[id]||{r:0,a:0};return`<button class="tile c${i%6}" data-t="${id}"><span class="g">${GL[id]}</span><span><b>${t.name}</b><br><small>${s.a?`★ ${s.r} right`:NEW.has(id)?'Tricky one!':'New!'}</small></span></button>`}).join('');
+ nav.innerHTML=ids.map((id,i)=>{const t=T.find(x=>x.id===id),s=S[id]||{r:0,a:0};return`<button class="tile c${i%6}" data-t="${id}"><span class="g">${GL[id]}</span><span><b>${t.name}</b><br><small>${s.a?`★ ${s.r} right · Lv ${s.lv||1}`:ADV.has(id)?'Grades 5–6':NEW.has(id)?'Tricky one!':'New!'}</small></span></button>`}).join('');
  const tot=T.reduce((a,t)=>a+((S[t.id]||{}).r||0),0);document.getElementById('topScore').textContent=`${tot} cookie${tot==1?'':'s'}`;
  const gs=n=>G.find(g=>g[0]===n)[1].reduce((a,id)=>a+((S[id]||{}).r||0),0);document.getElementById('pF').textContent=`${G[0][1].length} stations · ★ ${gs('Fractions')}`;document.getElementById('pD').textContent=`${G[1][1].length} stations · ★ ${gs('Decimals')}`}
 function show(v){for(const s of document.querySelectorAll('.view'))s.classList.toggle('on',s.id===v);scrollTo(0,0)}
@@ -413,7 +438,13 @@ function drawSide(){const tot=T.reduce((a,t)=>a+((S[t.id]||{}).r||0),0);
 
 function render(){
  const seen=RS[cur.id]||(RS[cur.id]=[]);let key,g=0;
- do{P=cur.gen();key=(P.q+'|'+(P.vis||'')+'|'+P.ans+'|'+(P.lineD||'')+'|'+(P.order?P.order.map(o=>o.h).join():'')+'|'+(P.mc?P.mc.map(o=>o.v).sort().join():'')).replace(/<[^>]+>/g,'')}while(seen.includes(key)&&++g<60);
+ const keyOf=p=>(p.q+'|'+(p.vis||'')+'|'+p.ans+'|'+(p.line||'')+'|'+(p.lineD||'')+'|'+(p.order?p.order.map(o=>o.h).join():'')+'|'+(p.mc?p.mc.map(o=>o.v).sort().join():'')).replace(/<[^>]+>/g,'');
+ // Adaptive: make a batch of fresh problems, rank them easiest to hardest, take one from this kid's level band.
+ const cands=[],keys=new Set();
+ while(cands.length<12&&++g<200){const p=cur.gen(),k=keyOf(p);if(seen.includes(k)||keys.has(k))continue;keys.add(k);cands.push([diff(p),p,k])}
+ if(!cands.length){const p=cur.gen();cands.push([0,p,keyOf(p)])}
+ cands.sort((a,b)=>a[0]-b[0]);const lv=lvOf(cur.id),n=cands.length,lo=Math.floor(n*(lv-1)/3),hi=Math.max(lo+1,Math.floor(n*lv/3));
+ [,P,key]=cands[R(lo,hi-1)];
  seen.push(key);if(seen.length>40)seen.shift();try{localStorage.setItem(K+'r',JSON.stringify(RS))}catch(e){}
  tries=0;done=false;lineVal=null;ordSel=[];
  let body='';
@@ -422,8 +453,8 @@ function render(){
  else if(P.line){body=`<div class="vis"><svg id="ln" viewBox="0 0 520 120" width="520" style="touch-action:none;cursor:pointer" role="slider" tabindex="0" aria-label="number line" aria-valuemin="0" aria-valuemax="1"></svg></div><div class="row"><button class="go" id="check">Check</button></div>`}
  else{body=`<div class="vis">${P.vis}${P.input?`<input class="n" id="in" inputmode="decimal" aria-label="answer" style="width:140px">`:''}</div>`+
   (P.mc?`<div class="opts">${P.mc.map(o=>`<button class="opt" data-v="${o.v}">${o.h}</button>`).join('')}</div>`:`<div class="row"><button class="go" id="check">Check</button></div>`)}
- stage.innerHTML=`<div class="learn">${cur.learn}</div><p class="q">${P.q}</p>${body}<div id="fb"></div><div class="foot"><button class="ghost" id="hint">Hint</button><button class="ghost" id="next">Skip / Next →</button></div>`;
- if(P.build)drawBuild();if(P.line)drawLine();if(P.order)drawSlots();
+ stage.innerHTML=`<div class="lvl" id="lvl"></div><div class="learn">${cur.learn}</div><p class="q">${P.q}</p>${body}<div id="fb"></div><div class="foot"><button class="ghost" id="hint">Hint</button><button class="ghost" id="next">Skip / Next →</button></div>`;
+ if(P.build)drawBuild();if(P.line)drawLine();if(P.order)drawSlots();drawLvl();
  const i=document.getElementById('in');if(i){i.focus();for(const el of stage.querySelectorAll('input.n'))el.addEventListener('keydown',e=>{if(e.key==='Enter')check()})}
  drawNav();drawSide();
 }
@@ -446,8 +477,21 @@ function ding(){if(muted)return;try{AC=AC||new (window.AudioContext||window.webk
 }catch(e){}}
 const sb=document.getElementById('sound');const drawSb=()=>{sb.textContent=muted?'Sound off':'Sound on';sb.setAttribute('aria-pressed',String(!muted))};drawSb();
 sb.addEventListener('click',()=>{muted=!muted;try{localStorage.setItem(K+'m',muted?'1':'0')}catch(e){}drawSb();if(!muted)ding()});
-function feedback(ok,msg){if(document.getElementById('sayP'))say('sayP',ok?pick(['Delicious!','Chef\'s kiss!','Bravo!','Yummy work!']):pick(['Hmm, let\'s think…','Almost! Check the hint.','Try another way!']),ok?'wow':'think');const fb=document.getElementById('fb');fb.className=ok?'ok pop':'no pop';fb.innerHTML=msg;void fb.offsetWidth}
-function score(ok){const s=S[cur.id]||(S[cur.id]={r:0,a:0});s.a++;if(ok){s.r++;S._streak=(S._streak||0)+1}else S._streak=0;save();drawNav();drawSide()}
+function feedback(ok,msg){if(lvMsg){say('sayP',lvMsg,ok?'wow':'happy');lvMsg='';const fb=document.getElementById('fb');fb.className=ok?'ok pop':'no pop';fb.innerHTML=msg;return}
+ if(document.getElementById('sayP'))say('sayP',ok?pick(['Delicious!','Chef\'s kiss!','Bravo!','Yummy work!']):pick(['Hmm, let\'s think…','Almost! Check the hint.','Try another way!']),ok?'wow':'think');const fb=document.getElementById('fb');fb.className=ok?'ok pop':'no pop';fb.innerHTML=msg;void fb.offsetWidth}
+const LVN=['','Apprentice','Baker','Master Chef'];
+const lvOf=id=>(S[id]&&S[id].lv)||1;
+// Difficulty guess for any problem: bigger numbers, more decimal places and more pieces make it harder.
+function diff(p){const t=(p.q+' '+(p.vis||'')+' '+p.ans+' '+(p.mc?p.mc.map(o=>o.v).join(' '):'')+' '+(p.order?p.order.map(o=>o.h).join(' '):'')).replace(/<[^>]+>/g,' ');
+ const nums=t.match(/\d+(\.\d+)?/g)||[];let sc=0;for(const x of nums){sc+=Math.log10(1+parseFloat(x));if(x.includes('.'))sc+=.4*(x.split('.')[1].length)}
+ if(p.build)sc+=p.build.d/3;if(p.line)sc+=(p.lineD||10)/4;return sc+Math.random()*.3}
+let lvMsg='';
+function score(ok){const s=S[cur.id]||(S[cur.id]={r:0,a:0});s.a++;s.lv=s.lv||1;
+ if(ok){s.r++;S._streak=(S._streak||0)+1;s.up=(s.up||0)+1;s.dn=0;if(s.up>=3&&s.lv<3){s.lv++;s.up=0;lvMsg=`Level up! You're a <b>${LVN[s.lv]}</b> now. Trickier ones coming!`}}
+ else{S._streak=0;s.dn=(s.dn||0)+1;s.up=0;if(s.dn>=2&&s.lv>1){s.lv--;s.dn=0;lvMsg=`Let's practise some easier ones for a bit. You'll be back up soon!`}}
+ save();drawNav();drawSide();drawLvl()}
+function drawLvl(){const el=document.getElementById('lvl');if(!el)return;const s=S[cur.id]||{},lv=lvOf(cur.id),need=3-(s.up||0);
+ el.innerHTML=`<span class="dots">${[1,2,3].map(i=>`<i class="${i<=lv?'on':''}"></i>`).join('')}</span> Level ${lv}: <b>${LVN[lv]}</b><small>${lv<3?` · ${need} right in a row to level up`:' · top level!'}</small>`}
 const cheers=['Yum, that\'s right!','Perfect slice!','You nailed it!','Sweet! Correct!','Fresh out of the oven: correct!'];
 function result(ok,given){
  if(done)return;
@@ -463,6 +507,8 @@ function check(){
  if(P.order){if(ordSel.length<P.order.length)return feedback(false,'Tap all of them first.');const ok=ordSel.join()===P.ans;if(!ok&&tries===0){ordSel=[];drawSlots()}return result(ok)}
  if(P.line){if(lineVal===null)return feedback(false,'Place the cupcake first.');return result(lineVal===P.line)}
  const i=document.getElementById('in');let v=(i.value||'').trim().replace(/^\$/,'');if(!v)return feedback(false,'Type an answer first.');
+ if(P.fracAns){const v2=(document.getElementById('in2').value||'').trim();if(!v2)return feedback(false,'Fill in the top and the bottom.');
+  const a=parseInt(v,10),b=parseInt(v2,10),[n,d]=P.fracAns;return result(b>0&&a*d===n*b)}
  if(P.ans2){const v2=(document.getElementById('in2').value||'').trim();if(!v2)return feedback(false,'Fill in both boxes.');return result(v===P.ans&&v2===P.ans2)}
  if(P.num){const ok=Math.abs(parseFloat(v)-parseFloat(P.ans))<1e-9;return result(ok)}
  result(v===P.ans);
