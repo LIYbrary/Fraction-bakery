@@ -609,15 +609,30 @@ function drawSide(){const tot=T.reduce((a,t)=>a+((S[t.id]||{}).r||0),0);
  const s=S[cur.id]||{r:0,a:0};
  document.getElementById('stats').innerHTML=`<div class="stat"><span>Cookies in all</span><b>${tot}</b></div><div class="stat"><span>${cur.name}: right</span><b>${s.r} of ${s.a}</b></div><div class="stat"><span>Streak</span><b>${S._streak||0}</b></div>`}
 
+// Adaptive rating (Elo-style): each station has a skill rating th; each problem gets a difficulty score from diff().
+// Chance of a right answer = 1/(1+e^(difficulty-skill)). Rating moves toward what actually happened.
+let curSc=1.5,curKey=null,reviewQ=[],renderN=0;
+const thetaOf=id=>{const s=S[id]||{};return typeof s.th==='number'?s.th:1.2+((s.lv||1)-1)*.9};
+// Named-mistake memory per station: if the same mistake keeps coming up, ease off a little.
+const easeOf=id=>{const mt=((S[id]&&S[id].mt)||[]).slice(-5);return mt.some((t,i)=>mt.indexOf(t)!==i)};
 function render(){
+ renderN++;
  const seen=RS[cur.id]||(RS[cur.id]=[]);let key,g=0;
  const keyOf=p=>(p.q+'|'+(p.vis||'')+'|'+p.ans+'|'+(p.line||'')+'|'+(p.lineD||'')+'|'+(p.order?p.order.map(o=>o.h).join():'')+'|'+(p.mc?p.mc.map(o=>o.v).sort().join():'')).replace(/<[^>]+>/g,'');
  // Adaptive: make a batch of fresh problems, rank them easiest to hardest, take one from this kid's level band.
+ const due=reviewQ.findIndex(r=>r.station===cur.id&&r.due<=renderN);
+ if(due>=0){const rv=reviewQ.splice(due,1)[0];P={...rv.P,q:'Quick review! This one tripped you up before. '+rv.P.q};key=rv.key;curSc=rv.sc}
+ else{
  const cands=[],keys=new Set();
  while(cands.length<12&&++g<200){const p=cur.gen(),k=keyOf(p);if(seen.includes(k)||keys.has(k))continue;keys.add(k);cands.push([diff(p),p,k])}
  if(!cands.length){const p=cur.gen();cands.push([0,p,keyOf(p)])}
- cands.sort((a,b)=>a[0]-b[0]);const lv=lvOf(cur.id),n=cands.length,lo=Math.floor(n*(lv-1)/3),hi=Math.max(lo+1,Math.floor(n*lv/3));
- [,P,key]=cands[R(lo,hi-1)];
+ // Pick a problem whose chance of success is close to the target (72%, or 60% after repeated mistakes), with a little randomness.
+ const th=thetaOf(cur.id),tgt=easeOf(cur.id)?.6:.72;
+ cands.sort((a,b)=>Math.abs(1/(1+Math.exp(a[0]-th))-tgt)-Math.abs(1/(1+Math.exp(b[0]-th))-tgt));
+ const pick=cands[R(0,Math.min(2,cands.length-1))];
+ [,P,key]=pick;curSc=pick[0];
+ }
+ curKey=key;
  seen.push(key);if(seen.length>40)seen.shift();try{localStorage.setItem(K+'r',JSON.stringify(RS))}catch(e){}
  tries=0;done=false;lineVal=null;ordSel=[];lastGiven=null;cutN=1;cupVal=0;
  let body='';
@@ -709,6 +724,7 @@ function oopsHtml(tag){let k='cake';if(P&&P.cust)k='cust';else if(tag==='overfil
 function placeWhy(v){const a=parseFloat(v),b=parseFloat(this.ans);return a&&b&&a!==b&&[10,100,1000,.1,.01,.001].some(m=>Math.abs(a-b*m)<1e-9*Math.max(1,a))?'place':null}
 function lenWhy(v,o){const d=s=>(s.split('.')[1]||'').length;return d(v)>d(o)?'longer':d(v)<d(o)?'shorter':null}
 function score(ok){const before=totCookies();const s=S[cur.id]||(S[cur.id]={r:0,a:0});s.a++;s.lv=s.lv||1;
+ const th=thetaOf(cur.id),pr=1/(1+Math.exp(curSc-th));s.th=Math.max(-1,Math.min(6,th+.25*((ok?1:0)-pr)));
  if(ok){s.r++;S._streak=(S._streak||0)+1;s.up=(s.up||0)+1;s.dn=0;if(s.up>=3&&s.lv<3){s.lv++;s.up=0;lvMsg=`Level up! You're a <b>${LVN[s.lv]}</b> now. Trickier ones coming!`}}
  else{S._streak=0;s.dn=(s.dn||0)+1;s.up=0;if(s.dn>=2&&s.lv>1){s.lv--;s.dn=0;lvMsg=`Let's practise some easier ones for a bit. You'll be back up soon!`}}
  const got=REWARDS.filter(r=>before<r[0]&&totCookies()>=r[0]);if(got.length)lvMsg=(lvMsg?lvMsg+'<br>':'')+`New for your bakery: <b>${got.map(r=>r[1]).join(' and ')}</b>! <a href="#mybakery">See My Bakery</a>`;
@@ -722,7 +738,8 @@ function result(ok,given){
  if(ok){ding();done=true;if(tries===0)score(true);feedback(true,pick(cheers)+' <button class="go" id="next2" style="margin-left:10px">Next</button>');
   document.getElementById('next2').addEventListener('click',render);document.getElementById('next2').focus();if(P.line)drawLine()}
  else{tries++;const tag=P.why&&lastGiven!=null?P.why.call(P,lastGiven):null;
-  if(tag&&MIS[tag]){const m=S._mist||(S._mist={});m[tag]=(m[tag]||0)+1;save()}
+  if(tag&&MIS[tag]){const m=S._mist||(S._mist={});m[tag]=(m[tag]||0)+1;const st=S[cur.id]||(S[cur.id]={r:0,a:0});st.mt=[...(st.mt||[]),tag].slice(-8);save();
+   if(tries===1&&reviewQ.length<3)reviewQ.push({station:cur.id,P:P,key:curKey,sc:curSc,due:renderN+3})}
   const tip=tag&&MIS[tag]?`<b>${MIS[tag][0]}?</b> ${MIS[tag][1]} `:'';
   const oo=oopsHtml(tag);
   if(tries===1){score(false);feedback(false,oo+(tip?'Not quite. '+tip+'Try again!':'Not quite. Try again! '+P.hint))}
