@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fraction Bakery</title>
-<meta name="description" content="Free fraction and decimal practice for grades 3 to 6. Slice pies, share cakes and count coins with Chef Pip in 48 practice stations. No ads, no accounts, works offline.">
+<meta name="description" content="Free fraction and decimal practice for grades 3 to 6. Slice pies, share cakes and count coins with Chef Pip in 48 practice stations and 6 bakery jobs. No ads, no accounts, works offline.">
 <meta name="theme-color" content="#d93a3a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
@@ -124,7 +124,16 @@ header{flex-wrap:wrap}.links{display:flex;gap:6px;flex-wrap:wrap}
 .door{font:inherit;color:#fff;border:0;border-radius:30px;padding:24px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:6px;
  box-shadow:0 10px 0 rgba(0,0,0,.2);transition:transform .15s}
 .door:hover,.door:focus-visible{transform:translateY(-4px) rotate(-.6deg)}
-.door.fr{background:linear-gradient(150deg,#ff7a59,#d93a3a)}.door.de{background:linear-gradient(150deg,#3cc9a0,#1f8f86)}
+.door.fr{background:linear-gradient(150deg,#ff7a59,#d93a3a)}.door.de{background:linear-gradient(150deg,#3cc9a0,#1f8f86)}.door.bk{background:linear-gradient(150deg,#b07cf0,#6a3fc0)}
+.custw{display:flex;align-items:center;gap:10px;width:100%;justify-content:center}.custw .bubble{margin:0;font-size:18px;max-width:420px}#cust{flex:none}#cust svg{display:block}
+.recipe{padding:12px 18px;border-style:dashed;font-size:18px;text-align:center;background:var(--empty)}
+.bill{border-collapse:collapse;font-size:20px;min-width:260px}.bill td{padding:6px 10px;border-bottom:2px dashed var(--line)}.bill td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.oops{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 auto 8px;max-width:520px;font-size:17px;color:var(--ink);text-align:left}.oops svg{flex:none;width:84px;height:auto}
+.scene{border:6px solid #6b3420;border-radius:18px;overflow:hidden;background:#ffe9d2;margin:8px 0 6px}.scene svg{display:block}
+.miles{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:8px}
+.miles li{display:grid;grid-template-columns:44px 1fr;align-items:center;column-gap:10px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 10px}
+.miles li small{grid-column:2;color:var(--soft)}.miles .ck{grid-row:span 2;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--empty);font-weight:700;color:var(--soft)}
+.miles li.got{border-color:var(--mint)}.miles li.got .ck{background:var(--mint);color:#fff}
 .door b{font-size:clamp(34px,5vw,48px);line-height:1}.door span{font-size:17px;opacity:.95}
 .door .art{display:flex;justify-content:center;background:rgba(255,255,255,.18);border-radius:20px;padding:14px;margin-bottom:8px;opacity:1}
 .pill{align-self:flex-start;background:rgba(255,255,255,.25);border-radius:999px;padding:2px 12px;font-weight:600}
@@ -163,7 +172,7 @@ header{flex-wrap:wrap}.links{display:flex;gap:6px;flex-wrap:wrap}
 <body>
 <header>
  <button class="brand" id="homeBtn" aria-label="Go to start">Fraction Bakery</button>
- <div class="links"><a href="#">Home</a><a href="#fractions">Fractions</a><a href="#decimals">Decimals</a><a href="#report">Report</a></div>
+ <div class="links"><a href="#">Home</a><a href="#fractions">Fractions</a><a href="#decimals">Decimals</a><a href="#bakery">Run the bakery</a><a href="#mybakery">My Bakery</a><a href="#report">Report</a></div>
  <div style="display:flex;gap:8px;align-items:center"><button class="cookies" id="sound" style="border:0;color:#fff;font-family:inherit;cursor:pointer;min-height:44px"></button><div class="cookies" id="topScore"></div></div>
 </header>
 <section id="home" class="view">
@@ -174,6 +183,7 @@ header{flex-wrap:wrap}.links{display:flex;gap:6px;flex-wrap:wrap}
   <div class="doors">
    <button class="door fr" data-g="fractions"><span class="art" id="artF"></span><b>Fractions</b><span>Pies, cakes and cookies cut into equal parts</span><span class="pill" id="pF"></span></button>
    <button class="door de" data-g="decimals"><span class="art" id="artD"></span><b>Decimals</b><span>Tenths, hundredths, number lines and money</span><span class="pill" id="pD"></span></button>
+   <button class="door bk" data-g="bakery"><span class="art" id="artB"></span><b>Run the bakery</b><span>Serve customers, scoop recipes and work the till</span><span class="pill" id="pB"></span></button>
   </div>
   <p class="savenote">Earn a cookie for each first-try right answer. Your cookies, levels and progress are saved on this device for next time.</p>
   <div class="counter" aria-hidden="true"><svg viewBox="0 0 600 70" width="100%" height="70" preserveAspectRatio="xMidYMax meet">
@@ -189,6 +199,7 @@ header{flex-wrap:wrap}.links{display:flex;gap:6px;flex-wrap:wrap}
  <nav id="nav" aria-label="Stations"></nav>
 </section>
 <section id="report" class="view"></section>
+<section id="mybakery" class="view"></section>
 <main id="practice" class="view">
  <section class="card" id="stage" aria-live="polite"></section>
  <aside class="card side">
@@ -429,7 +440,36 @@ const T=[
  gen(){const d=R(2,8),t=R(1,d-1);return{q:`Fill the jug to ${F(t,d)} full.`,cup:{d,t},show:`${t}/${d}`,why:v=>v===d-t?'jugwrong':null,hint:`The jug has ${d} equal parts. Fill ${t} of them from the bottom.`}}},
 {id:'jugD',name:'Pour the juice',learn:'The jug holds <b>1 litre</b>. Each mark is 0.1 litre. Drag the juice up or down, or tap a mark.',
  gen(){const t=R(1,9);return{q:`Pour in <b>${fmt(t/10)}</b> litres of juice.`,cup:{d:10,t,dec:1},show:`${fmt(t/10)} litres`,why:v=>v===10-t?'jugwrong':null,hint:`${fmt(t/10)} is ${t} tenths: ${t} marks up from the bottom.`}}}
+,
+{id:'ordCake',name:'Cake orders',learn:'A customer wants part of a cake. Cut it into the slices they ask for, shade their share, then tap <b>Serve it</b>.',
+ gen(){const c=cust(),b=pick([2,3,4]),a=R(1,b-1),k=pick([1,2,3].filter(k=>b*k<=12)),need=b*k;
+  return{q:'A customer is at the counter!',vis:custBox(c,`Hello! May I have ${F(a,b)} of a cake, cut into <b>${need}</b> slices, please?`),cust:c,cut:{a,b,need,k},show:`${need} slices with ${a*k} shaded`,why:([n,sh])=>n===need&&sh===a&&k>1?'cutscale':null,hint:`Cut ${need} slices. Each ${F(1,b)} is ${k} slice${k>1?'s':''}, so shade ${a*k}.`}}},
+{id:'ordShare',name:'Sharing pies',learn:'Sharing is dividing! 3 pies shared by 4 friends gives each friend <b>3/4</b> of a pie: pies on top, friends on the bottom.',
+ gen(){const c=cust(),m=R(2,6),n=R(1,m+2);
+  return{q:'How much pie does each friend get?',vis:custBox(c,`We have <b>${n}</b> pie${n>1?'s':''} for <b>${m}</b> friends. Can you share ${n>1?'them':'it'} fairly?`)+`<div class="row">${Array(n).fill(pie(m,m,64)).join('')}</div><div class="big">each gets ${fbox()} of a pie</div>`,cust:c,inline:true,fracAns:[n,m],ans:`${n}/${m}`,show:`${n}/${m}`,why:([x,y])=>x===m&&y===n&&n!==m?'flipshare':null,hint:`Cut every pie into ${m} slices and give each friend one slice from each pie.`}}},
+{id:'ordScoop',name:'Scoop the recipe',learn:'Measuring with a small scoop: if the recipe needs 2/3 cup and your scoop holds 1/3 cup, fill it <b>2 times</b>.',
+ gen(){const b=pick([2,3,4]),k=b*pick([1,1,2]),a=R(1,b-1),ing=pick(['flour','sugar','oats','cocoa','milk','berries']);
+  return{q:`The recipe needs ${F(a,b)} cup of ${ing}. Your scoop holds ${F(1,k)} cup. Fill the bowl!`,vis:`<div class="card recipe"><b>Recipe card</b><br>${ing}: ${F(a,b)} cup</div>`,cup:{d:k,t:a*k/b,scoop:1,ing},show:`${a*k/b} scoop${a*k/b>1?'s':''}`,why:function(v){return v>this.cup.t?'overfill':'underfill'},hint:`${F(a,b)} is the same as ${F(a*k/b,k)}, so use ${a*k/b} scoop${a*k/b>1?'s':''} of ${F(1,k)}.`}}},
+{id:'ordScale',name:'Double or half a batch',learn:'Doubling a recipe means <b>× 2</b>: double 3/4 cup is 6/4 cup. Half a batch means <b>÷ 2</b>: half of 3/4 cup is 3/8 cup.',
+ gen(){const b=pick([2,3,4,5,8]),a=R(1,b-1),ing=pick(['butter','sugar','flour','honey','milk']),mode=pick(['double','half','triple']);
+  const [n,d]=mode=='double'?[2*a,b]:mode=='triple'?[3*a,b]:[a,2*b];
+  return{q:`The recipe uses ${F(a,b)} cup of ${ing}. You're making a <b>${mode=='half'?'half':mode} batch</b>. How much ${ing}?`,vis:`<div class="card recipe"><b>Recipe card</b><br>${ing}: ${F(a,b)} cup<br><small>${mode=='half'?'½ batch':mode=='double'?'× 2 batch':'× 3 batch'}</small></div><div class="big row">${fbox()} cup</div>`,inline:true,fracAns:[n,d],ans:`${n}/${d}`,show:`${n}/${d} cup`,
+   why:([x,y])=>(mode=='half'&&x*b===y*2*a)||(mode!='half'&&x*2*b===y*a)?'halfdouble':(x===n&&y===(mode=='half'?b:d*(mode=='double'?2:3)))||(mode!='half'&&x*b===y*a)?'scaleboth':null,hint:mode=='half'?`Half of ${a}/${b}: keep the top, double the bottom.`:`Multiply only the top: ${a} × ${mode=='double'?2:3}.`}}},
+{id:'ordTill',name:'The till',learn:'Add prices by lining up the <b>decimal points</b>: $1.75 + $0.40 = $2.15.',
+ gen(){const c=cust(),items=shuffle([['cupcake',R(5,40)*5],['juice',R(4,20)*5],['cookie',R(3,15)*5],['muffin',R(6,30)*5],['pie slice',R(8,45)*5]]).slice(0,R(2,3));const tot=items.reduce((a,x)=>a+x[1],0);
+  return{q:'Ring up the order. What is the total?',vis:custBox(c,`I'd like ${items.map(x=>`a ${x[0]}`).join(' and ')}, please.`)+`<table class="bill">${items.map(x=>`<tr><td>${x[0]}</td><td>$${(x[1]/100).toFixed(2)}</td></tr>`).join('')}<tr><td><b>Total</b></td><td>$ <input class="n" id="in" inputmode="decimal" aria-label="total in dollars" style="width:120px;font-size:22px"></td></tr></table>`,cust:c,inline:true,num:true,ans:(tot/100).toFixed(2),why:placeWhy,hint:`Add the cents: ${items.map(x=>x[1]).join(' + ')} = ${tot} cents.`}}},
+{id:'ordChange',name:'Giving change',learn:'Change is what the customer paid <b>minus</b> the price. Count up from the price to what they paid.',
+ gen(){const c=cust(),price=R(10,190)*5,paid=price<500?pick([500,1000].filter(x=>x>price)):1000;
+  return{q:'How much change do you give back?',vis:custBox(c,`That's $${(price/100).toFixed(2)}? Here's $${(paid/100).toFixed(2)}.`)+`<div class="big">$${(paid/100).toFixed(2)} − $${(price/100).toFixed(2)} = $</div>`,cust:c,input:true,num:true,ans:((paid-price)/100).toFixed(2),why:placeWhy,hint:`Count up from $${(price/100).toFixed(2)} to $${(paid/100).toFixed(2)}.`}}}
 ];
+const CUSTS=[['Bea','bear','#c98a4b',0],['Pip','bunny','#f3d6e4',0],['Rusty','fox','#ff8a3d',0],['Coco','cat','#9aa0a6',90],['Ollie','owl','#8a6bbe',50]];
+const totCookies=()=>T.reduce((a,t)=>a+((S[t.id]||{}).r||0),0);
+function cust(){const tc=totCookies(),pool=CUSTS.filter(c=>tc>=c[3]);const c=pick(pool);return{name:c[0],kind:c[1],col:c[2]}}
+function custSvg(c,m){const ear={bear:'<circle cx="26" cy="22" r="11"/><circle cx="74" cy="22" r="11"/>',bunny:'<ellipse cx="36" cy="8" rx="8" ry="22"/><ellipse cx="64" cy="8" rx="8" ry="22"/>',fox:'<path d="M18 36 22 4 44 24z"/><path d="M82 36 78 4 56 24z"/>',cat:'<path d="M20 34 24 6 44 24z"/><path d="M80 34 76 6 56 24z"/>',owl:'<path d="M22 28 26 6 40 20z"/><path d="M78 28 74 6 60 20z"/>'}[c.kind];
+ const mouth=m==='happy'?'<path d="M40 66q10 10 20 0" fill="none" stroke="#3a1f17" stroke-width="3.5" stroke-linecap="round"/>':m==='frown'?'<path d="M40 70q10 -9 20 0" fill="none" stroke="#3a1f17" stroke-width="3.5" stroke-linecap="round"/>':'<path d="M42 67h16" stroke="#3a1f17" stroke-width="3.5" stroke-linecap="round"/>';
+ const brow=m==='frown'?'<path d="M30 40l10 4M70 40l-10 4" stroke="#3a1f17" stroke-width="3" stroke-linecap="round"/>':'';
+ return `<svg viewBox="0 0 100 100" width="84" height="84" role="img" aria-label="${c.name} the ${c.kind}, looking ${m==='happy'?'happy':m==='frown'?'puzzled':'hopeful'}"><g fill="${c.col}" stroke="#3a1f17" stroke-width="3">${ear}<circle cx="50" cy="54" r="36"/></g>${c.kind==='owl'?'<circle cx="38" cy="50" r="11" fill="#fff"/><circle cx="62" cy="50" r="11" fill="#fff"/>':''}<circle cx="38" cy="50" r="4.5" fill="#3a1f17"/><circle cx="62" cy="50" r="4.5" fill="#3a1f17"/>${brow}<ellipse cx="50" cy="${c.kind==='owl'?60:58}" rx="${c.kind==='owl'?4:5}" ry="4" fill="${c.kind==='owl'?'#ffb547':'#3a1f17'}"/>${mouth}<circle cx="28" cy="64" r="5" fill="#ff9a8a" opacity=".6"/><circle cx="72" cy="64" r="5" fill="#ff9a8a" opacity=".6"/></svg>`}
+function custBox(c,t){return `<div class="custw"><div id="cust">${custSvg(c,'wait')}</div><div class="bubble cb"><b>${c.name}:</b> <span id="custSay">${t}</span></div></div>`}
 function fbox(){return F('<input class="n small" id="in" inputmode="numeric" aria-label="numerator">','<input class="n small" id="in2" inputmode="numeric" aria-label="denominator">')}
 function ubar(ws){const tot=ws.reduce((a,b)=>a+b,0);let x=3,s='<svg width="320" height="62" viewBox="0 0 320 62" role="img" aria-label="bar cut into '+ws.length+' pieces'+(Math.max(...ws)==Math.min(...ws)?' of equal size':' of different sizes')+', the first piece shaded">';
  ws.forEach((w,i)=>{const pw=w/tot*314;s+=`<rect x="${x}" y="3" width="${pw}" height="56" fill="${i==0?'var(--fill)':'var(--empty)'}" stroke="var(--redd)" stroke-width="3"/>`;x+=pw});return s+'</svg>'}
@@ -447,11 +487,11 @@ const drawSlots=()=>{document.getElementById('slots').innerHTML=ordSel.length?or
  document.querySelectorAll('#pool .opt').forEach(b=>b.disabled=ordSel.includes(+b.dataset.o))};
 
 const nav=document.getElementById('nav'),stage=document.getElementById('stage');
-const G=[['Fractions',['name','build','fair','wholes','bigpiece','set','whole','equiv','simplify','compare','bench','estimate','oddone','orderF','fline','fline2','add','addwrong','makewhole','multw','mixed','mixconv','addunlike','multfrac','divfrac','cutpie','jugF']],['Decimals',['todec','common','match','line','place','zeros','expand','cmpdec','traps','orderD','between','round','setup','dadd','dmake1','times10','money','truth','decmul','decdiv','jugD']]];
+const G=[['Fractions',['name','build','fair','wholes','bigpiece','set','whole','equiv','simplify','compare','bench','estimate','oddone','orderF','fline','fline2','add','addwrong','makewhole','multw','mixed','mixconv','addunlike','multfrac','divfrac','cutpie','jugF']],['Decimals',['todec','common','match','line','place','zeros','expand','cmpdec','traps','orderD','between','round','setup','dadd','dmake1','times10','money','truth','decmul','decdiv','jugD']],['Bakery',['ordCake','ordShare','ordScoop','ordScale','ordTill','ordChange']]];
 let RS={};try{RS=JSON.parse(localStorage.getItem(K+'r'))||{}}catch(e){}
 const GL={name:'¾',build:'◔',set:'●●',whole:'?',equiv:'=',simplify:'÷',compare:'<>',bench:'½',oddone:'≠',orderF:'1·2·3',fline:'⟷',add:'+',makewhole:'1',multw:'×',mixed:'2¾',
  todec:'.3',common:'.25',line:'0.5',place:'.07',expand:'4.36',cmpdec:'>',orderD:'↑',between:'.35',round:'≈',dadd:'+.1',dmake1:'=1',times10:'×10',money:'$',truth:'✓✗',fair:'▭▭',wholes:'○◯',bigpiece:'⅓⅛',fline2:'0·1·2',addwrong:'+?',estimate:'≈2',traps:'.5 .45',zeros:'.4 .40',match:'¼=.25',setup:'.|.',mixconv:'2¾⇄11/4',addunlike:'½+⅓',multfrac:'⅔×¾',divfrac:'3÷¼',decmul:'.3×.4',decdiv:'4.8÷4'};
-GL.cutpie='✂◔';GL.jugF='⅔▯';GL.jugD='0.6L';
+GL.cutpie='✂◔';GL.ordCake='¾🎂'.slice(0,1)+'◕';GL.ordShare='3÷4';GL.ordScoop='⅓×2';GL.ordScale='×2 ½';GL.ordTill='$+';GL.ordChange='$−';GL.jugF='⅔▯';GL.jugD='0.6L';
 const ADV=new Set(['addunlike','multfrac','divfrac','decmul','decdiv']);
 const NEW=new Set(['fair','wholes','bigpiece','fline2','addwrong','estimate','traps','zeros','match','setup']);
 let grp='fractions';
@@ -480,8 +520,12 @@ const SG={fractions:[
  ['Fractions, decimals and money','Grade 4',['common','match','money'],'Tenths and hundredths'],
  ['Compare and round','Grades 4–5',['cmpdec','traps','orderD','between','round','truth'],'Tenths and hundredths'],
  ['Add and subtract','Grade 5',['setup','dadd','dmake1'],'Compare and round'],
- ['Multiply and divide','Grades 5–6',['times10','decmul','decdiv'],'Add and subtract']]};
-const PATH={fractions:['name','build','equiv','compare','add','mixconv','multw'],decimals:['todec','place','common','cmpdec','dadd','times10']};
+ ['Multiply and divide','Grades 5–6',['times10','decmul','decdiv'],'Add and subtract']],
+ bakery:[
+ ['Cakes to order','Uses: What is a fraction? · Grades 3–4',['ordCake','ordShare'],'What is a fraction? (in Fractions)'],
+ ['Recipes','Uses: Same size, different names; Multiply and divide · Grades 4–6',['ordScoop','ordScale'],'Same size, different names (in Fractions)'],
+ ['The till','Uses: Decimals add and subtract · Grades 4–5',['ordTill','ordChange'],'Fractions, decimals and money (in Decimals)']]};
+const PATH={bakery:['ordCake','ordShare','ordScoop','ordTill','ordScale','ordChange'],fractions:['name','build','equiv','compare','add','mixconv','multw'],decimals:['todec','place','common','cmpdec','dadd','times10']};
 function drawNav(){const ids=G.find(g=>g[0].toLowerCase()===grp)[1];let ci=0;
  const tile=(id,i)=>{const t=T.find(x=>x.id===id),s=S[id]||{r:0,a:0};return`<button class="tile c${i%6}" data-t="${id}"><span class="g">${GL[id]}</span><span><b>${t.name}</b><br>${pbar(pctOf(id))}<small>${pctOf(id)>=100?'Complete! ★':s.a?`${pctOf(id)}% · Lv ${s.lv||1}`:ADV.has(id)?'Grades 5–6':NEW.has(id)?'Tricky one!':'New!'}${s.a&&pctOf(id)<100?` · ${left(id)} to go`:''}</small></span></button>`};
  const path=PATH[grp],next=path.find(id=>pctOf(id)<50)||path.find(id=>pctOf(id)<100);
@@ -489,7 +533,33 @@ function drawNav(){const ids=G.find(g=>g[0].toLowerCase()===grp)[1];let ci=0;
  SG[grp].map(([nm,gr,list,pre])=>`<section class="sk"><h3>${nm} <small>${gr}</small></h3>${pre?`<p class="pre">Do first: ${pre}</p>`:''}<div class="tiles">${list.map(id=>tile(id,ci++)).join('')}</div></section>`).join('');
  const tot=T.reduce((a,t)=>a+((S[t.id]||{}).r||0),0);document.getElementById('topScore').textContent=`${tot} cookie${tot==1?'':'s'}`;
  const gp=n=>{const ids=G.find(g=>g[0]===n)[1];return Math.round(ids.reduce((a,id)=>a+pctOf(id),0)/ids.length)};
- document.getElementById('pF').innerHTML=`${G[0][1].length} stations · ${gp('Fractions')}% done`+pbar(gp('Fractions'));document.getElementById('pD').innerHTML=`${G[1][1].length} stations · ${gp('Decimals')}% done`+pbar(gp('Decimals'))}
+ document.getElementById('pF').innerHTML=`${G[0][1].length} stations · ${gp('Fractions')}% done`+pbar(gp('Fractions'));document.getElementById('pD').innerHTML=`${G[1][1].length} stations · ${gp('Decimals')}% done`+pbar(gp('Decimals'));document.getElementById('pB').innerHTML=`${G[2][1].length} jobs · ${gp('Bakery')}% done`+pbar(gp('Bakery'))}
+const REWARDS=[[5,'Mixing bowl','bowl'],[10,'Cupcake tray','tray'],[20,'Brick oven','oven'],[30,'Fairy lights','lights'],[40,'Strawberry tart recipe','tart'],[50,'New customer: Ollie the Owl','owl'],[75,'Glass display case','case'],[90,'New customer: Coco the Cat','cat'],[100,'Second oven','oven2'],[125,'Flower boxes','flowers'],[150,'Wedding cake recipe','wedding'],[200,'Golden whisk trophy','trophy']];
+function bakeryScene(have,treats){const H=k=>have.has(k);let s=`<svg viewBox="0 0 800 400" width="100%" role="img" aria-label="Your bakery. ${have.size?'It has: '+REWARDS.filter(r=>H(r[2])).map(r=>r[1].replace('New customer: ','')).join(', ')+'.':'It is empty so far.'} ${treats} cake${treats==1?'':'s'} in the display case.">`;
+ s+=`<rect width="800" height="400" fill="#ffe9d2"/><g fill="#f6d7b6">${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${i*100+10}" y="0" width="40" height="330"/>`).join('')}</g><rect y="330" width="800" height="70" fill="#c98a4b"/><g stroke="#a86e38" stroke-width="3">${[0,1,2,3,4,5,6,7,8].map(i=>`<line x1="${i*100}" y1="330" x2="${i*100+40}" y2="400"/>`).join('')}</g>`;
+ s+=`<rect x="520" y="60" width="160" height="120" rx="8" fill="#bfe7ff" stroke="#6b3420" stroke-width="8"/><path d="M600 60v120M520 120h160" stroke="#6b3420" stroke-width="6"/><circle cx="560" cy="95" r="14" fill="#fff"/><circle cx="578" cy="92" r="10" fill="#fff"/>`;
+ s+=`<g>${[0,1,2,3,4,5,6,7].map(i=>`<path d="M${510+i*22.5} 40h22.5v18a11 11 0 0 1-22.5 0z" fill="${i%2?'#fff':'#d93a3a'}"/>`).join('')}</g>`;
+ if(H('trophy'))s+=`<rect x="250" y="112" width="130" height="10" fill="#8a5a2b"/><path d="M300 110v-20h30v20z" fill="#ffd36b" stroke="#b88a35" stroke-width="3"/><path d="M315 90v-36" stroke="#b88a35" stroke-width="5"/><ellipse cx="315" cy="46" rx="10" ry="16" fill="none" stroke="#ffd36b" stroke-width="4"/>`;
+ if(H('lights'))s+=`<path d="M0 20q200 40 400 0t400 0" fill="none" stroke="#3a1f17" stroke-width="2"/>${[...Array(16)].map((_,i)=>{const x=25+i*50,y=20+Math.sin((x/400)*Math.PI)*-1*0+(((x%400)/400)*(1-(x%400)/400))*80;return`<circle cx="${x}" cy="${y+8}" r="7" fill="${['#ff6b6b','#ffd36b','#6fd8ff','#9fe3c9','#f3b8e0'][i%5]}"/>`}).join('')}`;
+ if(H('oven'))s+=`<rect x="30" y="120" width="120" height="130" rx="10" fill="#b8553a" stroke="#6b3420" stroke-width="5"/><path d="M48 230v-50a42 42 0 0 1 84 0v50z" fill="#3a1f17"/><path d="M60 228q30-40 60 0" fill="#ff8a3d"/><path d="M75 228q15-24 30 0" fill="#ffd36b"/>`;
+ if(H('oven2'))s+=`<rect x="160" y="140" width="96" height="110" rx="8" fill="#e8eef2" stroke="#6b7a85" stroke-width="5"/><rect x="174" y="170" width="68" height="56" rx="6" fill="#3a1f17"/><rect x="180" y="200" width="56" height="8" fill="#ff8a3d"/><circle cx="184" cy="156" r="5" fill="#6b7a85"/><circle cx="200" cy="156" r="5" fill="#6b7a85"/>`;
+ if(H('flowers'))s+=`<rect x="515" y="182" width="170" height="22" rx="4" fill="#8a5a2b"/>${[0,1,2,3,4,5].map(i=>`<circle cx="${530+i*28}" cy="176" r="10" fill="${['#ff6b6b','#ffd36b','#f3b8e0'][i%3]}"/><circle cx="${530+i*28}" cy="176" r="4" fill="#fff"/>`).join('')}`;
+ s+=`<rect x="20" y="250" width="760" height="18" rx="4" fill="#8a5a2b"/><rect x="30" y="268" width="740" height="62" fill="#a86e38"/>`;
+ if(H('bowl'))s+=`<path d="M90 222h70q-4 30-35 30t-35-30z" fill="#9fe3c9" stroke="#1f8f86" stroke-width="3"/><path d="M150 210l-20 16" stroke="#c98a4b" stroke-width="5" stroke-linecap="round"/>`;
+ if(H('tray'))s+=`<rect x="190" y="240" width="100" height="10" rx="3" fill="#9aa0a6"/>${[0,1,2].map(i=>`<path d="M${198+i*32} 240l4-18h18l4 18z" fill="#ffb547" stroke="#8a5a2b" stroke-width="2"/><circle cx="${211+i*32}" cy="218" r="11" fill="${['#f3b8e0','#fff','#c98a4b'][i]}" stroke="#8a5a2b" stroke-width="2"/>`).join('')}`;
+ if(H('tart'))s+=`<ellipse cx="350" cy="244" rx="40" ry="10" fill="#e8a94e" stroke="#8a5a2b" stroke-width="3"/>${[0,1,2,3,4].map(i=>`<circle cx="${326+i*12}" cy="${238-(i%2)*3}" r="6" fill="#ff4d5e"/>`).join('')}`;
+ if(H('case')){s+=`<rect x="410" y="276" width="240" height="54" rx="6" fill="rgba(191,231,255,.55)" stroke="#6b7a85" stroke-width="4"/>`;for(let i=0;i<Math.min(treats,10);i++){const x=424+i*22;s+=`<path d="M${x} 322l3-14h14l3 14z" fill="#ffb547"/><circle cx="${x+10}" cy="304" r="8" fill="${['#f3b8e0','#9fe3c9','#ffd36b','#c98a4b'][i%4]}"/>`}}
+ if(H('wedding'))s+=`<rect x="480" y="226" width="80" height="24" rx="4" fill="#fff" stroke="#c9a" stroke-width="3"/><rect x="492" y="206" width="56" height="22" rx="4" fill="#fff" stroke="#c9a" stroke-width="3"/><rect x="504" y="188" width="32" height="20" rx="4" fill="#fff" stroke="#c9a" stroke-width="3"/><circle cx="520" cy="182" r="6" fill="#ff6b6b"/>`;
+ const critter=(x,c)=>`<g transform="translate(${x},250) scale(.9)">${custSvg({name:c[0],kind:c[1],col:c[2]},'happy').replace(/<svg[^>]*>|<\/svg>/g,'')}</g>`;
+ if(H('owl'))s+=critter(690,CUSTS[4]);if(H('cat'))s+=critter(600,CUSTS[3]);
+ return s+'</svg>'}
+function drawBakery(){const tc=totCookies(),have=new Set(REWARDS.filter(r=>tc>=r[0]).map(r=>r[2])),treats=T.filter(t=>pctOf(t.id)>=100).length,nx=REWARDS.find(r=>tc<r[0]);
+ document.getElementById('mybakery').innerHTML=`<div class="rep"><div class="row noprint" style="justify-content:space-between"><button class="ghost" data-back>← Back</button><a class="go" href="#bakery" style="text-decoration:none;display:flex;align-items:center">Run the bakery</a></div>
+ <h2>My Bakery</h2><p class="sub">You have <b>${tc}</b> cookie${tc==1?'':'s'}. ${nx?`<b>${nx[0]-tc}</b> more to unlock the <b>${nx[1]}</b>.`:'You have unlocked everything. Master baker!'}</p>
+ <div class="scene">${bakeryScene(have,treats)}</div>
+ <h3>How your bakery grows</h3><p>Every problem you get right on the <b>first try</b> earns a cookie. At each milestone below, a new item arrives in your bakery. Every station you complete puts a cake in the display case (once you have it). Your bakery is saved on this device, so it's here next time you visit.</p>
+ <ol class="miles">${REWARDS.map(r=>`<li class="${tc>=r[0]?'got':''}"><span class="ck">${tc>=r[0]?'✓':r[0]}</span><b>${r[1]}</b><small>${tc>=r[0]?'Unlocked!':`at ${r[0]} cookies · ${r[0]-tc} to go`}</small></li>`).join('')}</ol></div>`;
+ document.querySelector('#mybakery [data-back]').addEventListener('click',()=>history.length>1?history.back():location.hash='')}
 function drawReport(){const esc=x=>String(x).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
  const rows=G.flatMap(([sec,ids])=>ids.map(id=>({id,sec,t:T.find(x=>x.id===id),s:S[id]||{}})));const st=rows.filter(r=>r.s.a);
  const A=st.reduce((a,r)=>a+r.s.a,0),Rt=st.reduce((a,r)=>a+r.s.r,0),done=rows.filter(r=>pctOf(r.id)>=100).length;
@@ -501,22 +571,23 @@ function drawReport(){const esc=x=>String(x).replace(/[&<>]/g,c=>({'&':'&amp;','
  <div class="noprint row" style="justify-content:space-between"><button class="ghost" data-back>← Back</button><button class="go" id="printBtn">Print report</button></div>
  <p class="noprint" id="printNote" style="color:var(--soft);font-size:14px;text-align:right;margin:6px 0 0"></p>
  <h2>Fraction Bakery progress report</h2><p class="sub">Made ${new Date().toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'})} from the practice saved on this device.</p>
- <div class="kpi"><div><b>${st.length}</b> of ${rows.length}<span>stations started</span></div><div><b>${done}</b><span>stations complete</span></div><div><b>${A}</b><span>problems answered</span></div><div><b>${A?Math.round(Rt/A*100):0}%</b><span>right on the first try</span></div></div>
+ <div class="kpi"><div><b>${st.length}</b> of ${rows.length}<span>stations started</span></div><div><b>${done}</b><span>stations complete</span></div><div><b>${REWARDS.filter(r=>totCookies()>=r[0]).length} of ${REWARDS.length}</b><span>bakery rewards unlocked</span></div><div><b>${A}</b><span>problems answered</span></div><div><b>${A?Math.round(Rt/A*100):0}%</b><span>right on the first try</span></div></div>
  ${st.length?'':'<p>No practice saved on this device yet. Pick a station and the report fills in as you go.</p>'}
  <h3>Most common mistakes</h3>${mis.length?`<ol class="mis">${mis.slice(0,6).map(([k,n])=>`<li><b>${MIS[k][0]}</b> <span>(${n} time${n>1?'s':''})</span><br><small>${MIS[k][1]}</small></li>`).join('')}</ol>`:'<p>No named mistakes recorded yet.</p>'}
  ${weak.length?`<h3>Worth more practice</h3><p>${weak.map(esc).join(', ')} (below 60% right on the first try).</p>`:''}
- ${tbl('Fractions')}${tbl('Decimals')}
+ ${tbl('Fractions')}${tbl('Decimals')}${tbl('Bakery')}
  ${rows.length>st.length?`<h3>Not started yet</h3><p class="small">${rows.filter(r=>!r.s.a).map(r=>esc(r.t.name)).join(' · ')}</p>`:''}
  <p class="small">Progress: 15 right answers fill 70% of a station, reaching Master Chef fills the rest. Accuracy counts each problem's first try.</p></div>`;
  document.querySelector('#report [data-back]').addEventListener('click',()=>history.length>1?history.back():location.hash='');
  document.getElementById('printBtn').addEventListener('click',()=>{try{window.print()}catch(e){}document.getElementById('printNote').textContent='If no print window opened, press Ctrl+P (or ⌘P).'})}
 function show(v){for(const s of document.querySelectorAll('.view'))s.classList.toggle('on',s.id===v);scrollTo(0,0)}
 function route(){const h=location.hash.slice(1);const t=T.find(x=>x.id===h);
- const sec=t?(G[0][1].includes(t.id)?'fractions':'decimals'):h;document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href').slice(1)===sec));
- if(t){cur=t;grp=G[0][1].includes(t.id)?'fractions':'decimals';show('practice');render();say('sayP',pick(['Let\'s bake!','You\'ve got this!','Take your time.','Ready, chef?']),'happy')}
+ const sec=t?G.find(g=>g[1].includes(t.id))[0].toLowerCase():h;document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href').slice(1)===sec));
+ if(t){cur=t;grp=G.find(g=>g[1].includes(t.id))[0].toLowerCase();show('practice');render();say('sayP',pick(['Let\'s bake!','You\'ve got this!','Take your time.','Ready, chef?']),'happy')}
  else if(h==='report'){drawReport();show('report')}
- else if(h==='fractions'||h==='decimals'){grp=h;drawNav();document.getElementById('mTitle').textContent=h==='fractions'?'Fractions':'Decimals';show('menu');
-  say('sayM',h==='fractions'?'Pick a station! Each one bakes up a different kind of fraction puzzle.':'Decimals are fractions in disguise! Pick a station.','happy')}
+ else if(h==='mybakery'){drawBakery();show('mybakery')}
+ else if(h==='fractions'||h==='decimals'||h==='bakery'){grp=h;drawNav();document.getElementById('mTitle').textContent={fractions:'Fractions',decimals:'Decimals',bakery:'Run the bakery'}[h];show('menu');
+  say('sayM',h==='bakery'?'Customers are coming! Cut cakes, scoop recipes and run the till. Every job uses your fraction and decimal skills.':h==='fractions'?'Pick a station! Each one bakes up a different kind of fraction puzzle.':'Decimals are fractions in disguise! Pick a station.','happy')}
  else{drawNav();show('home');say('sayH','Hi, I\'m <b>Chef Pip</b>! Welcome to my bakery. What shall we bake today?','happy')}}
 function drawSide(){const tot=T.reduce((a,t)=>a+((S[t.id]||{}).r||0),0);
  document.getElementById('jar').innerHTML=Array(Math.min(tot,60)).fill('<i></i>').join('')+(tot>60?`<b style="align-self:center">+${tot-60}</b>`:'');
@@ -535,29 +606,30 @@ function render(){
  seen.push(key);if(seen.length>40)seen.shift();try{localStorage.setItem(K+'r',JSON.stringify(RS))}catch(e){}
  tries=0;done=false;lineVal=null;ordSel=[];lastGiven=null;cutN=1;cupVal=0;
  let body='';
- if(P.cut){shade=[];body=`<div class="vis" id="cv"></div><div class="row"><button class="ghost" id="cminus">− Fewer slices</button><b id="cn" style="min-width:90px;text-align:center"></b><button class="ghost" id="cplus">More slices +</button></div><div class="row" style="margin-top:12px"><button class="go" id="check">Check</button></div>`}
- else if(P.cup){body=`<div class="vis"><svg id="cup" viewBox="0 0 220 270" width="220" style="touch-action:none;cursor:ns-resize" role="slider" tabindex="0" aria-label="jug fill level" aria-valuemin="0" aria-valuemax="${P.cup.d}"></svg></div><div class="row"><button class="go" id="check">Check</button></div>`}
+ if(P.cut){shade=[];body=`${P.vis?`<div class="vis">${P.vis}</div>`:''}<div class="vis" id="cv"></div><div class="row"><button class="ghost" id="cminus">− Fewer slices</button><b id="cn" style="min-width:90px;text-align:center"></b><button class="ghost" id="cplus">More slices +</button></div><div class="row" style="margin-top:12px"><button class="go" id="check">Check</button></div>`}
+ else if(P.cup){body=`${P.vis?`<div class="vis">${P.vis}</div>`:''}${P.cup.scoop?`<div class="row"><button class="ghost" id="sminus">− Take a scoop out</button><button class="ghost" id="splus">Add a scoop +</button></div>`:''}<div class="vis"><svg id="cup" viewBox="0 0 220 270" width="220" style="touch-action:none;cursor:ns-resize" role="slider" tabindex="0" aria-label="${P.cup.scoop?'mixing bowl, scoops added':'jug fill level'}" aria-valuemin="0" aria-valuemax="${P.cup.d}"></svg></div><div class="row"><button class="go" id="check">Check</button></div>`}
  else if(P.order){body=`<div class="opts" id="pool">${P.order.map((o,i)=>`<button class="opt" data-o="${i}">${o.h}</button>`).join('')}</div><div class="vis" id="slots" style="min-height:90px;font-size:30px"></div><div class="row"><button class="ghost" id="undo">Start over</button><button class="go" id="check">Check</button></div>`}
  else if(P.build){shade=Array(P.build.d).fill(false);body=`<div class="vis" id="bv"></div><div class="row"><button class="go" id="check">Check</button></div>`}
  else if(P.line){body=`<div class="vis"><svg id="ln" viewBox="0 0 520 120" width="520" style="touch-action:none;cursor:pointer" role="slider" tabindex="0" aria-label="number line" aria-valuemin="0" aria-valuemax="1"></svg></div><div class="row"><button class="go" id="check">Check</button></div>`}
  else{body=`<div class="vis">${P.vis}${P.input?`<input class="n" id="in" inputmode="decimal" aria-label="answer" style="width:140px">`:''}</div>`+
   (P.mc?`<div class="opts">${P.mc.map(o=>`<button class="opt" data-v="${o.v}"${/^\d+\/\d+$/.test(o.v)?` aria-label="${speak(...o.v.split('/'))}"`:{'<':' aria-label="is less than"','>':' aria-label="is greater than"','=':' aria-label="is equal to"'}[o.v]||''}>${o.h}</button>`).join('')}</div>`:`<div class="row"><button class="go" id="check">Check</button></div>`)}
  stage.innerHTML=`<div class="lvl" id="lvl"></div><div class="learn">${cur.learn}</div><p class="q">${P.q}</p>${body}<div id="fb"></div><div class="foot"><button class="ghost" id="hint">Hint</button><button class="ghost" id="next">Skip / Next →</button></div>`;
- if(P.build)drawBuild();if(P.line)drawLine();if(P.cut)drawCut();if(P.cup)drawCup();if(P.order)drawSlots();drawLvl();
+ if(P.build)drawBuild();if(P.line)drawLine();if(P.cut)drawCut();if(P.cup)drawCup();if(P.cust){const cb=document.getElementById('check');if(cb)cb.textContent='Serve it'}if(P.order)drawSlots();drawLvl();
  const i=document.getElementById('in');if(i){i.focus();for(const el of stage.querySelectorAll('input.n'))el.addEventListener('keydown',e=>{if(e.key==='Enter')check()})}
  drawNav();drawSide();
 }
 function drawCut(){const v=document.getElementById('cv');if(shade.length!==cutN)shade=Array(cutN).fill(false);
  v.innerHTML=pie(0,cutN,230,true,shade);document.getElementById('cn').textContent=`${cutN} slice${cutN>1?'s':''}`;
  v.querySelectorAll('.slice').forEach(el=>el.addEventListener('click',()=>{if(done)return;shade[+el.dataset.i]=!shade[+el.dataset.i];drawCut()}))}
-function drawCup(){const s=document.getElementById('cup'),{d,dec}=P.cup,top=24,bot=244,H=bot-top,lv=bot-cupVal/d*H;
+function drawCup(){const s=document.getElementById('cup'),{d,dec}=P.cup,top=24,bot=244,H=bot-top,lv=bot-Math.min(cupVal,d)/d*H;
  let h=`<defs><clipPath id="jc"><path d="M40 ${top}h120l-8 ${H}H48z"/></clipPath><linearGradient id="jw" x1="0" x2="1"><stop offset="0" stop-color="${dec?'#ff9f43':'#5cc6ff'}"/><stop offset="1" stop-color="${dec?'#ffc56b':'#a7e3ff'}"/></linearGradient></defs>`;
  h+=`<rect x="34" y="${bot+6}" width="132" height="10" rx="5" fill="rgba(0,0,0,.12)"/><g clip-path="url(#jc)"><rect x="30" y="${lv}" width="140" height="${bot-lv+2}" fill="url(#jw)"/><path d="M30 ${lv}q35 -6 70 0t70 0" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/></g>`;
  h+=`<path d="M40 ${top}h120l-8 ${H}H48z" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/><path d="M160 ${top+30}q34 6 30 50t-34 46" fill="none" stroke="var(--ink)" stroke-width="5"/>`;
  for(let i=1;i<d;i++){const y=bot-i/d*H;h+=`<line x1="40" y1="${y}" x2="${i%5==0&&d==10?78:66}" y2="${y}" stroke="var(--ink)" stroke-width="3"/>`;if(done)h+=`<text x="8" y="${y+5}" font-size="13" fill="var(--soft)" font-family="Fredoka">${dec?fmt(i/10):i+'/'+d}</text>`}
- h+=`<text x="100" y="${bot+34}" text-anchor="middle" font-size="15" fill="var(--soft)" font-family="Fredoka">${dec?fmt(cupVal/10)+' L':cupVal+'/'+d+' full'}</text>`;
+ h+=`<text x="100" y="${bot+34}" text-anchor="middle" font-size="15" fill="var(--soft)" font-family="Fredoka">${P.cup.scoop?`${cupVal} scoop${cupVal==1?'':'s'} of ${'1/'+d} cup`:dec?fmt(cupVal/10)+' L':cupVal+'/'+d+' full'}</text>`;
+ if(cupVal>d)h+=`<path d="M40 ${top}q-10 30 -16 70M160 ${top}q10 40 18 80" stroke="${dec?'#ffc56b':'#5cc6ff'}" stroke-width="9" stroke-linecap="round" fill="none"/><ellipse cx="100" cy="${top-4}" rx="66" ry="10" fill="${dec?'#ffc56b':'#a7e3ff'}"/>`;
  s.innerHTML=h;s.setAttribute('aria-valuenow',cupVal)}
-function cupAt(e){const s=document.getElementById('cup'),r=s.getBoundingClientRect(),y=(e.clientY-r.top)/r.height*270;cupVal=Math.max(0,Math.min(P.cup.d,Math.round((244-y)/220*P.cup.d)));drawCup()}
+function cupAt(e){if(P.cup.scoop)return;const s=document.getElementById('cup'),r=s.getBoundingClientRect(),y=(e.clientY-r.top)/r.height*270;cupVal=Math.max(0,Math.min(P.cup.d,Math.round((244-y)/220*P.cup.d)));drawCup()}
 function drawBuild(){const v=document.getElementById('bv');v.innerHTML=P.build.kind==='pie'?pie(0,P.build.d,220,true,shade):bar(0,P.build.d,Math.min(420,stage.clientWidth-60),70,true,shade);
  v.querySelectorAll('.slice').forEach(el=>el.addEventListener('click',()=>{if(done)return;shade[+el.dataset.i]^=1;drawBuild()}))}
 const MX=()=>P.lineMax||1,LD=()=>(P.lineD||10)*MX(),SP=()=>460/LD();
@@ -577,7 +649,8 @@ function ding(){if(muted)return;try{AC=AC||new (window.AudioContext||window.webk
 }catch(e){}}
 const sb=document.getElementById('sound');const drawSb=()=>{sb.textContent=muted?'Sound off':'Sound on';sb.setAttribute('aria-pressed',String(!muted))};drawSb();
 sb.addEventListener('click',()=>{muted=!muted;try{localStorage.setItem(K+'m',muted?'1':'0')}catch(e){}drawSb();if(!muted)ding()});
-function feedback(ok,msg){if(lvMsg){say('sayP',lvMsg,ok?'wow':'happy');lvMsg='';const fb=document.getElementById('fb');fb.className=ok?'ok pop':'no pop';fb.innerHTML=msg;return}
+function feedback(ok,msg){if(P&&P.cust&&document.getElementById('cust')){document.getElementById('cust').innerHTML=custSvg(P.cust,ok?'happy':'frown');document.getElementById('custSay').innerHTML=ok?pick(['Thank you! It looks delicious!','Perfect! You\'re the best baker in town!','Yum! Just what I wanted!']):pick(['Hmm, that\'s not quite what I asked for.','Ooh, close! Could you try again?'])}
+ if(lvMsg){say('sayP',lvMsg,ok?'wow':'happy');lvMsg='';const fb=document.getElementById('fb');fb.className=ok?'ok pop':'no pop';fb.innerHTML=msg;return}
  if(document.getElementById('sayP'))say('sayP',ok?pick(['Delicious!','Chef\'s kiss!','Bravo!','Yummy work!']):pick(['Hmm, let\'s think…','Almost! Check the hint.','Try another way!']),ok?'wow':'think');const fb=document.getElementById('fb');fb.className=ok?'ok pop':'no pop';fb.innerHTML=msg;void fb.offsetWidth}
 const LVN=['','Apprentice','Baker','Master Chef'],LVD=['','smaller, friendlier numbers','bigger numbers and more pieces','the biggest numbers and trickiest problems'];
 const left=id=>{const s=S[id]||{};return Math.max(0,GOAL-(s.r||0))};
@@ -605,12 +678,25 @@ const MIS={
  roundway:['Rounded the wrong way','Look at the next digit: 5 or more rounds up, 4 or less stays.'],
  zero:['Mixed up zeros in decimals','A zero at the end changes nothing. A zero right after the point does.'],
  cutscale:['Shaded the top number of slices','With more slices, each part is several slices: 3/4 of 8 slices is 6 slices.'],
- jugwrong:['Counted the marks from the top','Fill from the bottom: count up one mark for each part.']};
+ jugwrong:['Counted the marks from the top','Fill from the bottom: count up one mark for each part.'],
+ flipshare:['Flipped the fraction','Pies go on top, friends go on the bottom: 3 pies for 4 friends is 3/4 of a pie each.'],
+ overfill:['Too many scoops','Count how many small scoops make the amount the recipe needs.'],
+ underfill:['Not enough scoops','The bowl needs more. How many small scoops make the recipe amount?'],
+ halfdouble:['Doubled instead of halved (or the other way round)','Half a batch means ÷ 2. A double batch means × 2.'],
+ scaleboth:['Changed the top and the bottom the same way','That makes an equal fraction, the same amount. To double, multiply only the top.']};
+const OOPS={
+ cake:['Whoops! That cake came out a bit wonky. Let\'s fix it!','<svg viewBox="0 0 120 90" width="96" aria-hidden="true"><ellipse cx="60" cy="84" rx="46" ry="5" fill="rgba(0,0,0,.12)"/><g transform="rotate(-9 60 70)"><rect x="22" y="52" width="76" height="28" rx="6" fill="#ffb547" stroke="#8a5a2b" stroke-width="3"/><rect x="32" y="30" width="52" height="24" rx="6" fill="#f3b8e0" stroke="#8a5a2b" stroke-width="3"/></g><path d="M74 22q6-14 14-4" fill="none" stroke="#d93a3a" stroke-width="3"/><circle cx="90" cy="18" r="6" fill="#d93a3a"/></svg>'],
+ bowl:['Splosh! The bowl overflowed (or came up short). Let\'s measure again!','<svg viewBox="0 0 120 90" width="96" aria-hidden="true"><path d="M30 26q-10-14 6-14q4-10 16-4q12-10 22 2q16-2 12 14z" fill="#fff8ec" stroke="#8a5a2b" stroke-width="2"/><path d="M14 40h92q-6 40-46 40t-46-40z" fill="#5cc6ff" stroke="#1f6f99" stroke-width="3"/><path d="M14 40q-4 18-10 22M106 40q6 14 8 26" stroke="#fff8ec" stroke-width="6" stroke-linecap="round"/></svg>'],
+ cupcake:['Oh no, the sprinkles slid right off! Let\'s look again.','<svg viewBox="0 0 120 90" width="96" aria-hidden="true"><path d="M38 50h44l-6 34H44z" fill="#ffb547" stroke="#8a5a2b" stroke-width="3"/><path d="M32 52q-2-22 28-24q32 2 28 24z" fill="#f3b8e0" stroke="#8a5a2b" stroke-width="3" transform="rotate(14 60 40)"/><g stroke-width="4" stroke-linecap="round"><path d="M12 80l4-3" stroke="#2fb38a"/><path d="M98 82l5 1" stroke="#d93a3a"/><path d="M22 70l2 4" stroke="#5cc6ff"/><path d="M104 70l3-3" stroke="#ffd36b"/></g></svg>']};
+function oopsHtml(tag){let k='cake';if(P&&P.cust)k='cust';else if(tag==='overfill'||tag==='underfill'||(P&&P.cup))k='bowl';else if(['place','align','longer','shorter','roundway','zero'].includes(tag))k='cupcake';
+ if(k==='cust')return `<div class="oops">${custSvg(P.cust,'frown')}<span>${P.cust.name} looks puzzled. That\'s not quite the order, but every baker gets a mix-up sometimes!</span></div>`;
+ return `<div class="oops">${OOPS[k][1]}<span>${OOPS[k][0]}</span></div>`}
 function placeWhy(v){const a=parseFloat(v),b=parseFloat(this.ans);return a&&b&&a!==b&&[10,100,1000,.1,.01,.001].some(m=>Math.abs(a-b*m)<1e-9*Math.max(1,a))?'place':null}
 function lenWhy(v,o){const d=s=>(s.split('.')[1]||'').length;return d(v)>d(o)?'longer':d(v)<d(o)?'shorter':null}
-function score(ok){const s=S[cur.id]||(S[cur.id]={r:0,a:0});s.a++;s.lv=s.lv||1;
+function score(ok){const before=totCookies();const s=S[cur.id]||(S[cur.id]={r:0,a:0});s.a++;s.lv=s.lv||1;
  if(ok){s.r++;S._streak=(S._streak||0)+1;s.up=(s.up||0)+1;s.dn=0;if(s.up>=3&&s.lv<3){s.lv++;s.up=0;lvMsg=`Level up! You're a <b>${LVN[s.lv]}</b> now. Trickier ones coming!`}}
  else{S._streak=0;s.dn=(s.dn||0)+1;s.up=0;if(s.dn>=2&&s.lv>1){s.lv--;s.dn=0;lvMsg=`Let's practise some easier ones for a bit. You'll be back up soon!`}}
+ const got=REWARDS.filter(r=>before<r[0]&&totCookies()>=r[0]);if(got.length)lvMsg=(lvMsg?lvMsg+'<br>':'')+`New for your bakery: <b>${got.map(r=>r[1]).join(' and ')}</b>! <a href="#mybakery">See My Bakery</a>`;
  save();drawNav();drawSide();drawLvl()}
 function drawLvl(){const el=document.getElementById('lvl');if(!el)return;const s=S[cur.id]||{},lv=lvOf(cur.id),need=3-(s.up||0);
  const pc=pctOf(cur.id);el.innerHTML=`<span class="prog">${pbar(pc,1)}<b>${pc>=100?'Station complete!':pc+'% complete'}</b></span><span class="dots">${[1,2,3].map(i=>`<i class="${i<=lv?'on':''}"></i>`).join('')}</span> Level ${lv}: <b>${LVN[lv]}</b><button type="button" class="lvbtn" aria-expanded="${lvOpen}" aria-controls="lvmore">${lvOpen?'Hide details':'Level details'}</button><span id="lvmore" class="lvmore"><small>${lv<3?` · ${need} right in a row to level up to <b>${LVN[lv+1]}</b> (${LVD[lv+1]})`:' · top level: '+LVD[3]}</small><small class="togo">${pc>=100?'Every question here is done. Keep practising for fun!':`${left(cur.id)?left(cur.id)+' more right answer'+(left(cur.id)>1?'s':'')+(lv<3?' and reach Master Chef':'')+' to finish this station':'Reach Master Chef to finish this station'}`}</small></span>`;el.classList.toggle('open',lvOpen)}
@@ -623,15 +709,16 @@ function result(ok,given){
  else{tries++;const tag=P.why&&lastGiven!=null?P.why.call(P,lastGiven):null;
   if(tag&&MIS[tag]){const m=S._mist||(S._mist={});m[tag]=(m[tag]||0)+1;save()}
   const tip=tag&&MIS[tag]?`<b>${MIS[tag][0]}?</b> ${MIS[tag][1]} `:'';
-  if(tries===1){score(false);feedback(false,tip?'Not quite. '+tip+'Try again!':'Not quite. Try again! '+P.hint)}
-  else{done=true;feedback(false,`${tip}The answer is <b>${P.show??(P.line?fmt(P.line/10):P.build?F(P.build.n,P.build.d):P.ans)}</b>. <button class="go" id="next2" style="margin-left:10px">Next</button>`);
+  const oo=oopsHtml(tag);
+  if(tries===1){score(false);feedback(false,oo+(tip?'Not quite. '+tip+'Try again!':'Not quite. Try again! '+P.hint))}
+  else{done=true;feedback(false,`${oo}${tip}The answer is <b>${P.show??(P.line?fmt(P.line/10):P.build?F(P.build.n,P.build.d):P.ans)}</b>. <button class="go" id="next2" style="margin-left:10px">Next</button>`);
    document.getElementById('next2').addEventListener('click',render);if(P.line){lineVal=P.line;drawLine()}if(P.cup){cupVal=P.cup.t;drawCup()}}}
 }
 function check(){
  if(done)return;
  if(P.build){const c=shade.filter(Boolean).length;if(!c)return feedback(false,'Tap some pieces first.');const ok=c===P.build.n;result(ok);if(!ok&&!done)feedback(false,`You shaded ${c} pieces. `+P.hint);return}
  if(P.cut){const c=shade.filter(Boolean).length;lastGiven=[cutN,c];if(cutN!==P.cut.need)return feedback(false,`Count your slices: you have ${cutN}, but you need ${P.cut.need}. Use the More / Fewer buttons.`);if(!c)return feedback(false,'Now tap slices to shade them.');return result(c===P.cut.a*P.cut.k)}
- if(P.cup){if(!cupVal)return feedback(false,'Drag the water up, or tap a mark.');lastGiven=cupVal;return result(cupVal===P.cup.t)}
+ if(P.cup){if(!cupVal)return feedback(false,P.cup.scoop?'Tap Add a scoop to fill the bowl.':'Drag the water up, or tap a mark.');lastGiven=cupVal;return result(cupVal===P.cup.t)}
  if(P.order){if(ordSel.length<P.order.length)return feedback(false,'Tap all of them first.');const ok=ordSel.join()===P.ans;if(!ok&&tries===0){ordSel=[];drawSlots()}return result(ok)}
  if(P.line){if(lineVal===null)return feedback(false,'Place the cupcake first.');return result(lineVal===P.line)}
  const i=document.getElementById('in');let v=(i.value||'').trim().replace(/^\$/,'');if(!v)return feedback(false,'Type an answer first.');lastGiven=v;
@@ -644,6 +731,7 @@ function check(){
 stage.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.o!==undefined){if(!done&&!ordSel.includes(+b.dataset.o)){ordSel.push(+b.dataset.o);drawSlots()}return}
  if(b.classList.contains('lvbtn')){lvOpen=!lvOpen;drawLvl();document.querySelector('.lvbtn').focus();return}
+ if(b.id==='splus'||b.id==='sminus'){if(!done){cupVal=Math.max(0,Math.min(P.cup.d+2,cupVal+(b.id==='splus'?1:-1)));drawCup()}return}
  if(b.id==='cplus'||b.id==='cminus'){if(!done){cutN=Math.max(1,Math.min(12,cutN+(b.id==='cplus'?1:-1)));drawCut()}return}
  if(b.id==='undo'){if(!done){ordSel=[];drawSlots()}return}
  if(b.classList.contains('opt')){if(done||b.disabled)return;lastGiven=b.dataset.v;const ok=b.dataset.v===P.ans;b.classList.add(ok?'right':'wrong');if(!ok)b.disabled=true;result(ok);
@@ -661,7 +749,7 @@ document.querySelector('[data-go]').addEventListener('click',()=>location.hash='
 document.getElementById('homeBtn').addEventListener('click',()=>location.hash='');
 document.getElementById('backM').addEventListener('click',()=>location.hash=grp);
 addEventListener('hashchange',route);
-document.getElementById('artF').innerHTML=pie(3,4,90)+pie(5,8,90);document.getElementById('artD').innerHTML=grid100(35).replace('width="200" height="200"','width="90" height="90"')+bar(7,10,120,40);
+document.getElementById('artB').innerHTML=custSvg({name:'Bea',kind:'bear',col:'#c98a4b'},'happy')+pie(3,4,80);document.getElementById('artF').innerHTML=pie(3,4,90)+pie(5,8,90);document.getElementById('artD').innerHTML=grid100(35).replace('width="200" height="200"','width="90" height="90"')+bar(7,10,120,40);
 document.getElementById('reset').addEventListener('click',e=>{if(e.target.dataset.sure){S={};save();e.target.textContent='Empty the jar';delete e.target.dataset.sure;drawNav();drawSide()}else{e.target.dataset.sure=1;e.target.textContent='Tap again to empty'}});
 route();
 if('serviceWorker' in navigator&&location.protocol==='https:'&&location.hostname.endsWith('github.io'))navigator.serviceWorker.register('sw.js').catch(()=>{});
