@@ -4,6 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fraction Bakery</title>
+<meta name="description" content="Free fraction and decimal practice for grades 3 to 5. Slice pies, share cakes and count coins with Chef Pip in 40 practice stations. No ads, no accounts, works offline.">
+<meta name="theme-color" content="#d93a3a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="canonical" href="https://liybrary.github.io/Fraction-bakery/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LIYbrary">
+<meta property="og:title" content="Fraction Bakery: fractions and decimals practice">
+<meta property="og:description" content="Free fraction and decimal practice for grades 3 to 5, with Chef Pip.">
+<meta property="og:url" content="https://liybrary.github.io/Fraction-bakery/">
+<meta property="og:image" content="https://liybrary.github.io/Fraction-bakery/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Fraction Bakery","url":"https://liybrary.github.io/Fraction-bakery/","description":"Free fraction and decimal practice for grades 3 to 5.","educationalLevel":"Grades 3-5","teaches":["Fractions","Decimals","Equivalent fractions","Mixed numbers","Decimal place value"],"isAccessibleForFree":true,"inLanguage":"en","isPartOf":{"@type":"WebSite","name":"LIYbrary","url":"https://liybrary.github.io/"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -150,6 +163,7 @@ header{flex-wrap:wrap}.links{display:flex;gap:6px;flex-wrap:wrap}
   <div class="jar" id="jar"></div>
   <div id="stats" style="margin-top:14px"></div>
   <button class="ghost" id="reset" style="margin-top:14px;width:100%">Empty the jar</button>
+  <p style="margin:12px 0 0;font-size:14px;text-align:center"><a href="privacy.html" style="color:var(--soft)">Privacy</a> · <a href="https://liybrary.github.io/" style="color:var(--soft)">More LIYbrary apps</a></p>
  </aside>
 </main>
 <script>
@@ -472,6 +486,7 @@ addEventListener('hashchange',route);
 document.getElementById('artF').innerHTML=pie(3,4,90)+pie(5,8,90);document.getElementById('artD').innerHTML=grid100(35).replace('width="200" height="200"','width="90" height="90"')+bar(7,10,120,40);
 document.getElementById('reset').addEventListener('click',e=>{if(e.target.dataset.sure){S={};save();e.target.textContent='Empty the jar';delete e.target.dataset.sure;drawNav();drawSide()}else{e.target.dataset.sure=1;e.target.textContent='Tap again to empty'}});
 route();
+if('serviceWorker' in navigator&&location.protocol==='https:'&&location.hostname.endsWith('github.io'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
 </body>
