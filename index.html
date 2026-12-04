@@ -45,6 +45,11 @@ nav button.on{background:var(--butter);border-color:var(--butter);color:#3a1f17;
 nav .st{font-size:13px;color:var(--soft)}nav button.on .st{color:#5b3a2a}
 main{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:20px;padding:18px max(5vw,16px) 40px;max-width:1240px;margin:auto}
 .card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,30px)}
+.pb{display:block;height:10px;border-radius:99px;background:rgba(0,0,0,.12);overflow:hidden;margin:6px 0 4px}
+.pb>span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2fb38a,#7ee0b8);transition:width .4s}
+.pb.big{width:160px;height:14px;margin:0;background:var(--empty);border:2px solid var(--line)}
+.door .pb{background:rgba(255,255,255,.3);margin-top:6px}.door .pb>span{background:#fff}
+.prog{display:inline-flex;align-items:center;gap:8px;margin-right:10px}.prog b{color:var(--ink)!important}
 .lvl{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:16px;margin-bottom:12px}
 .lvl small{color:var(--soft);font-size:14px}.lvl b{color:var(--redd)}
 .dots{display:inline-flex;gap:4px}.dots i{width:14px;height:14px;border-radius:50%;background:var(--empty);border:2px solid var(--fill)}.dots i.on{background:var(--fill)}
@@ -421,9 +426,10 @@ function chef(id,mood='happy'){const el=document.getElementById(id);if(!el)retur
  <path d="M30 40q-14-22 8-26q6-14 22-10q16-4 22 10q22 4 8 26z" fill="#fff" stroke="#3a1f17" stroke-width="3"/><rect x="30" y="34" width="60" height="10" rx="3" fill="#fff" stroke="#3a1f17" stroke-width="3"/></svg>`}
 function say(id,t,mood){const b=document.getElementById(id);if(b)b.innerHTML=t;chef(id.replace('say','chef'),mood)}
 function drawNav(){const ids=G.find(g=>g[0].toLowerCase()===grp)[1];
- nav.innerHTML=ids.map((id,i)=>{const t=T.find(x=>x.id===id),s=S[id]||{r:0,a:0};return`<button class="tile c${i%6}" data-t="${id}"><span class="g">${GL[id]}</span><span><b>${t.name}</b><br><small>${s.a?`★ ${s.r} right · Lv ${s.lv||1}`:ADV.has(id)?'Grades 5–6':NEW.has(id)?'Tricky one!':'New!'}</small></span></button>`}).join('');
+ nav.innerHTML=ids.map((id,i)=>{const t=T.find(x=>x.id===id),s=S[id]||{r:0,a:0};return`<button class="tile c${i%6}" data-t="${id}"><span class="g">${GL[id]}</span><span><b>${t.name}</b><br>${pbar(pctOf(id))}<small>${pctOf(id)>=100?'Complete! ★':s.a?`${pctOf(id)}% · Lv ${s.lv||1}`:ADV.has(id)?'Grades 5–6':NEW.has(id)?'Tricky one!':'New!'}</small></span></button>`}).join('');
  const tot=T.reduce((a,t)=>a+((S[t.id]||{}).r||0),0);document.getElementById('topScore').textContent=`${tot} cookie${tot==1?'':'s'}`;
- const gs=n=>G.find(g=>g[0]===n)[1].reduce((a,id)=>a+((S[id]||{}).r||0),0);document.getElementById('pF').textContent=`${G[0][1].length} stations · ★ ${gs('Fractions')}`;document.getElementById('pD').textContent=`${G[1][1].length} stations · ★ ${gs('Decimals')}`}
+ const gp=n=>{const ids=G.find(g=>g[0]===n)[1];return Math.round(ids.reduce((a,id)=>a+pctOf(id),0)/ids.length)};
+ document.getElementById('pF').innerHTML=`${G[0][1].length} stations · ${gp('Fractions')}% done`+pbar(gp('Fractions'));document.getElementById('pD').innerHTML=`${G[1][1].length} stations · ${gp('Decimals')}% done`+pbar(gp('Decimals'))}
 function show(v){for(const s of document.querySelectorAll('.view'))s.classList.toggle('on',s.id===v);scrollTo(0,0)}
 function route(){const h=location.hash.slice(1);const t=T.find(x=>x.id===h);
  const sec=t?(G[0][1].includes(t.id)?'fractions':'decimals'):h;document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href').slice(1)===sec));
@@ -481,6 +487,9 @@ function feedback(ok,msg){if(lvMsg){say('sayP',lvMsg,ok?'wow':'happy');lvMsg='';
  if(document.getElementById('sayP'))say('sayP',ok?pick(['Delicious!','Chef\'s kiss!','Bravo!','Yummy work!']):pick(['Hmm, let\'s think…','Almost! Check the hint.','Try another way!']),ok?'wow':'think');const fb=document.getElementById('fb');fb.className=ok?'ok pop':'no pop';fb.innerHTML=msg;void fb.offsetWidth}
 const LVN=['','Apprentice','Baker','Master Chef'];
 const lvOf=id=>(S[id]&&S[id].lv)||1;
+// Station progress (this device): 15 right answers fill 70%, reaching Master Chef fills the other 30%.
+const GOAL=15,pctOf=id=>{const s=S[id]||{};return Math.round(Math.min(GOAL,s.r||0)/GOAL*70+((s.lv||1)-1)/2*30)};
+const pbar=(p,big)=>`<span class="pb${big?' big':''}" role="progressbar" aria-valuenow="${p}" aria-valuemin="0" aria-valuemax="100" aria-label="Station progress"><span style="width:${p}%"></span></span>`;
 // Difficulty guess for any problem: bigger numbers, more decimal places and more pieces make it harder.
 function diff(p){const t=(p.q+' '+(p.vis||'')+' '+p.ans+' '+(p.mc?p.mc.map(o=>o.v).join(' '):'')+' '+(p.order?p.order.map(o=>o.h).join(' '):'')).replace(/<[^>]+>/g,' ');
  const nums=t.match(/\d+(\.\d+)?/g)||[];let sc=0;for(const x of nums){sc+=Math.log10(1+parseFloat(x));if(x.includes('.'))sc+=.4*(x.split('.')[1].length)}
@@ -491,7 +500,7 @@ function score(ok){const s=S[cur.id]||(S[cur.id]={r:0,a:0});s.a++;s.lv=s.lv||1;
  else{S._streak=0;s.dn=(s.dn||0)+1;s.up=0;if(s.dn>=2&&s.lv>1){s.lv--;s.dn=0;lvMsg=`Let's practise some easier ones for a bit. You'll be back up soon!`}}
  save();drawNav();drawSide();drawLvl()}
 function drawLvl(){const el=document.getElementById('lvl');if(!el)return;const s=S[cur.id]||{},lv=lvOf(cur.id),need=3-(s.up||0);
- el.innerHTML=`<span class="dots">${[1,2,3].map(i=>`<i class="${i<=lv?'on':''}"></i>`).join('')}</span> Level ${lv}: <b>${LVN[lv]}</b><small>${lv<3?` · ${need} right in a row to level up`:' · top level!'}</small>`}
+ const pc=pctOf(cur.id);el.innerHTML=`<span class="prog">${pbar(pc,1)}<b>${pc>=100?'Station complete!':pc+'% complete'}</b></span><span class="dots">${[1,2,3].map(i=>`<i class="${i<=lv?'on':''}"></i>`).join('')}</span> Level ${lv}: <b>${LVN[lv]}</b><small>${lv<3?` · ${need} right in a row to level up`:' · top level!'}</small>`}
 const cheers=['Yum, that\'s right!','Perfect slice!','You nailed it!','Sweet! Correct!','Fresh out of the oven: correct!'];
 function result(ok,given){
  if(done)return;
