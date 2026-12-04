@@ -19,7 +19,7 @@ Fractions and decimals practice for grades 3-6, with pies, cakes and coins.
 ```
 Fraction Bakery turns fractions and decimals into a trip to a friendly bakery. Chef Pip cheers kids on as they slice pies, share cakes and count coins. It's free, with no ads, no accounts and no in-app purchases, and it works offline.
 
-Made for grades 3 to 6, with 45 practice stations:
+Made for grades 3 to 6, with 48 practice stations:
 
 Fractions
 • Name and shade fractions on pies and bars
@@ -39,6 +39,8 @@ Decimals
 • Money: counting coins in dollars and cents
 
 Tricky-one stations target the mistakes kids make most, such as thinking 0.45 is bigger than 0.5, adding the bottom numbers of fractions, or calling unequal pieces "fourths".
+
+Hands-on stations let kids cut pies into slices and fill jugs to the right level. When an answer is wrong, Chef Pip names the mistake (like adding the bottom numbers, or putting the decimal point in the wrong place) and gives a short tip. A printable grown-up report shows progress, accuracy and the most common mistakes for each station.
 
 Each station adapts to your child: three right answers in a row move up a level (Apprentice, Baker, Master Chef) with harder numbers, and two misses in a row step back down. Problems are made fresh every time, and recent problems aren't repeated. Every station starts with a short tip, offers a hint after a wrong answer, and shows the answer after a second try. Right answers fill a cookie jar and play a cheerful chime (which can be turned off). Progress is saved on the device.
 

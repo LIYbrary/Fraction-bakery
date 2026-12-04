@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fraction Bakery</title>
-<meta name="description" content="Free fraction and decimal practice for grades 3 to 6. Slice pies, share cakes and count coins with Chef Pip in 45 practice stations. No ads, no accounts, works offline.">
+<meta name="description" content="Free fraction and decimal practice for grades 3 to 6. Slice pies, share cakes and count coins with Chef Pip in 48 practice stations. No ads, no accounts, works offline.">
 <meta name="theme-color" content="#d93a3a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
@@ -50,6 +50,16 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:20px;padding:18p
 .pb.big{width:160px;height:14px;margin:0;background:var(--empty);border:2px solid var(--line)}
 .door .pb{background:rgba(255,255,255,.3);margin-top:6px}.door .pb>span{background:#fff}
 .prog{display:inline-flex;align-items:center;gap:8px;margin-right:10px}.prog b{color:var(--ink)!important}
+.rep{max-width:920px;margin:auto;padding:22px max(4vw,16px) 50px}.rep h2{font-size:clamp(28px,4vw,38px);margin:22px 0 4px}.rep .sub{color:var(--soft);margin:0 0 18px}
+.rep h3{font-size:21px;margin:26px 0 8px;color:var(--redd)}.rep table{width:100%;border-collapse:collapse;background:var(--card);font-size:16px}
+.rep th,.rep td{text-align:left;padding:8px 10px;border-bottom:1.5px solid var(--line);vertical-align:middle}.rep th{font-size:14px;color:var(--soft);font-weight:500}
+.rep .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.rep td.low{color:var(--redd);font-weight:600}.rep td .pb{width:110px;display:inline-block;vertical-align:middle;margin:0 8px 0 0}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.kpi div{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px}
+.kpi b{font-size:30px;display:block;line-height:1.1}.kpi span{color:var(--soft);font-size:14px;display:block}
+.mis{padding-left:22px}.mis li{margin-bottom:8px}.mis span,.mis small,.small{color:var(--soft)}.small{font-size:14px}.scroll{overflow-x:auto}
+@media print{header,#home,#menu,#practice,.noprint,.links{display:none!important}#report{display:block!important}
+ body{background:#fff!important;color:#000;font-size:12pt}.rep{padding:0;max-width:none}.kpi div,.rep table{background:#fff}.pb{border:1px solid #999}.pb>span{background:#2fb38a!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ tr{break-inside:avoid}h3{break-after:avoid}}
 .lvl{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:16px;margin-bottom:12px}
 .lvl small{color:var(--soft);font-size:14px}.lvl b{color:var(--redd)}
 .dots{display:inline-flex;gap:4px}.dots i{width:14px;height:14px;border-radius:50%;background:var(--empty);border:2px solid var(--fill)}.dots i.on{background:var(--fill)}
@@ -137,7 +147,7 @@ header{flex-wrap:wrap}.links{display:flex;gap:6px;flex-wrap:wrap}
 <body>
 <header>
  <button class="brand" id="homeBtn" aria-label="Go to start">Fraction Bakery</button>
- <div class="links"><a href="#">Home</a><a href="#fractions">Fractions</a><a href="#decimals">Decimals</a></div>
+ <div class="links"><a href="#">Home</a><a href="#fractions">Fractions</a><a href="#decimals">Decimals</a><a href="#report">Report</a></div>
  <div style="display:flex;gap:8px;align-items:center"><button class="cookies" id="sound" style="border:0;color:#fff;font-family:inherit;cursor:pointer;min-height:44px"></button><div class="cookies" id="topScore"></div></div>
 </header>
 <section id="home" class="view">
@@ -161,6 +171,7 @@ header{flex-wrap:wrap}.links{display:flex;gap:6px;flex-wrap:wrap}
  <div class="mrow"><div id="chefM"></div><div class="bubble" id="sayM"></div></div>
  <nav id="nav" class="tiles"></nav>
 </section>
+<section id="report" class="view"></section>
 <main id="practice" class="view">
  <section class="card" id="stage" aria-live="polite"></section>
  <aside class="card side">
@@ -171,6 +182,7 @@ header{flex-wrap:wrap}.links{display:flex;gap:6px;flex-wrap:wrap}
   <div class="jar" id="jar"></div>
   <div id="stats" style="margin-top:14px"></div>
   <button class="ghost" id="reset" style="margin-top:14px;width:100%">Empty the jar</button>
+  <a class="ghost" href="#report" style="display:flex;justify-content:center;align-items:center;margin-top:10px;text-decoration:none">Grown-up report</a>
   <p style="margin:12px 0 0;font-size:14px;text-align:center"><a href="privacy.html" style="color:var(--soft)">Privacy</a> · <a href="https://liybrary.github.io/" style="color:var(--soft)">More LIYbrary apps</a></p>
  </aside>
 </main>
@@ -217,13 +229,13 @@ const T=[
 {id:'equiv',name:'Equivalent',learn:'Multiply the top and bottom by the <b>same</b> number and the fraction stays the same size.',
  gen(){const d=R(2,6),n=R(1,d-1),k=R(2,4),top=Math.random()<.5;
   return{q:'Fill in the missing number.',vis:`<div class="big">${F(n,d)} = ${top?F('<input class="n small" id="in" inputmode="numeric" aria-label="missing numerator">',d*k):F(n*k,'<input class="n small" id="in" inputmode="numeric" aria-label="missing denominator">')}</div><div class="row">${bar(n,d,240,40)}${bar(n*k,d*k,240,40)}</div>`,
-  inline:true,ans:String(top?n*k:d*k),hint:`${d} × ${k} = ${d*k}, so multiply the top by ${k} too.`}}},
+  inline:true,ans:String(top?n*k:d*k),why:v=>+v===(top?n+(d*k-d):d+(n*k-n))?'equivadd':null,hint:`${d} × ${k} = ${d*k}, so multiply the top by ${k} too.`}}},
 {id:'compare',name:'Compare',learn:'Same bottom number? Bigger top wins. Same top number? <b>Smaller</b> bottom means bigger pieces.',
  gen(){let a,b,c,d;const t=R(0,2);
   if(t==0){b=d=R(3,12);a=R(1,b-1);c=R(1,d-1)}else if(t==1){a=c=R(1,4);b=R(a+1,10);d=R(a+1,10)}else{b=pick([2,3,4,5,6,8]);d=b*pick([2,3]);a=R(1,b-1);c=R(1,d-1)}
   const x=a/b,y=c/d,ans=Math.abs(x-y)<1e-9?'=':x>y?'>':'<';
   return{q:'Which sign makes it true?',vis:`<div class="row big">${F(a,b)} <span style="font-size:36px;color:var(--soft)">?</span> ${F(c,d)}</div><div class="row">${bar(a,b,240,40)}${bar(c,d,240,40)}</div>`,
-  mc:['<','=','>'].map(s=>({h:s,v:s})),ans,hint:'Look at the bars: which one is filled further?'}}},
+  mc:['<','=','>'].map(s=>({h:s,v:s})),ans,why:v=>{const ns=a>c?'>':a<c?'<':'=';if(b!=d&&v===ns)return'numonly';if(a==c&&v===(b>d?'>':'<'))return'denbig'},hint:'Look at the bars: which one is filled further?'}}},
 {id:'add',name:'Add & take away',learn:'When the bottom numbers match, just add or subtract the <b>top</b> numbers. The bottom stays the same.',
  gen(){const d=R(4,12),add=Math.random()<.6;let a,b;
   if(add){a=R(1,d-2);b=R(1,d-1-a)}else{a=R(2,d-1);b=R(1,a-1)}
@@ -234,7 +246,7 @@ const T=[
  gen(){const t=Math.random()<.5,n=t?R(1,9):R(1,99),d=t?10:100;
   const back=Math.random()<.35,val=n/d;
   if(back)return{q:`Write ${fmt(val)} as a fraction out of ${d}.`,vis:(t?bar(n,10):grid100(n))+`<div class="big">${fmt(val)} = ${F('<input class="n small" id="in" inputmode="numeric" aria-label="numerator">',d)}</div>`,inline:true,ans:String(n),hint:`${fmt(val)} means ${n} ${t?'tenths':'hundredths'}.`};
-  return{q:'Write this fraction as a decimal.',vis:(t?bar(n,10):grid100(n))+`<div class="big">${F(n,d)} = </div>`,input:true,ans:fmt(val),num:true,hint:`${n} ${t?'tenths':'hundredths'}: ${t?'one digit':'two digits'} after the point.`}}},
+  return{q:'Write this fraction as a decimal.',vis:(t?bar(n,10):grid100(n))+`<div class="big">${F(n,d)} = </div>`,input:true,ans:fmt(val),num:true,why:placeWhy,hint:`${n} ${t?'tenths':'hundredths'}: ${t?'one digit':'two digits'} after the point.`}}},
 {id:'common',name:'Halves & quarters',learn:'Some fractions are worth knowing by heart: 1/2 = <b>0.5</b>, 1/4 = <b>0.25</b>, 3/4 = <b>0.75</b>, 1/5 = <b>0.2</b>.',
  gen(){const L=[[1,2],[1,4],[3,4],[1,5],[2,5],[3,5],[4,5],[2,4],[1,10],[1,20]];const [n,d]=pick(L),v=fmt(n/d);
   const opts=new Set([v,fmt(n/10),`0.${n}${d}`.slice(0,4),fmt(Math.min(.95,n/d+.05)),fmt(d/100)]);opts.delete(undefined);
@@ -248,7 +260,7 @@ const T=[
   mc:shuffle([W,Tn,H]).map(x=>({h:x,v:String(x)})),ans,hint:'The first digit after the point is tenths, the second is hundredths.'}}},
 {id:'cmpdec',name:'Bigger decimal',learn:'Line up the points and compare digit by digit. <b>0.5</b> is bigger than <b>0.45</b>, because 5 tenths beats 4 tenths.',
  gen(){let a,b;do{a=R(1,99)/100;b=Math.random()<.5?R(1,9)/10:R(1,99)/100}while(a===b);
-  const ans=fmt(Math.max(a,b));return{q:'Which decimal is bigger?',vis:'',mc:[fmt(a),fmt(b)].map(x=>({h:x,v:x})),ans,hint:'Compare the tenths digit first. 0.5 is the same as 0.50.'}}},
+  const ans=fmt(Math.max(a,b));return{q:'Which decimal is bigger?',vis:'',mc:[fmt(a),fmt(b)].map(x=>({h:x,v:x})),ans,why:v=>lenWhy(v,v===fmt(a)?fmt(b):fmt(a)),hint:'Compare the tenths digit first. 0.5 is the same as 0.50.'}}},
 {id:'money',name:'Money',learn:'A dollar is 100 cents, so 1 cent = <b>$0.01</b> and a dime = <b>$0.10</b>. A quarter is 1/4 of a dollar.',
  gen(){const c=[['quarter',25],['dime',10],['nickel',5],['penny',1]];let total=0,parts=[];
   for(const [nm,v] of c){const k=R(0,nm=='quarter'?3:4);if(k){total+=k*v;parts.push(`${k} ${k>1?(nm=='penny'?'pennies':nm+'s'):nm}`)}}
@@ -297,15 +309,15 @@ const T=[
   return{q:`Which number is between ${fmt(t/10)} and ${fmt((t+1)/10)}?`,vis:'',mc:shuffle([fmt(r),...w]).map(x=>({h:x,v:x})),ans:fmt(r),hint:`Think of them as ${t}0 and ${t+1}0 hundredths.`}}},
 {id:'round',name:'Rounding',learn:'Look at the digit to the <b>right</b>. 5 or more rounds up; 4 or less stays.',
  gen(){let h;do{h=R(101,999)}while(h%10==0);const whole=Math.random()<.5;
-  return{q:`Round <b>${fmt(h/100)}</b> to the nearest ${whole?'whole number':'tenth'}.`,vis:'',input:true,num:true,ans:whole?String(Math.round(h/100)):fmt(Math.round(h/10)/10),hint:whole?'Look at the tenths digit.':'Look at the hundredths digit.'}}},
+  return{q:`Round <b>${fmt(h/100)}</b> to the nearest ${whole?'whole number':'tenth'}.`,vis:'',input:true,num:true,ans:whole?String(Math.round(h/100)):fmt(Math.round(h/10)/10),why:v=>Math.abs(Math.abs(parseFloat(v)-(whole?Math.round(h/100):Math.round(h/10)/10))-(whole?1:.1))<1e-9?'roundway':placeWhy.call({ans:whole?String(Math.round(h/100)):fmt(Math.round(h/10)/10)},v),hint:whole?'Look at the tenths digit.':'Look at the hundredths digit.'}}},
 {id:'dadd',name:'Add & subtract decimals',learn:'Line up the <b>decimal points</b>, then add or subtract like whole numbers.',
  gen(){const s=Math.random()<.5?10:100,a=R(s+1,s*6),b=R(1,s*3-1),add=Math.random()<.5||b>=a;
-  return{q:'Work it out.',vis:`<div class="big">${fmt(a/s)} ${add?'+':'−'} ${fmt(b/s)} =</div>`,input:true,num:true,ans:fmt((add?a+b:a-b)/s),hint:'Write them one above the other with the points lined up.'}}},
+  return{q:'Work it out.',vis:`<div class="big">${fmt(a/s)} ${add?'+':'−'} ${fmt(b/s)} =</div>`,input:true,num:true,ans:fmt((add?a+b:a-b)/s),why:placeWhy,hint:'Write them one above the other with the points lined up.'}}},
 {id:'dmake1',name:'Make 1',learn:'How far to 1? 0.37 + <b>0.63</b> = 1, because 37 + 63 = 100 hundredths.',
  gen(){const n=R(1,99);return{q:`${fmt(n/100)} + ? = 1`,vis:grid100(n),input:true,num:true,ans:fmt((100-n)/100),hint:`Count the empty squares: 100 − ${n}.`}}},
 {id:'times10',name:'× and ÷ by 10, 100',learn:'× 10 moves every digit <b>one place left</b>. ÷ 10 moves every digit <b>one place right</b>.',
  gen(){const h=R(1,999),[o,m]=pick([['×',10],['×',100],['÷',10],['÷',100]]);
-  return{q:'Work it out.',vis:`<div class="big">${f4(h/100)} ${o} ${m} =</div>`,input:true,num:true,ans:f4(o=='×'?h*m/100:h/(100*m)),hint:`${o=='×'?'Bigger':'Smaller'}: move the digits ${m==10?'one place':'two places'} ${o=='×'?'left':'right'}.`}}},
+  return{q:'Work it out.',vis:`<div class="big">${f4(h/100)} ${o} ${m} =</div>`,input:true,num:true,ans:f4(o=='×'?h*m/100:h/(100*m)),why:placeWhy,hint:`${o=='×'?'Bigger':'Smaller'}: move the digits ${m==10?'one place':'two places'} ${o=='×'?'left':'right'}.`}}},
 {id:'truth',name:'Who\'s right?',learn:'A friend makes a claim. Is it true? Think it through before you tap.',
  gen(){const nm=pick(['Maya','Leo','Ana','Sam','Ravi','Zoe','Kofi','Mei']);let s,ok,h;const t=R(1,9),k=R(0,4);
   if(k==0){const a=R(2,9)/10,b=(R(1,Math.round(a*10)-1)*10+R(1,9))/100;ok=Math.random()<.5;s=ok?`${fmt(a)} is bigger than ${fmt(b)}`:`${fmt(b)} is bigger than ${fmt(a)}`;h='Compare the tenths digits first.'}
@@ -326,7 +338,7 @@ const T=[
   mc:[{h:a,v:'a'},{h:'Same',v:'s'},{h:b,v:'b'}],ans:same?'s':bigA?'a':'b',show:same?'Same':bigA?a:b,hint:'Same fraction, but look at the size of each whole pie.'}}},
 {id:'bigpiece',name:'Which piece is bigger?',learn:'More pieces means <b>smaller</b> pieces. 1/8 of a cake is smaller than 1/3 of the same cake.',
  gen(){let x=R(2,12),y=R(2,12);while(y==x)y=R(2,12);const n=Math.random()<.6?1:R(2,Math.min(x,y)-1||1);
-  return{q:'Same-size cakes. Which share is bigger?',vis:'',mc:[{h:F(n,x),v:String(x)},{h:F(n,y),v:String(y)}],ans:String(Math.min(x,y)),show:`${n}/${Math.min(x,y)}`,hint:`Cut a cake into ${Math.max(x,y)} pieces or into ${Math.min(x,y)}. Which pieces are bigger?`}}},
+  return{q:'Same-size cakes. Which share is bigger?',vis:'',mc:[{h:F(n,x),v:String(x)},{h:F(n,y),v:String(y)}],ans:String(Math.min(x,y)),why:()=>'denbig',show:`${n}/${Math.min(x,y)}`,hint:`Cut a cake into ${Math.max(x,y)} pieces or into ${Math.min(x,y)}. Which pieces are bigger?`}}},
 {id:'fline2',name:'Beyond 1',learn:'Fractions can be bigger than 1! 5/4 is one whole and one more quarter.',
  gen(){const d=pick([2,3,4]);let t;do{t=R(1,2*d-1)}while(t==d);return{q:`Put ${F(t,d)} on the number line from 0 to 2.`,line:t,lineD:d,lineMax:2,show:`${t}/${d}`,hint:`Each whole is cut into ${d} jumps. Count ${t} jumps from 0.`}}},
 {id:'addwrong',name:'Adding mix-ups',learn:'You can only add the <b>tops</b> when the bottoms match. The bottom number never gets added.',
@@ -335,7 +347,7 @@ const T=[
   else if(k==1){const d=R(3,9),a=R(1,d-2),b=R(1,d-1-a);s=`${a}/${d} + ${b}/${d} = ${a+b}/${d}`;ok=true;h='Same bottoms: add the tops, keep the bottom.'}
   else if(k==2){const d=R(3,9),a=R(1,d-2),b=R(1,d-1-a);s=`${a}/${d} + ${b}/${d} = ${a+b}/${2*d}`;ok=false;h='Eighths plus eighths are still eighths. The bottom stays the same.'}
   else{s='1/2 + 1/2 = 2/4';ok=false;h='Two halves make a whole. Is 2/4 a whole?'}
-  return{q:`${nm} says: “${s}.” Is ${nm} right?`,vis:'',mc:[{h:'Right',v:'yes'},{h:'Not right',v:'no'}],ans:ok?'yes':'no',show:ok?'Right':'Not right',hint:h}}},
+  return{q:`${nm} says: “${s}.” Is ${nm} right?`,vis:'',mc:[{h:'Right',v:'yes'},{h:'Not right',v:'no'}],ans:ok?'yes':'no',why:v=>(!ok&&v==='yes')?'addden':null,show:ok?'Right':'Not right',hint:h}}},
 {id:'estimate',name:'About how much?',learn:'Round each fraction to 0, ½ or 1 first. 12/13 is almost 1, and 7/8 is almost 1, so the sum is about <b>2</b>.',
  gen(){const near=k=>{if(k==0){const b=R(8,13);return[1,b]}if(k==1){const b=pick([9,11,13]);return[(b+pick([-1,1]))/2,b]}const b=R(8,13);return[b-1,b]};
   let k1,k2;do{k1=R(0,2);k2=R(0,2)}while(k1+k2==0);const [a,b]=near(k1),[c,d]=near(k2),tot=(k1+k2)/2;const v=['½','1','1½','2'][tot*2-1];
@@ -345,10 +357,10 @@ const T=[
   if(k==0){const b=R(2,9),c=R(1,b-1);x=`${w}.${b}`;y=`${w}.${c}${R(1,9)}`}
   else if(k==1){const b=R(1,8);x=`${w}.${b}`;y=`${w}.${b}${R(1,9)}`}
   else{const b=R(1,7),c=R(b+1,9);x=`${w}.${b}`;y=`${w}.${c}${R(1,9)}`}
-  const ans=parseFloat(x)>parseFloat(y)?x:y;return{q:'Which is bigger?',vis:'',mc:shuffle([x,y]).map(v=>({h:v,v})),ans,hint:`Add a zero: ${x}0 and ${y}. Now compare.`}}},
+  const ans=parseFloat(x)>parseFloat(y)?x:y;return{q:'Which is bigger?',vis:'',mc:shuffle([x,y]).map(v=>({h:v,v})),ans,why:v=>lenWhy(v,v===x?y:x),hint:`Add a zero: ${x}0 and ${y}. Now compare.`}}},
 {id:'zeros',name:'Same or different?',learn:'A zero at the <b>end</b> of a decimal changes nothing (0.4 = 0.40). A zero right after the point does (0.04 is tiny).',
  gen(){const t=R(1,9),w=R(0,5),P=[[`${w}.${t}`,`${w}.${t}0`,1],[`${w}.${t}`,`${w}.0${t}`,0],[`0.0${t}`,`0.${t}`,0],[`${w+1}`,`${w+1}.0`,1],[`${w}.0${t}`,`${w}.${t}`,0],[`${w}.${t}0`,`${w}.${t}`,1]];
-  const [a,b,s]=pick(P);return{q:`Are <b>${a}</b> and <b>${b}</b> the same amount?`,vis:'',mc:[{h:'Same',v:'1'},{h:'Different',v:'0'}],ans:String(s),show:s?'Same':'Different',hint:'Read them aloud in tenths and hundredths.'}}},
+  const [a,b,s]=pick(P);return{q:`Are <b>${a}</b> and <b>${b}</b> the same amount?`,vis:'',mc:[{h:'Same',v:'1'},{h:'Different',v:'0'}],ans:String(s),why:()=>'zero',show:s?'Same':'Different',hint:'Read them aloud in tenths and hundredths.'}}},
 {id:'match',name:'Match up',learn:'One amount, three costumes: ¼ = <b>0.25</b> = <b>25¢</b>.',
  gen(){const L=[[1,2],[1,4],[3,4],[1,5],[2,5],[3,5],[4,5],[1,10],[3,10],[7,10]];const [n,d]=pick(L),c=Math.round(n/d*100);
   const forms={f:F(n,d),d:fmt(n/d),m:c+'¢'};const from=pick(['f','d','m']),to=pick(['f','d','m'].filter(x=>x!=from));
@@ -360,18 +372,18 @@ const T=[
   const ip=s=>s.indexOf('.')<0?s.length:s.indexOf('.'),L=Math.max(ip(x),ip(y));
   const al=s=>' '.repeat(L-ip(s))+s,rt=(s,w)=>s.padStart(w),lf=s=>s;const W=Math.max(x.length,y.length);
   const lay=f=>`<pre style="margin:0;font:600 24px/1.2 ui-monospace,Consolas,monospace;text-align:left">  ${f(x)}\n${op} ${f(y)}</pre>`;
-  return{q:`Which is the right way to set up ${x} ${op} ${y}?`,vis:'',mc:shuffle([{h:lay(al),v:'a'},{h:lay(s=>rt(s,W)),v:'r'},{h:lay(lf),v:'l'}].filter((o,i,arr)=>arr.findIndex(z=>z.h===o.h)===i)),ans:'a',show:'the one with the points lined up',hint:'Find the decimal point in each number. They must sit in the same column.'}}}
+  return{q:`Which is the right way to set up ${x} ${op} ${y}?`,vis:'',mc:shuffle([{h:lay(al),v:'a'},{h:lay(s=>rt(s,W)),v:'r'},{h:lay(lf),v:'l'}].filter((o,i,arr)=>arr.findIndex(z=>z.h===o.h)===i)),ans:'a',why:()=>'align',show:'the one with the points lined up',hint:'Find the decimal point in each number. They must sit in the same column.'}}}
 ,
 {id:'mixconv',name:'Mixed ⇄ improper',learn:'<b>Mixed → improper:</b> whole × bottom + top. 2¾ → 2×4+3 = <b>11/4</b>.<br><b>Improper → mixed:</b> divide. 11 ÷ 4 = 2 left over 3 → <b>2¾</b>.',
  gen(){const w=R(1,5),d=R(2,9),n=R(1,d-1),N=w*d+n,box=(id,l)=>`<input class="n small" id="${id}" inputmode="numeric" aria-label="${l}">`;
   const p=d<=8&&w<=3?`<div class="row">${Array(w).fill(pie(d,d,70)).join('')}${pie(n,d,70)}</div>`:'';
-  if(Math.random()<.5)return{q:'Write the mixed number as an improper fraction.',vis:`${p}<div class="big">${w}${F(n,d)} = ${F(box('in','numerator'),d)}</div>`,inline:true,ans:String(N),show:`${N}/${d}`,hint:`${w} × ${d} = ${w*d}. Then add ${n}.`};
+  if(Math.random()<.5)return{q:'Write the mixed number as an improper fraction.',vis:`${p}<div class="big">${w}${F(n,d)} = ${F(box('in','numerator'),d)}</div>`,inline:true,ans:String(N),why:v=>(+v===w*d||+v===w+n||+v===w*n+d)?'mixforgot':null,show:`${N}/${d}`,hint:`${w} × ${d} = ${w*d}. Then add ${n}.`};
   return{q:'Write the improper fraction as a mixed number.',vis:`${p}<div class="big">${F(N,d)} = ${box('in','whole number')}${F(box('in2','numerator'),d)}</div>`,inline:true,ans:String(w),ans2:String(n),show:`${w} ${n}/${d}`,hint:`How many ${d}s fit in ${N}? ${N} ÷ ${d} = ${w}, with ${n} left over.`}}}
 ,
 {id:'addunlike',name:'Unlike bottoms',learn:'Different bottoms? Find a <b>common bottom</b> first. 1/2 + 1/3 → 3/6 + 2/6 = <b>5/6</b>. Any equal answer counts.',
  gen(){let b,d;do{b=R(2,10);d=R(2,10)}while(b==d);let a=R(1,b-1),c=R(1,d-1);const add=Math.random()<.55||a/b==c/d;if(!add&&a/b<c/d){[a,b,c,d]=[c,d,a,b]}
   const n=add?a*d+c*b:a*d-c*b,den=b*d,g=gcd(n,den),l=b*d/gcd(b,d);
-  return{q:`${add?'Add':'Subtract'} the fractions.`,vis:`<div class="big row">${F(a,b)} ${add?'+':'−'} ${F(c,d)} = ${fbox()}</div><div class="row">${bar(a,b,220,34)}${bar(c,d,220,34)}</div>`,inline:true,fracAns:[n,den],ans:`${n/g}/${den/g}`,show:`${n/g}/${den/g}`,hint:`Change both to ${l}ths: ${a}/${b} = ${a*l/b}/${l} and ${c}/${d} = ${c*l/d}/${l}.`}}},
+  return{q:`${add?'Add':'Subtract'} the fractions.`,vis:`<div class="big row">${F(a,b)} ${add?'+':'−'} ${F(c,d)} = ${fbox()}</div><div class="row">${bar(a,b,220,34)}${bar(c,d,220,34)}</div>`,inline:true,fracAns:[n,den],why:([x,y])=>(add?x===a+c&&y===b+d:x===a-c&&y===Math.abs(b-d))?'addden':null,ans:`${n/g}/${den/g}`,show:`${n/g}/${den/g}`,hint:`Change both to ${l}ths: ${a}/${b} = ${a*l/b}/${l} and ${c}/${d} = ${c*l/d}/${l}.`}}},
 {id:'multfrac',name:'Fraction × fraction',learn:'Multiply the <b>tops</b>, multiply the <b>bottoms</b>. 2/3 × 3/4 = 6/12 = ½. "Of" means times: ½ of ¾ = 3/8.',
  gen(){const b=R(2,9),d=R(2,9),a=R(1,b-1),c=R(1,d-1),n=a*c,den=b*d,g=gcd(n,den);const word=Math.random()<.35;
   return{q:word?`What is ${F(a,b)} of ${F(c,d)} of a cake?`:'Multiply.',vis:`<div class="big row">${F(a,b)} × ${F(c,d)} = ${fbox()}</div>`,inline:true,fracAns:[n,den],ans:`${n/g}/${den/g}`,show:`${n/g}/${den/g}`,hint:`${a} × ${c} = ${n} and ${b} × ${d} = ${den}.`}}},
@@ -380,13 +392,21 @@ const T=[
   if(k==0){const w=R(2,8),d=R(2,6);return{q:`How many ${F(1,d)} pieces fit in ${w} whole cakes?`,vis:`<div class="row">${Array(Math.min(w,4)).fill(pie(d,d,60)).join('')}${w>4?'…':''}</div><div class="big">${w} ÷ ${F(1,d)} =</div>`,input:true,num:true,ans:String(w*d),hint:`Each cake has ${d} pieces. ${w} cakes × ${d}.`}}
   if(k==1){const d=R(2,6),w=R(2,5),g=1;return{q:`Share ${F(1,d)} of a pie equally between ${w} friends. How much does each get?`,vis:`${pie(1,d,110)}<div class="big row">${F(1,d)} ÷ ${w} = ${fbox()}</div>`,inline:true,fracAns:[1,d*w],ans:`1/${d*w}`,show:`1/${d*w}`,hint:`Cut ${F(1,d)} into ${w} parts: the bottom becomes ${d} × ${w}.`}}
   const b=R(2,9),d=R(2,9),a=R(1,b-1),c=R(1,d-1),n=a*d,den=b*c,g=gcd(n,den);
-  return{q:'Divide.',vis:`<div class="big row">${F(a,b)} ÷ ${F(c,d)} = ${fbox()}</div>`,inline:true,fracAns:[n,den],ans:`${n/g}/${den/g}`,show:`${n/g}/${den/g}`,hint:`Flip ${c}/${d} to ${d}/${c}, then multiply: ${a}/${b} × ${d}/${c}.`}}},
+  return{q:'Divide.',vis:`<div class="big row">${F(a,b)} ÷ ${F(c,d)} = ${fbox()}</div>`,inline:true,fracAns:[n,den],why:([x,y])=>x*b*d===y*a*c?'noflip':null,ans:`${n/g}/${den/g}`,show:`${n/g}/${den/g}`,hint:`Flip ${c}/${d} to ${d}/${c}, then multiply: ${a}/${b} × ${d}/${c}.`}}},
 {id:'decmul',name:'Multiply decimals',learn:'Multiply as if there were no points, then count the decimal places: 0.3 × 0.4 → 3 × 4 = 12, two places → <b>0.12</b>.',
  gen(){let x,y,px,py;if(Math.random()<.5){x=R(1,9);px=1;y=R(1,9);py=1}else{x=R(11,99);px=1;y=R(2,9);py=0}
-  const a=x/10**px,b=y/10**py;return{q:'Multiply.',vis:`<div class="big">${f4(a)} × ${f4(b)} =</div>`,input:true,num:true,ans:f4(x*y/10**(px+py)),hint:`${x} × ${y} = ${x*y}. Then put back ${px+py} decimal place${px+py>1?'s':''}.`}}},
+  const a=x/10**px,b=y/10**py;return{q:'Multiply.',vis:`<div class="big">${f4(a)} × ${f4(b)} =</div>`,input:true,num:true,ans:f4(x*y/10**(px+py)),why:placeWhy,hint:`${x} × ${y} = ${x*y}. Then put back ${px+py} decimal place${px+py>1?'s':''}.`}}},
 {id:'decdiv',name:'Divide decimals',learn:'Divide like whole numbers and keep the point in the same place: 4.8 ÷ 4 = <b>1.2</b>. Dividing by 0.5 is like asking how many halves fit.',
- gen(){if(Math.random()<.7){const q=R(11,99),w=R(2,9);return{q:'Divide.',vis:`<div class="big">${f4(q*w/10)} ÷ ${w} =</div>`,input:true,num:true,ans:f4(q/10),hint:`${q*w} ÷ ${w} = ${q}. Now put the point back.`}}
+ gen(){if(Math.random()<.7){const q=R(11,99),w=R(2,9);return{q:'Divide.',vis:`<div class="big">${f4(q*w/10)} ÷ ${w} =</div>`,input:true,num:true,ans:f4(q/10),why:placeWhy,hint:`${q*w} ÷ ${w} = ${q}. Now put the point back.`}}
   const w=R(2,9),d=pick([0.5,0.1,0.2,0.25]);return{q:'Divide.',vis:`<div class="big">${w} ÷ ${d} =</div>`,input:true,num:true,ans:String(Math.round(w/d)),hint:`How many ${d}s fit in 1? Then multiply by ${w}.`}}}
+,
+{id:'cutpie',name:'Cut the pie',learn:'Tap <b>More slices</b> or <b>Fewer slices</b> to cut the pie, then tap slices to shade them. 3/4 of a pie cut in 8 is 6 slices.',
+ gen(){const b=pick([2,3,4]),a=R(1,b-1),k=pick([1,2,3].filter(k=>b*k<=12)),need=b*k;
+  return{q:`Cut the pie into <b>${need}</b> equal slices, then shade ${F(a,b)} of it.`,cut:{a,b,need,k},show:`${need} slices with ${a*k} shaded`,why:([c,sh])=>c===need&&sh===a&&k>1?'cutscale':null,hint:`Each ${F(1,b)} is ${k} slice${k>1?'s':''}, so shade ${a} × ${k}.`}}},
+{id:'jugF',name:'Fill the jug',learn:'Drag the water up or down (or tap a mark). The marks split the jug into equal parts, counted from the <b>bottom</b>.',
+ gen(){const d=R(2,8),t=R(1,d-1);return{q:`Fill the jug to ${F(t,d)} full.`,cup:{d,t},show:`${t}/${d}`,why:v=>v===d-t?'jugwrong':null,hint:`The jug has ${d} equal parts. Fill ${t} of them from the bottom.`}}},
+{id:'jugD',name:'Pour the juice',learn:'The jug holds <b>1 litre</b>. Each mark is 0.1 litre. Drag the juice up or down, or tap a mark.',
+ gen(){const t=R(1,9);return{q:`Pour in <b>${fmt(t/10)}</b> litres of juice.`,cup:{d:10,t,dec:1},show:`${fmt(t/10)} litres`,why:v=>v===10-t?'jugwrong':null,hint:`${fmt(t/10)} is ${t} tenths: ${t} marks up from the bottom.`}}}
 ];
 function fbox(){return F('<input class="n small" id="in" inputmode="numeric" aria-label="numerator">','<input class="n small" id="in2" inputmode="numeric" aria-label="denominator">')}
 function ubar(ws){const tot=ws.reduce((a,b)=>a+b,0);let x=3,s='<svg width="320" height="62" viewBox="0 0 320 62" role="img" aria-label="bar">';
@@ -400,15 +420,16 @@ function ord(items,hint){const sorted=items.map((x,i)=>i).sort((a,b)=>items[a].v
 
 let K='fracbakery1',S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
-let cur=T[0],P=null,tries=0,done=false,shade=[],lineVal=null,ordSel=[];
+let cur=T[0],P=null,tries=0,done=false,shade=[],lineVal=null,ordSel=[],cutN=1,cupVal=0,dragC=false;
 const drawSlots=()=>{document.getElementById('slots').innerHTML=ordSel.length?ordSel.map(i=>P.order[i].h).join(' <span style="color:var(--soft)">&lt;</span> '):'<span style="font-size:16px;color:var(--soft)">Your order shows here</span>';
  document.querySelectorAll('#pool .opt').forEach(b=>b.disabled=ordSel.includes(+b.dataset.o))};
 
 const nav=document.getElementById('nav'),stage=document.getElementById('stage');
-const G=[['Fractions',['name','build','fair','wholes','bigpiece','set','whole','equiv','simplify','compare','bench','estimate','oddone','orderF','fline','fline2','add','addwrong','makewhole','multw','mixed','mixconv','addunlike','multfrac','divfrac']],['Decimals',['todec','common','match','line','place','zeros','expand','cmpdec','traps','orderD','between','round','setup','dadd','dmake1','times10','money','truth','decmul','decdiv']]];
+const G=[['Fractions',['name','build','fair','wholes','bigpiece','set','whole','equiv','simplify','compare','bench','estimate','oddone','orderF','fline','fline2','add','addwrong','makewhole','multw','mixed','mixconv','addunlike','multfrac','divfrac','cutpie','jugF']],['Decimals',['todec','common','match','line','place','zeros','expand','cmpdec','traps','orderD','between','round','setup','dadd','dmake1','times10','money','truth','decmul','decdiv','jugD']]];
 let RS={};try{RS=JSON.parse(localStorage.getItem(K+'r'))||{}}catch(e){}
 const GL={name:'¾',build:'◔',set:'●●',whole:'?',equiv:'=',simplify:'÷',compare:'<>',bench:'½',oddone:'≠',orderF:'1·2·3',fline:'⟷',add:'+',makewhole:'1',multw:'×',mixed:'2¾',
  todec:'.3',common:'.25',line:'0.5',place:'.07',expand:'4.36',cmpdec:'>',orderD:'↑',between:'.35',round:'≈',dadd:'+.1',dmake1:'=1',times10:'×10',money:'$',truth:'✓✗',fair:'▭▭',wholes:'○◯',bigpiece:'⅓⅛',fline2:'0·1·2',addwrong:'+?',estimate:'≈2',traps:'.5 .45',zeros:'.4 .40',match:'¼=.25',setup:'.|.',mixconv:'2¾⇄11/4',addunlike:'½+⅓',multfrac:'⅔×¾',divfrac:'3÷¼',decmul:'.3×.4',decdiv:'4.8÷4'};
+GL.cutpie='✂◔';GL.jugF='⅔▯';GL.jugD='0.6L';
 const ADV=new Set(['addunlike','multfrac','divfrac','decmul','decdiv']);
 const NEW=new Set(['fair','wholes','bigpiece','fline2','addwrong','estimate','traps','zeros','match','setup']);
 let grp='fractions';
@@ -430,10 +451,31 @@ function drawNav(){const ids=G.find(g=>g[0].toLowerCase()===grp)[1];
  const tot=T.reduce((a,t)=>a+((S[t.id]||{}).r||0),0);document.getElementById('topScore').textContent=`${tot} cookie${tot==1?'':'s'}`;
  const gp=n=>{const ids=G.find(g=>g[0]===n)[1];return Math.round(ids.reduce((a,id)=>a+pctOf(id),0)/ids.length)};
  document.getElementById('pF').innerHTML=`${G[0][1].length} stations · ${gp('Fractions')}% done`+pbar(gp('Fractions'));document.getElementById('pD').innerHTML=`${G[1][1].length} stations · ${gp('Decimals')}% done`+pbar(gp('Decimals'))}
+function drawReport(){const esc=x=>String(x).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+ const rows=G.flatMap(([sec,ids])=>ids.map(id=>({id,sec,t:T.find(x=>x.id===id),s:S[id]||{}})));const st=rows.filter(r=>r.s.a);
+ const A=st.reduce((a,r)=>a+r.s.a,0),Rt=st.reduce((a,r)=>a+r.s.r,0),done=rows.filter(r=>pctOf(r.id)>=100).length;
+ const mis=Object.entries(S._mist||{}).filter(([k])=>MIS[k]).sort((a,b)=>b[1]-a[1]);
+ const acc=r=>Math.round(r.s.r/r.s.a*100);
+ const tbl=sec=>{const rs=st.filter(r=>r.sec===sec);return rs.length?`<h3>${sec}</h3><div class="scroll"><table><thead><tr><th>Station</th><th>Progress</th><th>Level</th><th class="n">Right first try</th><th class="n">Accuracy</th></tr></thead><tbody>${rs.map(r=>`<tr><td>${esc(r.t.name)}</td><td>${pbar(pctOf(r.id))}<small>${pctOf(r.id)}%</small></td><td>${LVN[r.s.lv||1]}</td><td class="n">${r.s.r} of ${r.s.a}</td><td class="n${acc(r)<60?' low':''}">${acc(r)}%</td></tr>`).join('')}</tbody></table></div>`:''};
+ const weak=st.filter(r=>r.s.a>=3&&acc(r)<60).map(r=>r.t.name);
+ document.getElementById('report').innerHTML=`<div class="rep">
+ <div class="noprint row" style="justify-content:space-between"><button class="ghost" data-back>← Back</button><button class="go" id="printBtn">Print report</button></div>
+ <p class="noprint" id="printNote" style="color:var(--soft);font-size:14px;text-align:right;margin:6px 0 0"></p>
+ <h2>Fraction Bakery progress report</h2><p class="sub">Made ${new Date().toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'})} from the practice saved on this device.</p>
+ <div class="kpi"><div><b>${st.length}</b> of ${rows.length}<span>stations started</span></div><div><b>${done}</b><span>stations complete</span></div><div><b>${A}</b><span>problems answered</span></div><div><b>${A?Math.round(Rt/A*100):0}%</b><span>right on the first try</span></div></div>
+ ${st.length?'':'<p>No practice saved on this device yet. Pick a station and the report fills in as you go.</p>'}
+ <h3>Most common mistakes</h3>${mis.length?`<ol class="mis">${mis.slice(0,6).map(([k,n])=>`<li><b>${MIS[k][0]}</b> <span>(${n} time${n>1?'s':''})</span><br><small>${MIS[k][1]}</small></li>`).join('')}</ol>`:'<p>No named mistakes recorded yet.</p>'}
+ ${weak.length?`<h3>Worth more practice</h3><p>${weak.map(esc).join(', ')} (below 60% right on the first try).</p>`:''}
+ ${tbl('Fractions')}${tbl('Decimals')}
+ ${rows.length>st.length?`<h3>Not started yet</h3><p class="small">${rows.filter(r=>!r.s.a).map(r=>esc(r.t.name)).join(' · ')}</p>`:''}
+ <p class="small">Progress: 15 right answers fill 70% of a station, reaching Master Chef fills the rest. Accuracy counts each problem's first try.</p></div>`;
+ document.querySelector('#report [data-back]').addEventListener('click',()=>history.length>1?history.back():location.hash='');
+ document.getElementById('printBtn').addEventListener('click',()=>{try{window.print()}catch(e){}document.getElementById('printNote').textContent='If no print window opened, press Ctrl+P (or ⌘P).'})}
 function show(v){for(const s of document.querySelectorAll('.view'))s.classList.toggle('on',s.id===v);scrollTo(0,0)}
 function route(){const h=location.hash.slice(1);const t=T.find(x=>x.id===h);
  const sec=t?(G[0][1].includes(t.id)?'fractions':'decimals'):h;document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href').slice(1)===sec));
  if(t){cur=t;grp=G[0][1].includes(t.id)?'fractions':'decimals';show('practice');render();say('sayP',pick(['Let\'s bake!','You\'ve got this!','Take your time.','Ready, chef?']),'happy')}
+ else if(h==='report'){drawReport();show('report')}
  else if(h==='fractions'||h==='decimals'){grp=h;drawNav();document.getElementById('mTitle').textContent=h==='fractions'?'Fractions':'Decimals';show('menu');
   say('sayM',h==='fractions'?'Pick a station! Each one bakes up a different kind of fraction puzzle.':'Decimals are fractions in disguise! Pick a station.','happy')}
  else{drawNav();show('home');say('sayH','Hi, I\'m <b>Chef Pip</b>! Welcome to my bakery. What shall we bake today?','happy')}}
@@ -452,18 +494,31 @@ function render(){
  cands.sort((a,b)=>a[0]-b[0]);const lv=lvOf(cur.id),n=cands.length,lo=Math.floor(n*(lv-1)/3),hi=Math.max(lo+1,Math.floor(n*lv/3));
  [,P,key]=cands[R(lo,hi-1)];
  seen.push(key);if(seen.length>40)seen.shift();try{localStorage.setItem(K+'r',JSON.stringify(RS))}catch(e){}
- tries=0;done=false;lineVal=null;ordSel=[];
+ tries=0;done=false;lineVal=null;ordSel=[];lastGiven=null;cutN=1;cupVal=0;
  let body='';
- if(P.order){body=`<div class="opts" id="pool">${P.order.map((o,i)=>`<button class="opt" data-o="${i}">${o.h}</button>`).join('')}</div><div class="vis" id="slots" style="min-height:90px;font-size:30px"></div><div class="row"><button class="ghost" id="undo">Start over</button><button class="go" id="check">Check</button></div>`}
+ if(P.cut){shade=[];body=`<div class="vis" id="cv"></div><div class="row"><button class="ghost" id="cminus">− Fewer slices</button><b id="cn" style="min-width:90px;text-align:center"></b><button class="ghost" id="cplus">More slices +</button></div><div class="row" style="margin-top:12px"><button class="go" id="check">Check</button></div>`}
+ else if(P.cup){body=`<div class="vis"><svg id="cup" viewBox="0 0 220 270" width="220" style="touch-action:none;cursor:ns-resize" role="slider" tabindex="0" aria-label="jug fill level" aria-valuemin="0" aria-valuemax="${P.cup.d}"></svg></div><div class="row"><button class="go" id="check">Check</button></div>`}
+ else if(P.order){body=`<div class="opts" id="pool">${P.order.map((o,i)=>`<button class="opt" data-o="${i}">${o.h}</button>`).join('')}</div><div class="vis" id="slots" style="min-height:90px;font-size:30px"></div><div class="row"><button class="ghost" id="undo">Start over</button><button class="go" id="check">Check</button></div>`}
  else if(P.build){shade=Array(P.build.d).fill(false);body=`<div class="vis" id="bv"></div><div class="row"><button class="go" id="check">Check</button></div>`}
  else if(P.line){body=`<div class="vis"><svg id="ln" viewBox="0 0 520 120" width="520" style="touch-action:none;cursor:pointer" role="slider" tabindex="0" aria-label="number line" aria-valuemin="0" aria-valuemax="1"></svg></div><div class="row"><button class="go" id="check">Check</button></div>`}
  else{body=`<div class="vis">${P.vis}${P.input?`<input class="n" id="in" inputmode="decimal" aria-label="answer" style="width:140px">`:''}</div>`+
   (P.mc?`<div class="opts">${P.mc.map(o=>`<button class="opt" data-v="${o.v}">${o.h}</button>`).join('')}</div>`:`<div class="row"><button class="go" id="check">Check</button></div>`)}
  stage.innerHTML=`<div class="lvl" id="lvl"></div><div class="learn">${cur.learn}</div><p class="q">${P.q}</p>${body}<div id="fb"></div><div class="foot"><button class="ghost" id="hint">Hint</button><button class="ghost" id="next">Skip / Next →</button></div>`;
- if(P.build)drawBuild();if(P.line)drawLine();if(P.order)drawSlots();drawLvl();
+ if(P.build)drawBuild();if(P.line)drawLine();if(P.cut)drawCut();if(P.cup)drawCup();if(P.order)drawSlots();drawLvl();
  const i=document.getElementById('in');if(i){i.focus();for(const el of stage.querySelectorAll('input.n'))el.addEventListener('keydown',e=>{if(e.key==='Enter')check()})}
  drawNav();drawSide();
 }
+function drawCut(){const v=document.getElementById('cv');if(shade.length!==cutN)shade=Array(cutN).fill(false);
+ v.innerHTML=pie(0,cutN,230,true,shade);document.getElementById('cn').textContent=`${cutN} slice${cutN>1?'s':''}`;
+ v.querySelectorAll('.slice').forEach(el=>el.addEventListener('click',()=>{if(done)return;shade[+el.dataset.i]=!shade[+el.dataset.i];drawCut()}))}
+function drawCup(){const s=document.getElementById('cup'),{d,dec}=P.cup,top=24,bot=244,H=bot-top,lv=bot-cupVal/d*H;
+ let h=`<defs><clipPath id="jc"><path d="M40 ${top}h120l-8 ${H}H48z"/></clipPath><linearGradient id="jw" x1="0" x2="1"><stop offset="0" stop-color="${dec?'#ff9f43':'#5cc6ff'}"/><stop offset="1" stop-color="${dec?'#ffc56b':'#a7e3ff'}"/></linearGradient></defs>`;
+ h+=`<rect x="34" y="${bot+6}" width="132" height="10" rx="5" fill="rgba(0,0,0,.12)"/><g clip-path="url(#jc)"><rect x="30" y="${lv}" width="140" height="${bot-lv+2}" fill="url(#jw)"/><path d="M30 ${lv}q35 -6 70 0t70 0" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/></g>`;
+ h+=`<path d="M40 ${top}h120l-8 ${H}H48z" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/><path d="M160 ${top+30}q34 6 30 50t-34 46" fill="none" stroke="var(--ink)" stroke-width="5"/>`;
+ for(let i=1;i<d;i++){const y=bot-i/d*H;h+=`<line x1="40" y1="${y}" x2="${i%5==0&&d==10?78:66}" y2="${y}" stroke="var(--ink)" stroke-width="3"/>`;if(done)h+=`<text x="8" y="${y+5}" font-size="13" fill="var(--soft)" font-family="Fredoka">${dec?fmt(i/10):i+'/'+d}</text>`}
+ h+=`<text x="100" y="${bot+34}" text-anchor="middle" font-size="15" fill="var(--soft)" font-family="Fredoka">${dec?fmt(cupVal/10)+' L':cupVal+'/'+d+' full'}</text>`;
+ s.innerHTML=h;s.setAttribute('aria-valuenow',cupVal)}
+function cupAt(e){const s=document.getElementById('cup'),r=s.getBoundingClientRect(),y=(e.clientY-r.top)/r.height*270;cupVal=Math.max(0,Math.min(P.cup.d,Math.round((244-y)/220*P.cup.d)));drawCup()}
 function drawBuild(){const v=document.getElementById('bv');v.innerHTML=P.build.kind==='pie'?pie(0,P.build.d,220,true,shade):bar(0,P.build.d,Math.min(420,stage.clientWidth-60),70,true,shade);
  v.querySelectorAll('.slice').forEach(el=>el.addEventListener('click',()=>{if(done)return;shade[+el.dataset.i]^=1;drawBuild()}))}
 const MX=()=>P.lineMax||1,LD=()=>(P.lineD||10)*MX(),SP=()=>460/LD();
@@ -494,7 +549,25 @@ const pbar=(p,big)=>`<span class="pb${big?' big':''}" role="progressbar" aria-va
 function diff(p){const t=(p.q+' '+(p.vis||'')+' '+p.ans+' '+(p.mc?p.mc.map(o=>o.v).join(' '):'')+' '+(p.order?p.order.map(o=>o.h).join(' '):'')).replace(/<[^>]+>/g,' ');
  const nums=t.match(/\d+(\.\d+)?/g)||[];let sc=0;for(const x of nums){sc+=Math.log10(1+parseFloat(x));if(x.includes('.'))sc+=.4*(x.split('.')[1].length)}
  if(p.build)sc+=p.build.d/3;if(p.line)sc+=(p.lineD||10)/4;return sc+Math.random()*.3}
-let lvMsg='';
+let lvMsg='',lastGiven=null;
+// Named mistakes: what went wrong, and a short tip. Counted on the device for the grown-up report.
+const MIS={
+ addden:['Added the bottom numbers','Only the tops get added. The bottom number says how big the pieces are, and that doesn\'t change.'],
+ numonly:['Compared only the top numbers','The bottoms are different, so the pieces are different sizes. Look at the bars, or compare each one to ½.'],
+ denbig:['Thought a bigger bottom number means a bigger piece','More pieces means smaller pieces: 1/8 is less than 1/3.'],
+ longer:['Thought the longer decimal is bigger','Compare tenths first: 0.5 is 0.50, which beats 0.45.'],
+ shorter:['Thought the shorter decimal is bigger','Add a zero so both have two places: 0.3 is 0.30, which is less than 0.31.'],
+ place:['Decimal point in the wrong place','Your digits are right! Count the decimal places again.'],
+ align:['Didn\'t line up the decimal points','Stack the numbers so the points sit in the same column.'],
+ noflip:['Multiplied instead of dividing','To divide by a fraction, flip the second fraction, then multiply.'],
+ equivadd:['Added instead of multiplying','For equal fractions, multiply the top and bottom by the same number. Adding changes the size.'],
+ mixforgot:['Mixed up the mixed-number steps','Whole × bottom, then add the top. The bottom stays the same.'],
+ roundway:['Rounded the wrong way','Look at the next digit: 5 or more rounds up, 4 or less stays.'],
+ zero:['Mixed up zeros in decimals','A zero at the end changes nothing. A zero right after the point does.'],
+ cutscale:['Shaded the top number of slices','With more slices, each part is several slices: 3/4 of 8 slices is 6 slices.'],
+ jugwrong:['Counted the marks from the top','Fill from the bottom: count up one mark for each part.']};
+function placeWhy(v){const a=parseFloat(v),b=parseFloat(this.ans);return a&&b&&a!==b&&[10,100,1000,.1,.01,.001].some(m=>Math.abs(a-b*m)<1e-9*Math.max(1,a))?'place':null}
+function lenWhy(v,o){const d=s=>(s.split('.')[1]||'').length;return d(v)>d(o)?'longer':d(v)<d(o)?'shorter':null}
 function score(ok){const s=S[cur.id]||(S[cur.id]={r:0,a:0});s.a++;s.lv=s.lv||1;
  if(ok){s.r++;S._streak=(S._streak||0)+1;s.up=(s.up||0)+1;s.dn=0;if(s.up>=3&&s.lv<3){s.lv++;s.up=0;lvMsg=`Level up! You're a <b>${LVN[s.lv]}</b> now. Trickier ones coming!`}}
  else{S._streak=0;s.dn=(s.dn||0)+1;s.up=0;if(s.dn>=2&&s.lv>1){s.lv--;s.dn=0;lvMsg=`Let's practise some easier ones for a bit. You'll be back up soon!`}}
@@ -506,31 +579,38 @@ function result(ok,given){
  if(done)return;
  if(ok){ding();done=true;if(tries===0)score(true);feedback(true,pick(cheers)+' <button class="go" id="next2" style="margin-left:10px">Next</button>');
   document.getElementById('next2').addEventListener('click',render);document.getElementById('next2').focus();if(P.line)drawLine()}
- else{tries++;if(tries===1){score(false);feedback(false,'Not quite. Try again! '+P.hint)}
-  else{done=true;feedback(false,`The answer is <b>${P.show??(P.line?fmt(P.line/10):P.build?F(P.build.n,P.build.d):P.ans)}</b>. <button class="go" id="next2" style="margin-left:10px">Next</button>`);
-   document.getElementById('next2').addEventListener('click',render);if(P.line){lineVal=P.line;drawLine()}}}
+ else{tries++;const tag=P.why&&lastGiven!=null?P.why.call(P,lastGiven):null;
+  if(tag&&MIS[tag]){const m=S._mist||(S._mist={});m[tag]=(m[tag]||0)+1;save()}
+  const tip=tag&&MIS[tag]?`<b>${MIS[tag][0]}?</b> ${MIS[tag][1]} `:'';
+  if(tries===1){score(false);feedback(false,tip?'Not quite. '+tip+'Try again!':'Not quite. Try again! '+P.hint)}
+  else{done=true;feedback(false,`${tip}The answer is <b>${P.show??(P.line?fmt(P.line/10):P.build?F(P.build.n,P.build.d):P.ans)}</b>. <button class="go" id="next2" style="margin-left:10px">Next</button>`);
+   document.getElementById('next2').addEventListener('click',render);if(P.line){lineVal=P.line;drawLine()}if(P.cup){cupVal=P.cup.t;drawCup()}}}
 }
 function check(){
  if(done)return;
  if(P.build){const c=shade.filter(Boolean).length;if(!c)return feedback(false,'Tap some pieces first.');const ok=c===P.build.n;result(ok);if(!ok&&!done)feedback(false,`You shaded ${c} pieces. `+P.hint);return}
+ if(P.cut){const c=shade.filter(Boolean).length;lastGiven=[cutN,c];if(cutN!==P.cut.need)return feedback(false,`Count your slices: you have ${cutN}, but you need ${P.cut.need}. Use the More / Fewer buttons.`);if(!c)return feedback(false,'Now tap slices to shade them.');return result(c===P.cut.a*P.cut.k)}
+ if(P.cup){if(!cupVal)return feedback(false,'Drag the water up, or tap a mark.');lastGiven=cupVal;return result(cupVal===P.cup.t)}
  if(P.order){if(ordSel.length<P.order.length)return feedback(false,'Tap all of them first.');const ok=ordSel.join()===P.ans;if(!ok&&tries===0){ordSel=[];drawSlots()}return result(ok)}
  if(P.line){if(lineVal===null)return feedback(false,'Place the cupcake first.');return result(lineVal===P.line)}
- const i=document.getElementById('in');let v=(i.value||'').trim().replace(/^\$/,'');if(!v)return feedback(false,'Type an answer first.');
+ const i=document.getElementById('in');let v=(i.value||'').trim().replace(/^\$/,'');if(!v)return feedback(false,'Type an answer first.');lastGiven=v;
  if(P.fracAns){const v2=(document.getElementById('in2').value||'').trim();if(!v2)return feedback(false,'Fill in the top and the bottom.');
-  const a=parseInt(v,10),b=parseInt(v2,10),[n,d]=P.fracAns;return result(b>0&&a*d===n*b)}
+  const a=parseInt(v,10),b=parseInt(v2,10),[n,d]=P.fracAns;lastGiven=[a,b];return result(b>0&&a*d===n*b)}
  if(P.ans2){const v2=(document.getElementById('in2').value||'').trim();if(!v2)return feedback(false,'Fill in both boxes.');return result(v===P.ans&&v2===P.ans2)}
  if(P.num){const ok=Math.abs(parseFloat(v)-parseFloat(P.ans))<1e-9;return result(ok)}
  result(v===P.ans);
 }
 stage.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.o!==undefined){if(!done&&!ordSel.includes(+b.dataset.o)){ordSel.push(+b.dataset.o);drawSlots()}return}
+ if(b.id==='cplus'||b.id==='cminus'){if(!done){cutN=Math.max(1,Math.min(12,cutN+(b.id==='cplus'?1:-1)));drawCut()}return}
  if(b.id==='undo'){if(!done){ordSel=[];drawSlots()}return}
- if(b.classList.contains('opt')){if(done||b.disabled)return;const ok=b.dataset.v===P.ans;b.classList.add(ok?'right':'wrong');if(!ok)b.disabled=true;result(ok);
+ if(b.classList.contains('opt')){if(done||b.disabled)return;lastGiven=b.dataset.v;const ok=b.dataset.v===P.ans;b.classList.add(ok?'right':'wrong');if(!ok)b.disabled=true;result(ok);
   if(done)stage.querySelectorAll('.opt').forEach(o=>{if(o.dataset.v===P.ans)o.classList.add('right')})}
  else if(b.id==='check')check();else if(b.id==='hint')feedback(false,'Hint: '+P.hint);else if(b.id==='next')render()});
 let drag=false;
-stage.addEventListener('pointerdown',e=>{if(e.target.closest('#ln')&&!done){drag=true;lineAt(e)}});
-addEventListener('pointermove',e=>{if(drag&&!done)lineAt(e)});addEventListener('pointerup',()=>drag=false);
+stage.addEventListener('pointerdown',e=>{if(e.target.closest('#ln')&&!done){drag=true;lineAt(e)}if(e.target.closest('#cup')&&!done){dragC=true;cupAt(e)}});
+addEventListener('pointermove',e=>{if(drag&&!done)lineAt(e);if(dragC&&!done)cupAt(e)});addEventListener('pointerup',()=>{drag=false;dragC=false});
+stage.addEventListener('keydown',e=>{if(e.target.id==='cup'&&!done){if(e.key==='ArrowUp'){cupVal=Math.min(P.cup.d,cupVal+1);drawCup()}if(e.key==='ArrowDown'){cupVal=Math.max(0,cupVal-1);drawCup()}if(e.key==='Enter')check()}});
 stage.addEventListener('keydown',e=>{if(e.target.id==='ln'&&!done){if(e.key==='ArrowRight'){lineVal=Math.min(LD(),(lineVal??0)+1);drawLine()}if(e.key==='ArrowLeft'){lineVal=Math.max(0,(lineVal??0)-1);drawLine()}if(e.key==='Enter')check()}});
 nav.addEventListener('click',e=>{const b=e.target.closest('button');if(b)location.hash=b.dataset.t});
 document.querySelectorAll('.door').forEach(b=>b.addEventListener('click',()=>location.hash=b.dataset.g));
