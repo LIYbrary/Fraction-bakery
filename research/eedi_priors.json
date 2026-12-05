@@ -1,0 +1,178 @@
+{
+ "source": "Eedi NeurIPS 2020 Education Challenge, task 1/2 training data (CC BY-NC-ND 4.0)",
+ "rows": 15867850,
+ "young_rule": "born on or after 2008-09-01 (aged 11 or under in Sept 2019)",
+ "young_students": 8944,
+ "subjects": {
+  "202": {
+   "name": "Place value",
+   "questions": 873,
+   "answers": 524875,
+   "young_answers": 115307,
+   "raw_acc": 0.742,
+   "raw_acc_young": 0.79,
+   "p_median_student": 0.808,
+   "p_median_young": 0.803
+  },
+  "213": {
+   "name": "Rounding to nearest 10/100",
+   "questions": 238,
+   "answers": 188487,
+   "young_answers": 40591,
+   "raw_acc": 0.692,
+   "raw_acc_young": 0.72,
+   "p_median_student": 0.749,
+   "p_median_young": 0.742
+  },
+  "214": {
+   "name": "Rounding to decimal places",
+   "questions": 113,
+   "answers": 81936,
+   "young_answers": 4179,
+   "raw_acc": 0.618,
+   "raw_acc_young": 0.662,
+   "p_median_student": 0.647,
+   "p_median_young": 0.639
+  },
+  "222": {
+   "name": "Ordering decimals",
+   "questions": 164,
+   "answers": 94263,
+   "young_answers": 9515,
+   "raw_acc": 0.697,
+   "raw_acc_young": 0.774,
+   "p_median_student": 0.754,
+   "p_median_young": 0.748
+  },
+  "223": {
+   "name": "Add/subtract decimals",
+   "questions": 149,
+   "answers": 95884,
+   "young_answers": 6350,
+   "raw_acc": 0.717,
+   "raw_acc_young": 0.745,
+   "p_median_student": 0.765,
+   "p_median_young": 0.758
+  },
+  "224": {
+   "name": "Multiply/divide decimals",
+   "questions": 225,
+   "answers": 123015,
+   "young_answers": 6204,
+   "raw_acc": 0.683,
+   "raw_acc_young": 0.762,
+   "p_median_student": 0.716,
+   "p_median_young": 0.709
+  },
+  "225": {
+   "name": "Fractions of an amount",
+   "questions": 563,
+   "answers": 316150,
+   "young_answers": 27407,
+   "raw_acc": 0.645,
+   "raw_acc_young": 0.705,
+   "p_median_student": 0.682,
+   "p_median_young": 0.674
+  },
+  "226": {
+   "name": "Equivalent fractions",
+   "questions": 218,
+   "answers": 166202,
+   "young_answers": 27709,
+   "raw_acc": 0.678,
+   "raw_acc_young": 0.707,
+   "p_median_student": 0.727,
+   "p_median_young": 0.721
+  },
+  "227": {
+   "name": "Simplifying fractions",
+   "questions": 133,
+   "answers": 102757,
+   "young_answers": 7195,
+   "raw_acc": 0.661,
+   "raw_acc_young": 0.747,
+   "p_median_student": 0.695,
+   "p_median_young": 0.688
+  },
+  "228": {
+   "name": "Ordering fractions",
+   "questions": 219,
+   "answers": 148077,
+   "young_answers": 22658,
+   "raw_acc": 0.606,
+   "raw_acc_young": 0.677,
+   "p_median_student": 0.644,
+   "p_median_young": 0.636
+  },
+  "229": {
+   "name": "Mixed numbers and improper fractions",
+   "questions": 139,
+   "answers": 101079,
+   "young_answers": 9497,
+   "raw_acc": 0.711,
+   "raw_acc_young": 0.735,
+   "p_median_student": 0.747,
+   "p_median_young": 0.741
+  },
+  "230": {
+   "name": "Add/subtract fractions",
+   "questions": 376,
+   "answers": 278296,
+   "young_answers": 34523,
+   "raw_acc": 0.662,
+   "raw_acc_young": 0.712,
+   "p_median_student": 0.692,
+   "p_median_young": 0.685
+  },
+  "231": {
+   "name": "Multiplying fractions",
+   "questions": 217,
+   "answers": 177196,
+   "young_answers": 13673,
+   "raw_acc": 0.631,
+   "raw_acc_young": 0.699,
+   "p_median_student": 0.654,
+   "p_median_young": 0.647
+  },
+  "232": {
+   "name": "Dividing fractions",
+   "questions": 147,
+   "answers": 123818,
+   "young_answers": 10045,
+   "raw_acc": 0.628,
+   "raw_acc_young": 0.69,
+   "p_median_student": 0.643,
+   "p_median_young": 0.635
+  },
+  "237": {
+   "name": "Fractions to decimals",
+   "questions": 323,
+   "answers": 259799,
+   "young_answers": 24236,
+   "raw_acc": 0.651,
+   "raw_acc_young": 0.725,
+   "p_median_student": 0.702,
+   "p_median_young": 0.695
+  },
+  "41": {
+   "name": "Basic money",
+   "questions": 269,
+   "answers": 93180,
+   "young_answers": 21773,
+   "raw_acc": 0.727,
+   "raw_acc_young": 0.763,
+   "p_median_student": 0.805,
+   "p_median_young": 0.8
+  },
+  "1982": {
+   "name": "Mixed operation fractions",
+   "questions": 3,
+   "answers": 1380,
+   "young_answers": 153,
+   "raw_acc": 0.61,
+   "raw_acc_young": 0.739,
+   "p_median_student": 0.542,
+   "p_median_young": 0.534
+  }
+ }
+}

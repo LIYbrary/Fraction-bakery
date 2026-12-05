@@ -283,11 +283,11 @@ const T=[
  gen(){const t=Math.random()<.5,n=t?R(1,9):R(1,99),d=t?10:100;
   const back=Math.random()<.35,val=n/d;
   if(back)return{q:`Write ${fmt(val)} as a fraction out of ${d}.`,vis:(t?bar(n,10):grid100(n))+`<div class="big">${fmt(val)} = ${F('<input class="n small" id="in" inputmode="numeric" aria-label="numerator">',d)}</div>`,inline:true,ans:String(n),hint:`${fmt(val)} means ${n} ${t?'tenths':'hundredths'}.`};
-  return{q:'Write this fraction as a decimal.',vis:(t?bar(n,10):grid100(n))+`<div class="big">${F(n,d)} = </div>`,input:true,ans:fmt(val),num:true,why:placeWhy,hint:`${n} ${t?'tenths':'hundredths'}: ${t?'one digit':'two digits'} after the point.`}}},
+  return{q:'Write this fraction as a decimal.',vis:(t?bar(n,10):grid100(n))+`<div class="big">${F(n,d)} = </div>`,input:true,ans:fmt(val),num:true,why:function(v){return v===`${n}.${d}`||v===`0.${n}${d}`?'fracdec':placeWhy.call(this,v)},hint:`${n} ${t?'tenths':'hundredths'}: ${t?'one digit':'two digits'} after the point.`}}},
 {id:'common',name:'Halves & quarters',learn:'Some fractions are worth knowing by heart: 1/2 = <b>0.5</b>, 1/4 = <b>0.25</b>, 3/4 = <b>0.75</b>, 1/5 = <b>0.2</b>.',
  gen(){const L=[[1,2],[1,4],[3,4],[1,5],[2,5],[3,5],[4,5],[2,4],[1,10],[1,20]];const [n,d]=pick(L),v=fmt(n/d);
   const opts=new Set([v,fmt(n/10),`0.${n}${d}`.slice(0,4),fmt(Math.min(.95,n/d+.05)),fmt(d/100)]);opts.delete(undefined);
-  return{q:`Which decimal equals ${F(n,d)}?`,vis:pie(n,d),mc:shuffle([...opts].slice(0,4)).map(x=>({h:x,v:x})),ans:v,hint:`Think money: ${F(n,d)} of a dollar is how many cents?`}}},
+  return{q:`Which decimal equals ${F(n,d)}?`,vis:pie(n,d),mc:shuffle([...opts].slice(0,4)).map(x=>({h:x,v:x})),ans:v,why:x=>[fmt(n/10),`0.${n}${d}`.slice(0,4),fmt(d/100)].includes(x)?'fracdec':null,hint:`Think money: ${F(n,d)} of a dollar is how many cents?`}}},
 {id:'line',name:'Number line',learn:'Between 0 and 1 there are 10 tenths. Drag the cupcake or tap the line to place the decimal.',
  gen(){const t=R(1,9);return{q:`Put <b>${fmt(t/10)}</b> on the number line.`,line:t,hint:`${fmt(t/10)} is ${t} tenths: count ${t} jumps from 0.`}}},
 {id:'place',name:'Place value',learn:'After the decimal point come <b>tenths</b>, then <b>hundredths</b>.',
@@ -306,10 +306,10 @@ const T=[
   input:true,num:true,ans:(total/100).toFixed(2),money:true,hint:`Add the cents: the total is ${total} cents. 100 cents = $1.00.`}}},
 {id:'set',name:'Part of a group',learn:'To find 2/3 of 12, split 12 into <b>3 equal groups</b> (4 each), then take <b>2</b> groups: 8.',
  gen(){const d=pick([2,3,4,5,6]),k=R(2,6),n=R(1,d-1),tot=d*k;
-  return{q:`What is ${F(n,d)} of ${tot} cookies?`,vis:cookies(d,k),input:true,num:true,ans:String(n*k),hint:`Split ${tot} into ${d} equal rows: each row has ${k}. Take ${n} rows.`}}},
+  return{q:`What is ${F(n,d)} of ${tot} cookies?`,vis:cookies(d,k),input:true,num:true,ans:String(n*k),why:v=>parseFloat(v)===tot*d/n?'partwhole':null,hint:`Split ${tot} into ${d} equal rows: each row has ${k}. Take ${n} rows.`}}},
 {id:'whole',name:'Find the whole',learn:'Work backwards! If 1/4 of a tray is 3 cookies, the whole tray is 4 groups of 3 = <b>12</b>.',
  gen(){const d=R(2,6),k=R(2,6),n=R(1,d-1),part=n*k;
-  return{q:`These ${part} cookies are ${F(n,d)} of a full tray. How many cookies fit on the full tray?`,vis:cookies(n,k),input:true,num:true,ans:String(d*k),hint:`${F(n,d)} is ${part} cookies, so ${F(1,d)} is ${k}. The whole is ${d} groups of ${k}.`}}},
+  return{q:`These ${part} cookies are ${F(n,d)} of a full tray. How many cookies fit on the full tray?`,vis:cookies(n,k),input:true,num:true,ans:String(d*k),why:v=>parseFloat(v)===part*n/d?'partwhole':null,hint:`${F(n,d)} is ${part} cookies, so ${F(1,d)} is ${k}. The whole is ${d} groups of ${k}.`}}},
 {id:'simplify',name:'Simplest form',learn:'Divide the top and bottom by the <b>same</b> number until you can\'t any more. 6/8 → 3/4.',
  gen(){let b,a;do{b=R(2,6);a=R(1,b-1)}while(gcd(a,b)>1);const k=R(2,5);
   return{q:'Write it in simplest form.',vis:`<div class="big">${F(a*k,b*k)} = ${F('<input class="n small" id="in" inputmode="numeric" aria-label="numerator">',b)}</div>`,inline:true,ans:String(a),hint:`${b*k} ÷ ${k} = ${b}. Divide the top by ${k} too.`}}},
@@ -346,10 +346,10 @@ const T=[
   return{q:`Which number is between ${fmt(t/10)} and ${fmt((t+1)/10)}?`,vis:'',mc:shuffle([fmt(r),...w]).map(x=>({h:x,v:x})),ans:fmt(r),hint:`Think of them as ${t}0 and ${t+1}0 hundredths.`}}},
 {id:'round',name:'Rounding',learn:'Look at the digit to the <b>right</b>. 5 or more rounds up; 4 or less stays.',
  gen(){let h;do{h=R(101,999)}while(h%10==0);const whole=Math.random()<.5;
-  return{q:`Round <b>${fmt(h/100)}</b> to the nearest ${whole?'whole number':'tenth'}.`,vis:'',input:true,num:true,ans:whole?String(Math.round(h/100)):fmt(Math.round(h/10)/10),why:v=>Math.abs(Math.abs(parseFloat(v)-(whole?Math.round(h/100):Math.round(h/10)/10))-(whole?1:.1))<1e-9?'roundway':placeWhy.call({ans:whole?String(Math.round(h/100)):fmt(Math.round(h/10)/10)},v),hint:whole?'Look at the tenths digit.':'Look at the hundredths digit.'}}},
+  return{q:`Round <b>${fmt(h/100)}</b> to the nearest ${whole?'whole number':'tenth'}.`,vis:'',input:true,num:true,ans:whole?String(Math.round(h/100)):fmt(Math.round(h/10)/10),why:v=>(Math.abs(parseFloat(v)-(whole?Math.round(h/10)/10:Math.round(h/100)))<1e-9||Math.abs(parseFloat(v)-h/100)<1e-9)?'roundacc':Math.abs(Math.abs(parseFloat(v)-(whole?Math.round(h/100):Math.round(h/10)/10))-(whole?1:.1))<1e-9?'roundway':placeWhy.call({ans:whole?String(Math.round(h/100)):fmt(Math.round(h/10)/10)},v),hint:whole?'Look at the tenths digit.':'Look at the hundredths digit.'}}},
 {id:'dadd',name:'Add & subtract decimals',learn:'Line up the <b>decimal points</b>, then add or subtract like whole numbers.',
  gen(){const s=Math.random()<.5?10:100,a=R(s+1,s*6),b=R(1,s*3-1),add=Math.random()<.5||b>=a;
-  return{q:'Work it out.',vis:`<div class="big">${fmt(a/s)} ${add?'+':'−'} ${fmt(b/s)} =</div>`,input:true,num:true,ans:fmt((add?a+b:a-b)/s),why:placeWhy,hint:'Write them one above the other with the points lined up.'}}},
+  return{q:'Work it out.',vis:`<div class="big">${fmt(a/s)} ${add?'+':'−'} ${fmt(b/s)} =</div>`,input:true,num:true,ans:fmt((add?a+b:a-b)/s),why:function(v){const x=Math.round(parseFloat(v)*s);if(!isNaN(x)&&x!==(add?a+b:a-b)){let r=0,m=1,p=a,q=b;while(p||q){const da=p%10,db=q%10;r+=(add?(da+db)%10:Math.abs(da-db))*m;p=Math.floor(p/10);q=Math.floor(q/10);m*=10}if(r===x)return 'carry'}return placeWhy.call(this,v)},hint:'Write them one above the other with the points lined up.'}}},
 {id:'dmake1',name:'Make 1',learn:'How far to 1? 0.37 + <b>0.63</b> = 1, because 37 + 63 = 100 hundredths.',
  gen(){const n=R(1,99);return{q:`${fmt(n/100)} + ? = 1`,vis:grid100(n),input:true,num:true,ans:fmt((100-n)/100),hint:`Count the empty squares: 100 − ${n}.`}}},
 {id:'times10',name:'× and ÷ by 10, 100',learn:'× 10 moves every digit <b>one place left</b>. ÷ 10 moves every digit <b>one place right</b>.',
@@ -420,7 +420,7 @@ const T=[
 {id:'addunlike',name:'Unlike bottoms',learn:'Different bottoms? Find a <b>common bottom</b> first. 1/2 + 1/3 → 3/6 + 2/6 = <b>5/6</b>. Any equal answer counts.',
  gen(){let b,d;do{b=R(2,10);d=R(2,10)}while(b==d);let a=R(1,b-1),c=R(1,d-1);const add=Math.random()<.55||a/b==c/d;if(!add&&a/b<c/d){[a,b,c,d]=[c,d,a,b]}
   const n=add?a*d+c*b:a*d-c*b,den=b*d,g=gcd(n,den),l=b*d/gcd(b,d);
-  return{q:`${add?'Add':'Subtract'} the fractions.`,vis:`<div class="big row">${F(a,b)} ${add?'+':'−'} ${F(c,d)} = ${fbox()}</div><div class="row">${bar(a,b,220,34)}${bar(c,d,220,34)}</div>`,inline:true,fracAns:[n,den],why:([x,y])=>(add?x===a+c&&y===b+d:x===a-c&&y===Math.abs(b-d))?'addden':null,ans:`${n/g}/${den/g}`,show:`${n/g}/${den/g}`,hint:`Change both to ${l}ths: ${a}/${b} = ${a*l/b}/${l} and ${c}/${d} = ${c*l/d}/${l}.`}}},
+  return{q:`${add?'Add':'Subtract'} the fractions.`,vis:`<div class="big row">${F(a,b)} ${add?'+':'−'} ${F(c,d)} = ${fbox()}</div><div class="row">${bar(a,b,220,34)}${bar(c,d,220,34)}</div>`,inline:true,fracAns:[n,den],why:([x,y])=>(add?x===a+c&&y===b+d:x===a-c&&y===Math.abs(b-d))?'addden':(x===(add?a+c:a-c)&&[b,d,b*d,l].includes(y))?'nocommon':null,ans:`${n/g}/${den/g}`,show:`${n/g}/${den/g}`,hint:`Change both to ${l}ths: ${a}/${b} = ${a*l/b}/${l} and ${c}/${d} = ${c*l/d}/${l}.`}}},
 {id:'multfrac',name:'Fraction × fraction',learn:'Multiply the <b>tops</b>, multiply the <b>bottoms</b>. 2/3 × 3/4 = 6/12 = ½. "Of" means times: ½ of ¾ = 3/8.',
  gen(){const b=R(2,9),d=R(2,9),a=R(1,b-1),c=R(1,d-1),n=a*c,den=b*d,g=gcd(n,den);const word=Math.random()<.35;
   return{q:word?`What is ${F(a,b)} of ${F(c,d)} of a cake?`:'Multiply.',vis:`<div class="big row">${F(a,b)} × ${F(c,d)} = ${fbox()}</div>`,inline:true,fracAns:[n,den],ans:`${n/g}/${den/g}`,show:`${n/g}/${den/g}`,hint:`${a} × ${c} = ${n} and ${b} × ${d} = ${den}.`}}},
@@ -586,9 +586,9 @@ function drawSide(){
 // Adaptive rating (Elo-style): each station has a skill rating th; each problem gets a difficulty score from diff().
 // Chance of a right answer = 1/(1+e^(difficulty-skill)). Rating moves toward what actually happened.
 let curSc=1.5,curKey=null,reviewQ=[],renderN=0;
-// Starting points fitted on ASSISTments 2009-10 (see research/README.md): [success rate of a typical student, BKT learning rate].
-const PRI={AS_FRAC:[0.703,0.1],MUL_FRAC:[0.644,0.14],DIV_FRAC:[0.666,0.18],ORD_FRAC:[0.808,0.1],CONV:[0.714,0.02],ORD_DEC:[0.765,0.1],AS_DEC:[0.634,0.06],MD_DEC:[0.769,0.1],ROUND:[0.733,0.26],NUMLINE:[0.443,0.06]};
-const PSK={add:'AS_FRAC',addwrong:'AS_FRAC',makewhole:'AS_FRAC',addunlike:'AS_FRAC',wpFracLeft:'AS_FRAC',multw:'MUL_FRAC',multfrac:'MUL_FRAC',set:'MUL_FRAC',ordScale:'MUL_FRAC',divfrac:'DIV_FRAC',ordShare:'DIV_FRAC',compare:'ORD_FRAC',bigpiece:'ORD_FRAC',bench:'ORD_FRAC',orderF:'ORD_FRAC',oddone:'ORD_FRAC',estimate:'ORD_FRAC',wholes:'ORD_FRAC',todec:'CONV',common:'CONV',match:'CONV',cmpdec:'ORD_DEC',orderD:'ORD_DEC',traps:'ORD_DEC',zeros:'ORD_DEC',between:'ORD_DEC',dadd:'AS_DEC',setup:'AS_DEC',dmake1:'AS_DEC',ordTill:'AS_DEC',wpDec:'AS_DEC',money:'AS_DEC',ordChange:'AS_DEC',wpMoney:'AS_DEC',decmul:'MD_DEC',decdiv:'MD_DEC',times10:'MD_DEC',round:'ROUND',fline:'NUMLINE',fline2:'NUMLINE',line:'NUMLINE'};
+// Starting points (see research/README.md): [success rate of a typical student, BKT learning rate]. Success rates from Eedi 2020 pupils aged 11 or under where available, else ASSISTments 2009-10; learning rates from ASSISTments.
+const PRI={AS_FRAC:[0.685,0.1],MUL_FRAC:[0.647,0.14],DIV_FRAC:[0.635,0.18],ORD_FRAC:[0.636,0.1],CONV:[0.695,0.02],ORD_DEC:[0.748,0.1],AS_DEC:[0.758,0.06],MD_DEC:[0.709,0.1],ROUND:[0.691,0.26],NUMLINE:[0.443,0.06],EQUIV:[0.721,0.1],SIMP:[0.688,0.1],MIXED:[0.741,0.1],FRACAMT:[0.674,0.1],PLACE:[0.803,0.1],MONEY:[0.8,0.1]};
+const PSK={add:'AS_FRAC',addwrong:'AS_FRAC',makewhole:'AS_FRAC',addunlike:'AS_FRAC',wpFracLeft:'AS_FRAC',multw:'MUL_FRAC',multfrac:'MUL_FRAC',ordScale:'MUL_FRAC',divfrac:'DIV_FRAC',ordShare:'DIV_FRAC',compare:'ORD_FRAC',bigpiece:'ORD_FRAC',bench:'ORD_FRAC',orderF:'ORD_FRAC',oddone:'ORD_FRAC',estimate:'ORD_FRAC',wholes:'ORD_FRAC',todec:'CONV',common:'CONV',match:'CONV',cmpdec:'ORD_DEC',orderD:'ORD_DEC',traps:'ORD_DEC',zeros:'ORD_DEC',between:'ORD_DEC',dadd:'AS_DEC',setup:'AS_DEC',dmake1:'AS_DEC',ordTill:'AS_DEC',wpDec:'AS_DEC',ordChange:'AS_DEC',wpMoney:'AS_DEC',decmul:'MD_DEC',decdiv:'MD_DEC',times10:'MD_DEC',round:'ROUND',fline:'NUMLINE',fline2:'NUMLINE',line:'NUMLINE',equiv:'EQUIV',simplify:'SIMP',mixed:'MIXED',mixconv:'MIXED',set:'FRACAMT',whole:'FRACAMT',wpFrac:'FRACAMT',place:'PLACE',expand:'PLACE',truth:'PLACE',money:'MONEY'};
 const priOf=id=>PRI[PSK[id]]||[.72,.1];
 const stepOf=id=>Math.max(.15,Math.min(.4,.15+priOf(id)[1]));
 const thetaOf=id=>{const s=S[id]||{};return typeof s.th==='number'?s.th:1.2+((s.lv||1)-1)*.9};
@@ -694,12 +694,17 @@ const MIS={
  overfill:['Too many scoops','Count how many small scoops make the amount the recipe needs.'],
  underfill:['Not enough scoops','The bowl needs more. How many small scoops make the recipe amount?'],
  halfdouble:['Doubled instead of halved (or the other way round)','Half a batch means ÷ 2. A double batch means × 2.'],
- scaleboth:['Changed the top and the bottom the same way','That makes an equal fraction, the same amount. To double, multiply only the top.']};
+ scaleboth:['Changed the top and the bottom the same way','That makes an equal fraction, the same amount. To double, multiply only the top.'],
+ roundacc:['Rounded to the wrong place','Check what it asks for: the nearest whole number has no digits after the point; the nearest tenth keeps one.'],
+ carry:['Forgot to carry or borrow','If a column adds up to 10 or more, carry 1 to the next column. When taking away, if the top digit is smaller, borrow from the next column.'],
+ nocommon:['Added the tops without a common bottom','The pieces are different sizes. Change both fractions to the same bottom first, then add or take away the tops.'],
+ partwhole:['Mixed up the part and the whole','Is the number you were given the part or the whole? If it is the part, work backwards to find the whole.'],
+ fracdec:['Copied the digits instead of converting','1/4 is not 0.14 or 0.4. Think money: 1/4 of a dollar is 25 cents, so 1/4 = 0.25.']};
 const OOPS={
  cake:['Whoops! That cake came out a bit wonky. Let\'s fix it!','<svg viewBox="0 0 120 90" width="96" aria-hidden="true"><ellipse cx="60" cy="84" rx="46" ry="5" fill="rgba(0,0,0,.12)"/><g transform="rotate(-9 60 70)"><rect x="22" y="52" width="76" height="28" rx="6" fill="#ffb547" stroke="#8a5a2b" stroke-width="3"/><rect x="32" y="30" width="52" height="24" rx="6" fill="#f3b8e0" stroke="#8a5a2b" stroke-width="3"/></g><path d="M74 22q6-14 14-4" fill="none" stroke="#d93a3a" stroke-width="3"/><circle cx="90" cy="18" r="6" fill="#d93a3a"/></svg>'],
  bowl:['Splosh! The bowl overflowed (or came up short). Let\'s measure again!','<svg viewBox="0 0 120 90" width="96" aria-hidden="true"><path d="M30 26q-10-14 6-14q4-10 16-4q12-10 22 2q16-2 12 14z" fill="#fff8ec" stroke="#8a5a2b" stroke-width="2"/><path d="M14 40h92q-6 40-46 40t-46-40z" fill="#5cc6ff" stroke="#1f6f99" stroke-width="3"/><path d="M14 40q-4 18-10 22M106 40q6 14 8 26" stroke="#fff8ec" stroke-width="6" stroke-linecap="round"/></svg>'],
  cupcake:['Oh no, the sprinkles slid right off! Let\'s look again.','<svg viewBox="0 0 120 90" width="96" aria-hidden="true"><path d="M38 50h44l-6 34H44z" fill="#ffb547" stroke="#8a5a2b" stroke-width="3"/><path d="M32 52q-2-22 28-24q32 2 28 24z" fill="#f3b8e0" stroke="#8a5a2b" stroke-width="3" transform="rotate(14 60 40)"/><g stroke-width="4" stroke-linecap="round"><path d="M12 80l4-3" stroke="#2fb38a"/><path d="M98 82l5 1" stroke="#d93a3a"/><path d="M22 70l2 4" stroke="#5cc6ff"/><path d="M104 70l3-3" stroke="#ffd36b"/></g></svg>']};
-function oopsHtml(tag){let k='cake';if(P&&P.cust)k='cust';else if(tag==='overfill'||tag==='underfill'||(P&&P.cup))k='bowl';else if(['place','align','longer','shorter','roundway','zero'].includes(tag))k='cupcake';
+function oopsHtml(tag){let k='cake';if(P&&P.cust)k='cust';else if(tag==='overfill'||tag==='underfill'||(P&&P.cup))k='bowl';else if(['place','align','longer','shorter','roundway','zero','roundacc','carry','fracdec'].includes(tag))k='cupcake';
  if(k==='cust')return `<div class="oops">${custSvg(P.cust,'frown')}<span>${P.cust.name} looks puzzled. That\'s not quite the order, but every baker gets a mix-up sometimes!</span></div>`;
  return `<div class="oops">${OOPS[k][1]}<span>${OOPS[k][0]}</span></div>`}
 function placeWhy(v){const a=parseFloat(v),b=parseFloat(this.ans);return a&&b&&a!==b&&[10,100,1000,.1,.01,.001].some(m=>Math.abs(a-b*m)<1e-9*Math.max(1,a))?'place':null}
