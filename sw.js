@@ -1,6 +1,6 @@
 // Our own files: network first, so updates show at once; saved copy when offline or slow.
 // Google Fonts: saved copy first, as they never change.
-const CACHE='fraction-bakery-v14';
+const CACHE='fraction-bakery-v15';
 const FILES=['./','index.html','manifest.webmanifest','privacy.html','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png'];
 const FONTS=['https://fonts.googleapis.com','https://fonts.gstatic.com'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))));self.skipWaiting()});
