@@ -42,7 +42,7 @@ Tricky-one stations target the mistakes kids make most, such as thinking 0.45 is
 
 Hands-on stations let kids cut pies into slices and fill jugs to the right level. When an answer is wrong, Chef Pip names the mistake (like adding the bottom numbers, or putting the decimal point in the wrong place) and gives a short tip. A printable grown-up report shows progress, accuracy and the most common mistakes for each station.
 
-Each station adapts to your child: three right answers in a row move up a level (Apprentice, Baker, Master Chef) with harder numbers, and two misses in a row step back down. Problems are made fresh every time, and recent problems aren't repeated. Every station starts with a short tip, offers a hint after a wrong answer, and shows the answer after a second try. Right answers fill a cookie jar and play a cheerful chime (which can be turned off). Progress is saved on the device.
+Each station adapts to your child: three right answers in a row move up a level (Apprentice, Baker, Master Chef) with harder numbers, and two misses in a row step back down. Problems are made fresh every time, and recent problems aren't repeated. Every station starts with a short tip, offers a hint after a wrong answer, and shows the answer after a second try. Right answers play a cheerful chime (which can be turned off). Progress is saved on the device.
 
 Good for homework practice, summer review, homeschool and classroom centers.
 

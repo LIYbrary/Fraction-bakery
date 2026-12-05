@@ -86,8 +86,6 @@ input.n.small{width:76px}
 #fb.ok{color:var(--mint)}#fb.no{color:var(--redd)}
 .foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px}
 .side h2{margin:0 0 8px;font-size:22px}
-.jar{display:flex;flex-wrap:wrap;gap:6px;min-height:60px;align-content:flex-start}
-.jar i{width:22px;height:22px;border-radius:50%;background:var(--fill);box-shadow:inset -3px -3px 0 rgba(0,0,0,.15)}
 .stat{display:flex;justify-content:space-between;border-bottom:2px dashed var(--line);padding:8px 0}
 .stat b{font-variant-numeric:tabular-nums}
 .slice{cursor:pointer;transition:fill .15s}
@@ -135,11 +133,6 @@ header{flex-wrap:wrap}.links{display:flex;gap:6px;flex-wrap:wrap}
 .recipe{padding:12px 18px;border-style:dashed;font-size:18px;text-align:center;background:var(--empty)}
 .bill{border-collapse:collapse;font-size:20px;min-width:260px}.bill td{padding:6px 10px;border-bottom:2px dashed var(--line)}.bill td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .oops{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 auto 8px;max-width:520px;font-size:17px;color:var(--ink);text-align:left}.oops svg{flex:none;width:84px;height:auto}
-.scene{border:6px solid #6b3420;border-radius:18px;overflow:hidden;background:#ffe9d2;margin:8px 0 6px}.scene svg{display:block}
-.miles{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:8px}
-.miles li{display:grid;grid-template-columns:44px 1fr;align-items:center;column-gap:10px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 10px}
-.miles li small{grid-column:2;color:var(--soft)}.miles .ck{grid-row:span 2;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--empty);font-weight:700;color:var(--soft)}
-.miles li.got{border-color:var(--mint)}.miles li.got .ck{background:var(--mint);color:#fff}
 .door b{font-size:clamp(34px,5vw,48px);line-height:1}.door span{font-size:17px;opacity:.95}
 .door .art{display:flex;justify-content:center;background:rgba(255,255,255,.18);border-radius:20px;padding:14px;margin-bottom:8px;opacity:1}
 .pill{align-self:flex-start;background:rgba(255,255,255,.25);border-radius:999px;padding:2px 12px;font-weight:600}
@@ -178,8 +171,8 @@ header{flex-wrap:wrap}.links{display:flex;gap:6px;flex-wrap:wrap}
 <body>
 <header>
  <button class="brand" id="homeBtn" aria-label="Go to start">Fraction Bakery</button>
- <div class="links"><a href="#">Home</a><a href="#fractions">Fractions</a><a href="#decimals">Decimals</a><a href="#bakery">Run the bakery</a><a href="#mybakery">My Bakery</a><a href="#report">Report</a></div>
- <div style="display:flex;gap:8px;align-items:center"><button class="cookies" id="sound" style="border:0;color:#fff;font-family:inherit;cursor:pointer;min-height:44px"></button><div class="cookies" id="topScore"></div></div>
+ <div class="links"><a href="#">Home</a><a href="#fractions">Fractions</a><a href="#decimals">Decimals</a><a href="#bakery">Run the bakery</a><a href="#report">Report</a></div>
+ <div style="display:flex;gap:8px;align-items:center"><button class="cookies" id="sound" style="border:0;color:#fff;font-family:inherit;cursor:pointer;min-height:44px"></button></div>
 </header>
 <section id="home" class="view">
  <div class="hero shop">
@@ -198,7 +191,7 @@ header{flex-wrap:wrap}.links{display:flex;gap:6px;flex-wrap:wrap}
    <button class="door de" data-g="decimals"><span class="art" id="artD"></span><b>Decimals</b><span>Tenths, hundredths, number lines and money</span><span class="pill" id="pD"></span></button>
    <button class="door bk" data-g="bakery"><span class="art" id="artB"></span><b>Run the bakery</b><span>Serve customers, scoop recipes and work the till</span><span class="pill" id="pB"></span></button>
   </div>
-  <p class="savenote">Earn a cookie for each first-try right answer. Your cookies, levels and progress are saved on this device for next time.</p>
+  <p class="savenote">Your levels and progress are saved on this device for next time.</p>
   <div class="counter" aria-hidden="true"><svg viewBox="0 0 600 70" width="100%" height="70" preserveAspectRatio="xMidYMax meet">
    <g transform="translate(70,10)"><path d="M0 50h70l-8-30H8z" fill="#ffb547" stroke="#8a5a2b" stroke-width="3"/><path d="M5 22q30-22 60 0z" fill="#f3b8e0" stroke="#8a5a2b" stroke-width="3"/><circle cx="35" cy="6" r="6" fill="#d93a3a"/></g>
    <g transform="translate(240,18)"><ellipse cx="60" cy="38" rx="62" ry="10" fill="#c98a4b"/><path d="M0 36q60-50 120 0z" fill="#e8a94e" stroke="#8a5a2b" stroke-width="3"/><path d="M60 0v36M20 24l40 12M100 24l-40 12" stroke="#8a5a2b" stroke-width="2"/></g>
@@ -212,17 +205,15 @@ header{flex-wrap:wrap}.links{display:flex;gap:6px;flex-wrap:wrap}
  <nav id="nav" aria-label="Stations"></nav>
 </section>
 <section id="report" class="view"></section>
-<section id="mybakery" class="view"></section>
 <main id="practice" class="view">
  <section class="card" id="stage" aria-live="polite"></section>
  <aside class="card side">
   <button class="ghost" id="backM" style="width:100%;margin-bottom:12px">← All stations</button>
   <div class="chefside"><div id="chefP"></div><div class="bubble" id="sayP"></div></div>
-  <h2>Cookie jar</h2>
-  <p style="margin:0 0 10px;color:var(--soft);font-size:15px">Get a problem right on the <b>first try</b> to earn a cookie. Cookies fill your progress bars and help you level up. Your jar and progress are saved on this device, so they're here next time (but not on other devices).</p>
-  <div class="jar" id="jar"></div>
+  <h2>Your progress</h2>
+  <p style="margin:0 0 10px;color:var(--soft);font-size:15px">First-try right answers fill your progress bars and help you level up. Progress is saved on this device, so it's here next time (but not on other devices).</p>
   <div id="stats" style="margin-top:14px"></div>
-  <button class="ghost" id="reset" style="margin-top:14px;width:100%">Empty the jar</button>
+  <button class="ghost" id="reset" style="margin-top:14px;width:100%">Start over</button>
   <a class="ghost" href="#report" style="display:flex;justify-content:center;align-items:center;margin-top:10px;text-decoration:none">Grown-up report</a>
   <p style="margin:12px 0 0;font-size:14px;text-align:center"><a href="privacy.html" style="color:var(--soft)">Privacy</a> · <a href="https://liybrary.github.io/" style="color:var(--soft)">More LIYbrary apps</a></p>
  </aside>
@@ -488,8 +479,7 @@ const T=[
   return{q:`Customer ${who} walks ${x.toFixed(1)} km on Monday and ${y.toFixed(2)} km on Tuesday. How far in total?`,vis:custCard(c),cust:c,input:true,num:true,ans:tot,why:placeWhy,hint:`Write them one above the other with the points lined up, then add.`}}}
 ];
 const CUSTS=[['Bea','bear','#c98a4b',0],['Pip','bunny','#f3d6e4',0],['Rusty','fox','#ff8a3d',0],['Coco','cat','#9aa0a6',90],['Ollie','owl','#8a6bbe',50]];
-const totCookies=()=>T.reduce((a,t)=>a+((S[t.id]||{}).r||0),0);
-function cust(){const tc=totCookies(),pool=CUSTS.filter(c=>tc>=c[3]);const c=pick(pool);return{name:c[0],kind:c[1],col:c[2]}}
+function cust(){const pool=CUSTS;const c=pick(pool);return{name:c[0],kind:c[1],col:c[2]}}
 function custSvg(c,m){const ear={bear:'<circle cx="26" cy="22" r="11"/><circle cx="74" cy="22" r="11"/>',bunny:'<ellipse cx="36" cy="8" rx="8" ry="22"/><ellipse cx="64" cy="8" rx="8" ry="22"/>',fox:'<path d="M18 36 22 4 44 24z"/><path d="M82 36 78 4 56 24z"/>',cat:'<path d="M20 34 24 6 44 24z"/><path d="M80 34 76 6 56 24z"/>',owl:'<path d="M22 28 26 6 40 20z"/><path d="M78 28 74 6 60 20z"/>'}[c.kind];
  const mouth=m==='happy'?'<path d="M40 66q10 10 20 0" fill="none" stroke="#3a1f17" stroke-width="3.5" stroke-linecap="round"/>':m==='frown'?'<path d="M40 70q10 -9 20 0" fill="none" stroke="#3a1f17" stroke-width="3.5" stroke-linecap="round"/>':'<path d="M42 67h16" stroke="#3a1f17" stroke-width="3.5" stroke-linecap="round"/>';
  const brow=m==='frown'?'<path d="M30 40l10 4M70 40l-10 4" stroke="#3a1f17" stroke-width="3" stroke-linecap="round"/>':'';
@@ -558,35 +548,8 @@ function drawNav(){const ids=G.find(g=>g[0].toLowerCase()===grp)[1];let ci=0;
  const path=PATH[grp],next=path.find(id=>pctOf(id)<50)||path.find(id=>pctOf(id)<100);
  nav.innerHTML=`<div class="path"><h3>Start here</h3><p>New to ${grp}? Follow these in order. Each one builds on the one before.</p><ol>${path.map(id=>{const t=T.find(x=>x.id===id),pc=pctOf(id);return`<li class="${pc>=50?'ok':''}${id===next?' next':''}"><a href="#${id}">${pc>=50?'✓ ':''}${t.name}</a>${id===next?'<span>Next up</span>':''}</li>`}).join('')}</ol></div>`+
  SG[grp].map(([nm,gr,list,pre])=>`<section class="sk"><h3>${nm} <small>${gr}</small></h3>${pre?`<p class="pre">Do first: ${pre}</p>`:''}<div class="tiles">${list.map(id=>tile(id,ci++)).join('')}</div></section>`).join('');
- const tot=T.reduce((a,t)=>a+((S[t.id]||{}).r||0),0);document.getElementById('topScore').textContent=`${tot} cookie${tot==1?'':'s'}`;
- const gp=n=>{const ids=G.find(g=>g[0]===n)[1];return Math.round(ids.reduce((a,id)=>a+pctOf(id),0)/ids.length)};
+  const gp=n=>{const ids=G.find(g=>g[0]===n)[1];return Math.round(ids.reduce((a,id)=>a+pctOf(id),0)/ids.length)};
  document.getElementById('pF').innerHTML=`${G[0][1].length} stations · ${gp('Fractions')}% done`+pbar(gp('Fractions'));document.getElementById('pD').innerHTML=`${G[1][1].length} stations · ${gp('Decimals')}% done`+pbar(gp('Decimals'));document.getElementById('pB').innerHTML=`${G[2][1].length} jobs · ${gp('Bakery')}% done`+pbar(gp('Bakery'))}
-const REWARDS=[[5,'Mixing bowl','bowl'],[10,'Cupcake tray','tray'],[20,'Brick oven','oven'],[30,'Fairy lights','lights'],[40,'Strawberry tart recipe','tart'],[50,'New customer: Ollie the Owl','owl'],[75,'Glass display case','case'],[90,'New customer: Coco the Cat','cat'],[100,'Second oven','oven2'],[125,'Flower boxes','flowers'],[150,'Wedding cake recipe','wedding'],[200,'Golden whisk trophy','trophy']];
-function bakeryScene(have,treats){const H=k=>have.has(k);let s=`<svg viewBox="0 0 800 400" width="100%" role="img" aria-label="Your bakery. ${have.size?'It has: '+REWARDS.filter(r=>H(r[2])).map(r=>r[1].replace('New customer: ','')).join(', ')+'.':'It is empty so far.'} ${treats} cake${treats==1?'':'s'} in the display case.">`;
- s+=`<rect width="800" height="400" fill="#ffe9d2"/><g fill="#f6d7b6">${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${i*100+10}" y="0" width="40" height="330"/>`).join('')}</g><rect y="330" width="800" height="70" fill="#c98a4b"/><g stroke="#a86e38" stroke-width="3">${[0,1,2,3,4,5,6,7,8].map(i=>`<line x1="${i*100}" y1="330" x2="${i*100+40}" y2="400"/>`).join('')}</g>`;
- s+=`<rect x="520" y="60" width="160" height="120" rx="8" fill="#bfe7ff" stroke="#6b3420" stroke-width="8"/><path d="M600 60v120M520 120h160" stroke="#6b3420" stroke-width="6"/><circle cx="560" cy="95" r="14" fill="#fff"/><circle cx="578" cy="92" r="10" fill="#fff"/>`;
- s+=`<g>${[0,1,2,3,4,5,6,7].map(i=>`<path d="M${510+i*22.5} 40h22.5v18a11 11 0 0 1-22.5 0z" fill="${i%2?'#fff':'#d93a3a'}"/>`).join('')}</g>`;
- if(H('trophy'))s+=`<rect x="250" y="112" width="130" height="10" fill="#8a5a2b"/><path d="M300 110v-20h30v20z" fill="#ffd36b" stroke="#b88a35" stroke-width="3"/><path d="M315 90v-36" stroke="#b88a35" stroke-width="5"/><ellipse cx="315" cy="46" rx="10" ry="16" fill="none" stroke="#ffd36b" stroke-width="4"/>`;
- if(H('lights'))s+=`<path d="M0 20q200 40 400 0t400 0" fill="none" stroke="#3a1f17" stroke-width="2"/>${[...Array(16)].map((_,i)=>{const x=25+i*50,y=20+Math.sin((x/400)*Math.PI)*-1*0+(((x%400)/400)*(1-(x%400)/400))*80;return`<circle cx="${x}" cy="${y+8}" r="7" fill="${['#ff6b6b','#ffd36b','#6fd8ff','#9fe3c9','#f3b8e0'][i%5]}"/>`}).join('')}`;
- if(H('oven'))s+=`<rect x="30" y="120" width="120" height="130" rx="10" fill="#b8553a" stroke="#6b3420" stroke-width="5"/><path d="M48 230v-50a42 42 0 0 1 84 0v50z" fill="#3a1f17"/><path d="M60 228q30-40 60 0" fill="#ff8a3d"/><path d="M75 228q15-24 30 0" fill="#ffd36b"/>`;
- if(H('oven2'))s+=`<rect x="160" y="140" width="96" height="110" rx="8" fill="#e8eef2" stroke="#6b7a85" stroke-width="5"/><rect x="174" y="170" width="68" height="56" rx="6" fill="#3a1f17"/><rect x="180" y="200" width="56" height="8" fill="#ff8a3d"/><circle cx="184" cy="156" r="5" fill="#6b7a85"/><circle cx="200" cy="156" r="5" fill="#6b7a85"/>`;
- if(H('flowers'))s+=`<rect x="515" y="182" width="170" height="22" rx="4" fill="#8a5a2b"/>${[0,1,2,3,4,5].map(i=>`<circle cx="${530+i*28}" cy="176" r="10" fill="${['#ff6b6b','#ffd36b','#f3b8e0'][i%3]}"/><circle cx="${530+i*28}" cy="176" r="4" fill="#fff"/>`).join('')}`;
- s+=`<rect x="20" y="250" width="760" height="18" rx="4" fill="#8a5a2b"/><rect x="30" y="268" width="740" height="62" fill="#a86e38"/>`;
- if(H('bowl'))s+=`<path d="M90 222h70q-4 30-35 30t-35-30z" fill="#9fe3c9" stroke="#1f8f86" stroke-width="3"/><path d="M150 210l-20 16" stroke="#c98a4b" stroke-width="5" stroke-linecap="round"/>`;
- if(H('tray'))s+=`<rect x="190" y="240" width="100" height="10" rx="3" fill="#9aa0a6"/>${[0,1,2].map(i=>`<path d="M${198+i*32} 240l4-18h18l4 18z" fill="#ffb547" stroke="#8a5a2b" stroke-width="2"/><circle cx="${211+i*32}" cy="218" r="11" fill="${['#f3b8e0','#fff','#c98a4b'][i]}" stroke="#8a5a2b" stroke-width="2"/>`).join('')}`;
- if(H('tart'))s+=`<ellipse cx="350" cy="244" rx="40" ry="10" fill="#e8a94e" stroke="#8a5a2b" stroke-width="3"/>${[0,1,2,3,4].map(i=>`<circle cx="${326+i*12}" cy="${238-(i%2)*3}" r="6" fill="#ff4d5e"/>`).join('')}`;
- if(H('case')){s+=`<rect x="410" y="276" width="240" height="54" rx="6" fill="rgba(191,231,255,.55)" stroke="#6b7a85" stroke-width="4"/>`;for(let i=0;i<Math.min(treats,10);i++){const x=424+i*22;s+=`<path d="M${x} 322l3-14h14l3 14z" fill="#ffb547"/><circle cx="${x+10}" cy="304" r="8" fill="${['#f3b8e0','#9fe3c9','#ffd36b','#c98a4b'][i%4]}"/>`}}
- if(H('wedding'))s+=`<rect x="480" y="226" width="80" height="24" rx="4" fill="#fff" stroke="#c9a" stroke-width="3"/><rect x="492" y="206" width="56" height="22" rx="4" fill="#fff" stroke="#c9a" stroke-width="3"/><rect x="504" y="188" width="32" height="20" rx="4" fill="#fff" stroke="#c9a" stroke-width="3"/><circle cx="520" cy="182" r="6" fill="#ff6b6b"/>`;
- const critter=(x,c)=>`<g transform="translate(${x},250) scale(.9)">${custSvg({name:c[0],kind:c[1],col:c[2]},'happy').replace(/<svg[^>]*>|<\/svg>/g,'')}</g>`;
- if(H('owl'))s+=critter(690,CUSTS[4]);if(H('cat'))s+=critter(600,CUSTS[3]);
- return s+'</svg>'}
-function drawBakery(){const tc=totCookies(),have=new Set(REWARDS.filter(r=>tc>=r[0]).map(r=>r[2])),treats=T.filter(t=>pctOf(t.id)>=100).length,nx=REWARDS.find(r=>tc<r[0]);
- document.getElementById('mybakery').innerHTML=`<div class="rep"><div class="row noprint" style="justify-content:space-between"><button class="ghost" data-back>← Back</button><a class="go" href="#bakery" style="text-decoration:none;display:flex;align-items:center">Run the bakery</a></div>
- <h2>My Bakery</h2><p class="sub">You have <b>${tc}</b> cookie${tc==1?'':'s'}. ${nx?`<b>${nx[0]-tc}</b> more to unlock the <b>${nx[1]}</b>.`:'You have unlocked everything. Master baker!'}</p>
- <div class="scene">${bakeryScene(have,treats)}</div>
- <h3>How your bakery grows</h3><p>Every problem you get right on the <b>first try</b> earns a cookie. At each milestone below, a new item arrives in your bakery. Every station you complete puts a cake in the display case (once you have it). Your bakery is saved on this device, so it's here next time you visit.</p>
- <ol class="miles">${REWARDS.map(r=>`<li class="${tc>=r[0]?'got':''}"><span class="ck">${tc>=r[0]?'✓':r[0]}</span><b>${r[1]}</b><small>${tc>=r[0]?'Unlocked!':`at ${r[0]} cookies · ${r[0]-tc} to go`}</small></li>`).join('')}</ol></div>`;
- document.querySelector('#mybakery [data-back]').addEventListener('click',()=>history.length>1?history.back():location.hash='')}
 function drawReport(){const esc=x=>String(x).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
  const rows=G.flatMap(([sec,ids])=>ids.map(id=>({id,sec,t:T.find(x=>x.id===id),s:S[id]||{}})));const st=rows.filter(r=>r.s.a);
  const A=st.reduce((a,r)=>a+r.s.a,0),Rt=st.reduce((a,r)=>a+r.s.r,0),done=rows.filter(r=>pctOf(r.id)>=100).length;
@@ -598,7 +561,7 @@ function drawReport(){const esc=x=>String(x).replace(/[&<>]/g,c=>({'&':'&amp;','
  <div class="noprint row" style="justify-content:space-between"><button class="ghost" data-back>← Back</button><button class="go" id="printBtn">Print report</button></div>
  <p class="noprint" id="printNote" style="color:var(--soft);font-size:14px;text-align:right;margin:6px 0 0"></p>
  <h2>Fraction Bakery progress report</h2><p class="sub">Made ${new Date().toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'})} from the practice saved on this device.</p>
- <div class="kpi"><div><b>${st.length}</b> of ${rows.length}<span>stations started</span></div><div><b>${done}</b><span>stations complete</span></div><div><b>${REWARDS.filter(r=>totCookies()>=r[0]).length} of ${REWARDS.length}</b><span>bakery rewards unlocked</span></div><div><b>${A}</b><span>problems answered</span></div><div><b>${A?Math.round(Rt/A*100):0}%</b><span>right on the first try</span></div></div>
+ <div class="kpi"><div><b>${st.length}</b> of ${rows.length}<span>stations started</span></div><div><b>${done}</b><span>stations complete</span></div><div><b>${A}</b><span>problems answered</span></div><div><b>${A?Math.round(Rt/A*100):0}%</b><span>right on the first try</span></div></div>
  ${st.length?'':'<p>No practice saved on this device yet. Pick a station and the report fills in as you go.</p>'}
  <h3>Most common mistakes</h3>${mis.length?`<ol class="mis">${mis.slice(0,6).map(([k,n])=>`<li><b>${MIS[k][0]}</b> <span>(${n} time${n>1?'s':''})</span><br><small>${MIS[k][1]}</small></li>`).join('')}</ol>`:'<p>No named mistakes recorded yet.</p>'}
  ${weak.length?`<h3>Worth more practice</h3><p>${weak.map(esc).join(', ')} (below 60% right on the first try).</p>`:''}
@@ -612,14 +575,13 @@ function route(){const h=location.hash.slice(1);const t=T.find(x=>x.id===h);
  const sec=t?G.find(g=>g[1].includes(t.id))[0].toLowerCase():h;document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href').slice(1)===sec));
  if(t){cur=t;grp=G.find(g=>g[1].includes(t.id))[0].toLowerCase();show('practice');render();say('sayP',pick(['Let\'s bake!','You\'ve got this!','Take your time.','Ready, chef?']),'happy')}
  else if(h==='report'){drawReport();show('report')}
- else if(h==='mybakery'){drawBakery();show('mybakery')}
+
  else if(h==='fractions'||h==='decimals'||h==='bakery'){grp=h;drawNav();document.getElementById('mTitle').textContent={fractions:'Fractions',decimals:'Decimals',bakery:'Run the bakery'}[h];show('menu');
   say('sayM',h==='bakery'?'Customers are coming! Cut cakes, scoop recipes and run the till. Every job uses your fraction and decimal skills.':h==='fractions'?'Pick a station! Each one bakes up a different kind of fraction puzzle.':'Decimals are fractions in disguise! Pick a station.','happy')}
  else{drawNav();show('home');say('sayH','Hi, I\'m <b>Chef Pip</b>! Welcome to my bakery. What shall we bake today?','happy')}}
-function drawSide(){const tot=T.reduce((a,t)=>a+((S[t.id]||{}).r||0),0);
- document.getElementById('jar').innerHTML=Array(Math.min(tot,60)).fill('<i></i>').join('')+(tot>60?`<b style="align-self:center">+${tot-60}</b>`:'');
+function drawSide(){
  const s=S[cur.id]||{r:0,a:0};
- document.getElementById('stats').innerHTML=`<div class="stat"><span>Cookies in all</span><b>${tot}</b></div><div class="stat"><span>${cur.name}: right</span><b>${s.r} of ${s.a}</b></div><div class="stat"><span>Streak</span><b>${S._streak||0}</b></div>`}
+ document.getElementById('stats').innerHTML=`<div class="stat"><span>${cur.name}: right</span><b>${s.r} of ${s.a}</b></div><div class="stat"><span>Streak</span><b>${S._streak||0}</b></div>`}
 
 // Adaptive rating (Elo-style): each station has a skill rating th; each problem gets a difficulty score from diff().
 // Chance of a right answer = 1/(1+e^(difficulty-skill)). Rating moves toward what actually happened.
@@ -742,11 +704,11 @@ function oopsHtml(tag){let k='cake';if(P&&P.cust)k='cust';else if(tag==='overfil
  return `<div class="oops">${OOPS[k][1]}<span>${OOPS[k][0]}</span></div>`}
 function placeWhy(v){const a=parseFloat(v),b=parseFloat(this.ans);return a&&b&&a!==b&&[10,100,1000,.1,.01,.001].some(m=>Math.abs(a-b*m)<1e-9*Math.max(1,a))?'place':null}
 function lenWhy(v,o){const d=s=>(s.split('.')[1]||'').length;return d(v)>d(o)?'longer':d(v)<d(o)?'shorter':null}
-function score(ok){const before=totCookies();const s=S[cur.id]||(S[cur.id]={r:0,a:0});s.a++;s.lv=s.lv||1;
+function score(ok){const s=S[cur.id]||(S[cur.id]={r:0,a:0});s.a++;s.lv=s.lv||1;
  const th=thetaOf(cur.id),pr=1/(1+Math.exp(curSc-th));s.th=Math.max(-5,Math.min(25,th+stepOf(cur.id)*Math.max(1,3-s.a/10)*((ok?1:0)-pr)));  // bigger steps for the first ~20 answers
  if(ok){s.r++;S._streak=(S._streak||0)+1;s.up=(s.up||0)+1;s.dn=0;if(s.up>=3&&s.lv<3){s.lv++;s.up=0;lvMsg=`Level up! You're a <b>${LVN[s.lv]}</b> now. Trickier ones coming!`}}
  else{S._streak=0;s.dn=(s.dn||0)+1;s.up=0;if(s.dn>=2&&s.lv>1){s.lv--;s.dn=0;lvMsg=`Let's practise some easier ones for a bit. You'll be back up soon!`}}
- const got=REWARDS.filter(r=>before<r[0]&&totCookies()>=r[0]);if(got.length)lvMsg=(lvMsg?lvMsg+'<br>':'')+`New for your bakery: <b>${got.map(r=>r[1]).join(' and ')}</b>! <a href="#mybakery">See My Bakery</a>`;
+
  save();drawNav();drawSide();drawLvl()}
 function drawLvl(){const el=document.getElementById('lvl');if(!el)return;const s=S[cur.id]||{},lv=lvOf(cur.id),need=3-(s.up||0);
  const pc=pctOf(cur.id);el.innerHTML=`<span class="prog">${pbar(pc,1)}<b>${pc>=100?'Station complete!':pc+'% complete'}</b></span><span class="dots">${[1,2,3].map(i=>`<i class="${i<=lv?'on':''}"></i>`).join('')}</span> Level ${lv}: <b>${LVN[lv]}</b><button type="button" class="lvbtn" aria-expanded="${lvOpen}" aria-controls="lvmore">${lvOpen?'Hide details':'Level details'}</button><span id="lvmore" class="lvmore"><small>${lv<3?` · ${need} right in a row to level up to <b>${LVN[lv+1]}</b> (${LVD[lv+1]})`:' · top level: '+LVD[3]}</small><small class="togo">${pc>=100?'Every question here is done. Keep practising for fun!':`${left(cur.id)?left(cur.id)+' more right answer'+(left(cur.id)>1?'s':'')+(lv<3?' and reach Master Chef':'')+' to finish this station':'Reach Master Chef to finish this station'}`}</small></span>`;el.classList.toggle('open',lvOpen)}
@@ -801,7 +763,7 @@ document.getElementById('homeBtn').addEventListener('click',()=>location.hash=''
 document.getElementById('backM').addEventListener('click',()=>location.hash=grp);
 addEventListener('hashchange',route);
 document.getElementById('artB').innerHTML=custSvg({name:'Bea',kind:'bear',col:'#c98a4b'},'happy')+pie(3,4,80);document.getElementById('artF').innerHTML=pie(3,4,90)+pie(5,8,90);document.getElementById('artD').innerHTML=grid100(35).replace('width="200" height="200"','width="90" height="90"')+bar(7,10,120,40);
-document.getElementById('reset').addEventListener('click',e=>{if(e.target.dataset.sure){S={};save();e.target.textContent='Empty the jar';delete e.target.dataset.sure;drawNav();drawSide()}else{e.target.dataset.sure=1;e.target.textContent='Tap again to empty'}});
+document.getElementById('reset').addEventListener('click',e=>{if(e.target.dataset.sure){S={};save();e.target.textContent='Start over';delete e.target.dataset.sure;drawNav();drawSide()}else{e.target.dataset.sure=1;e.target.textContent='Tap again to clear all progress'}});
 route();
 if('serviceWorker' in navigator&&location.protocol==='https:'&&location.hostname.endsWith('github.io'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
