@@ -1,0 +1,157 @@
+{
+ "source": "ASSISTments 2009-10 skill builder (corrected, collapsed); first attempts on original problems",
+ "rasch_loglik_per_row": -0.5498,
+ "median_ability": 0.387,
+ "skills": {
+  "AS_FRAC": {
+   "name": "Addition and Subtraction Fractions",
+   "rows": 11334,
+   "students": 1353,
+   "raw_acc": 0.677,
+   "rasch_b": -0.477,
+   "p_avg_student": 0.703,
+   "bkt": {
+    "L0": 0.75,
+    "T": 0.1,
+    "G": 0.1,
+    "S": 0.2
+   },
+   "bkt_loglik_per_row": -0.5362
+  },
+  "MUL_FRAC": {
+   "name": "Multiplication Fractions",
+   "rows": 5547,
+   "students": 783,
+   "raw_acc": 0.659,
+   "rasch_b": -0.206,
+   "p_avg_student": 0.644,
+   "bkt": {
+    "L0": 0.55,
+    "T": 0.14,
+    "G": 0.35,
+    "S": 0.2
+   },
+   "bkt_loglik_per_row": -0.6084
+  },
+  "DIV_FRAC": {
+   "name": "Division Fractions",
+   "rows": 4029,
+   "students": 724,
+   "raw_acc": 0.674,
+   "rasch_b": -0.302,
+   "p_avg_student": 0.666,
+   "bkt": {
+    "L0": 0.75,
+    "T": 0.18,
+    "G": 0.1,
+    "S": 0.2
+   },
+   "bkt_loglik_per_row": -0.5647
+  },
+  "ORD_FRAC": {
+   "name": "Ordering Fractions",
+   "rows": 6117,
+   "students": 838,
+   "raw_acc": 0.806,
+   "rasch_b": -1.049,
+   "p_avg_student": 0.808,
+   "bkt": {
+    "L0": 0.75,
+    "T": 0.1,
+    "G": 0.35,
+    "S": 0.1
+   },
+   "bkt_loglik_per_row": -0.4469
+  },
+  "CONV": {
+   "name": "Conversion of Fraction Decimals Percents",
+   "rows": 18740,
+   "students": 1225,
+   "raw_acc": 0.637,
+   "rasch_b": -0.529,
+   "p_avg_student": 0.714,
+   "bkt": {
+    "L0": 0.65,
+    "T": 0.02,
+    "G": 0.35,
+    "S": 0.2
+   },
+   "bkt_loglik_per_row": -0.6175
+  },
+  "ORD_DEC": {
+   "name": "Ordering Positive Decimals",
+   "rows": 7317,
+   "students": 942,
+   "raw_acc": 0.75,
+   "rasch_b": -0.794,
+   "p_avg_student": 0.765,
+   "bkt": {
+    "L0": 0.65,
+    "T": 0.1,
+    "G": 0.35,
+    "S": 0.1
+   },
+   "bkt_loglik_per_row": -0.5137
+  },
+  "AS_DEC": {
+   "name": "Addition and Subtraction Positive Decimals",
+   "rows": 4320,
+   "students": 665,
+   "raw_acc": 0.58,
+   "rasch_b": -0.161,
+   "p_avg_student": 0.634,
+   "bkt": {
+    "L0": 0.65,
+    "T": 0.06,
+    "G": 0.15,
+    "S": 0.15
+   },
+   "bkt_loglik_per_row": -0.5515
+  },
+  "MD_DEC": {
+   "name": "Multiplication and Division Positive Decimals",
+   "rows": 1970,
+   "students": 348,
+   "raw_acc": 0.775,
+   "rasch_b": -0.816,
+   "p_avg_student": 0.769,
+   "bkt": {
+    "L0": 0.85,
+    "T": 0.1,
+    "G": 0.3,
+    "S": 0.1
+   },
+   "bkt_loglik_per_row": -0.4632
+  },
+  "ROUND": {
+   "name": "Rounding",
+   "rows": 951,
+   "students": 229,
+   "raw_acc": 0.708,
+   "rasch_b": -0.621,
+   "p_avg_student": 0.733,
+   "bkt": {
+    "L0": 0.65,
+    "T": 0.26,
+    "G": 0.25,
+    "S": 0.15
+   },
+   "bkt_loglik_per_row": -0.5609
+  },
+  "NUMLINE": {
+   "name": "Number Line",
+   "rows": 1895,
+   "students": 167,
+   "raw_acc": 0.595,
+   "rasch_b": 0.616,
+   "p_avg_student": 0.443,
+   "bkt": {
+    "L0": 0.65,
+    "T": 0.06,
+    "G": 0.3,
+    "S": 0.3
+   },
+   "bkt_loglik_per_row": -0.656
+  }
+ }
+}
