@@ -159,14 +159,18 @@ header{flex-wrap:wrap}.links{display:flex;gap:6px;flex-wrap:wrap}
 .path li span{font-size:13px;color:var(--redd);font-weight:600}.path li:not(:last-child)::after{content:"→";color:var(--soft);margin-left:2px}
 .sk{margin:0 0 20px}
 .ghelp{margin:4px 0 12px;color:var(--soft);font-size:17px}
-.gcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
-.gcard{display:flex;align-items:center;gap:12px;text-align:left;background:var(--card);border:3px solid var(--line);border-radius:20px;padding:14px;cursor:pointer;font-family:inherit;color:var(--ink);box-shadow:0 5px 0 rgba(0,0,0,.08);position:relative}
+.gcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px 12px}
+.gcard{display:flex;align-items:center;gap:12px;text-align:left;background:var(--card);border:3px solid var(--line);border-radius:16px;padding:9px 10px 9px 14px;cursor:pointer;font-family:inherit;color:var(--ink);box-shadow:0 5px 0 rgba(0,0,0,.08);position:relative}
 .gcard:hover,.gcard:focus-visible{transform:translateY(-2px);border-color:var(--fill)}.gcard.next{border-color:var(--red);box-shadow:0 5px 0 rgba(217,58,58,.25)}
-.gnum{position:absolute;top:-10px;left:-8px;width:30px;height:30px;border-radius:50%;background:#3a1f17;color:#ffd36b;font-weight:700;display:grid;place-items:center;font-size:15px}
-.gicon{flex:none;width:58px;height:58px;border-radius:16px;display:grid;place-items:center;font-size:24px;font-weight:700;background:#fff3d6;color:#8a5a2b}
-.gbody{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.gbody b{font-size:20px;line-height:1.15}.gbody em{font-style:normal;align-self:flex-start;background:var(--red);color:#fff;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:700}
-.gbody .gr{color:var(--soft);font-weight:600}.gdesc{font-size:15px;line-height:1.35}.gbody small{color:var(--soft)}.garrow{flex:none;font-size:34px;color:var(--soft);line-height:1}
+.gnum{position:absolute;top:-8px;left:-8px;width:24px;height:24px;border-radius:50%;background:#3a1f17;color:#ffd36b;font-weight:700;display:grid;place-items:center;font-size:13px}
+.gicon{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:19px;font-weight:700;background:#fff3d6;color:#8a5a2b}
+.gbody{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.gtop{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.gbody b{font-size:17px;line-height:1.15}.gbody em{font-style:normal;align-self:flex-start;background:var(--red);color:#fff;border-radius:999px;padding:0 8px;font-size:12px;font-weight:700}
+.gbody .gr{color:var(--soft);font-weight:600}.gdesc{font-size:14px;line-height:1.25}.gbody .pb{height:7px;margin-top:3px}.gbody small{color:var(--soft)}.garrow{flex:none;font-size:28px;color:var(--soft);line-height:1}
 .ghead{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;margin:4px 0 14px}.ghead h3{margin:0;font-size:24px}.ghead h3 small{font-size:15px;color:var(--soft)}.ghead p{margin:4px 0 0}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:15px;margin:2px 0 6px}.crumbs a{color:var(--red);font-weight:700;text-decoration:none}.crumbs a:hover{text-decoration:underline}.crumbs span{color:var(--soft)}
+.mtitle{margin:0 0 4px}.pcrumbs{grid-column:1/-1;justify-content:space-between;margin:0}.ctrail{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}.cnav{display:flex;gap:8px;flex-wrap:wrap}
+.cnav a{text-decoration:none;display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:999px;font-size:15px}
+@media(max-width:600px){#menu .mrow #chefM{display:none}#menu .mrow{margin:4px 0 10px}.cnav a.go{font-size:14px}.mtitle{display:none}#nav .tiles{grid-template-columns:1fr 1fr;gap:10px}#nav .tile{padding:10px 8px}#nav .tile .g{font-size:26px}#nav .tile b{font-size:15px}}
 .gnext{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px}.sk h3{font-size:22px;margin:0 0 2px}.sk h3 small{font-size:14px;color:var(--soft);font-weight:500;margin-left:6px}.sk .pre{margin:0 0 8px;color:var(--soft);font-size:14px}
 .togo{flex-basis:100%;color:var(--soft)}
 .lvmore{display:contents}.lvbtn{display:none;font:inherit;font-size:14px;font-weight:600;color:var(--redd);background:none;border:2px solid var(--line);border-radius:999px;padding:4px 12px;min-height:40px;cursor:pointer;margin-left:auto}
@@ -222,13 +226,14 @@ header{flex-wrap:wrap}.links{display:flex;gap:6px;flex-wrap:wrap}
  </div>
 </section>
 <section id="menu" class="view">
- <div class="mhead"><button class="ghost" data-go="">← Back</button><h2 id="mTitle"></h2></div>
+ <nav class="crumbs" id="crumbM" aria-label="You are here"></nav><h2 id="mTitle" class="mtitle"></h2>
  <div class="mrow"><div id="chefM"></div><div class="bubble" id="sayM"></div></div>
  <nav id="nav" aria-label="Stations"></nav>
 </section>
 <section id="report" class="view"></section>
 <section id="recipes" class="view"></section>
 <main id="practice" class="view">
+ <nav class="crumbs pcrumbs" id="crumbP" aria-label="You are here"></nav>
  <section class="card" id="stage" aria-live="polite"></section>
  <aside class="card side">
   <button class="ghost" id="backM" style="width:100%;margin-bottom:12px">← Back to this group</button>
@@ -566,18 +571,26 @@ const SG={fractions:[
  ['The till','Uses: Decimals add and subtract · Grades 4–5',['ordTill','ordChange'],'Fractions, decimals and money (in Decimals)'],
  ['Customer stories','Word problems with customers · Grades 3–5',['wpFrac','wpFracLeft','wpMoney','wpDec'],'Any skill group above']]};
 const PATH={bakery:['ordCake','ordShare','ordScoop','ordTill','ordScale','ordChange'],fractions:['name','build','equiv','compare','add','mixconv','multw'],decimals:['todec','place','common','cmpdec','dadd','times10']};
-const GDESC={fractions:['Meet fractions: equal parts of pies, bars, jugs and groups.','Fractions that look different but are the same amount, and simplest form.','Which is bigger? Put fractions in order and on a number line.','Add and take away fractions, with the same or different bottoms.','Wholes and parts together, like 2¾ and 11/4.','Groups of fractions, fraction × fraction, and dividing.'],
- decimals:['Tenths and hundredths on grids, number lines and place value charts.','Halves, quarters and fifths as decimals, plus dollars and cents.','Which decimal is bigger? Spot the traps, then round.','Line up the points to add and take away decimals.','× and ÷ by 10 and 100, then multiply and divide decimals.'],
- bakery:['Cut cakes and share pies the way customers ask.','Scoop ingredients and double or halve a recipe.','Add up bills and give the right change.','Story problems told by your customers.']};
+const GDESC={fractions:['Equal parts of pies, bars and groups','Same amount, different names','Which is bigger? Order them','Add and take away fractions','Wholes and parts: 2¾ = 11/4','Multiply and divide fractions'],
+ decimals:['Tenths and hundredths','Halves, quarters and money','Bigger decimal? Then round','Add and take away decimals','× and ÷ by 10, 100 and more'],
+ bakery:['Cut cakes and share pies','Scoop and scale recipes','Add bills, give change','Customer story problems']};
 let openG=null;
+const SECN={fractions:'Fractions',decimals:'Decimals',bakery:'Run the bakery'};
+// Breadcrumb: Home › Section › Group › Station. Every step but the last is a link.
+function crumbs(extra,last){const gi=cur&&openG!=null?openG:null;const parts=[['','Home'],[grp,SECN[grp]]];
+ if(extra.includes('grp')||extra.length)parts.push([grp+'-'+openG,SG[grp][openG]?SG[grp][openG][0]:'']);if(last)parts.push(['',last]);
+ return parts.map(([h,t],k)=>k<parts.length-1?`<a href="#${h}">${t}</a><span aria-hidden="true">›</span>`:`<b aria-current="page">${t}</b>`).join('')}
+function drawCrumbP(){const gi=SG[grp].findIndex(g=>g[2].includes(cur.id));openG=gi>=0?gi:null;const list=gi>=0?SG[grp][gi][2]:[],k=list.indexOf(cur.id);
+ const prev=k>0?T.find(x=>x.id===list[k-1]):null,next=k>=0&&k<list.length-1?T.find(x=>x.id===list[k+1]):null;
+ document.getElementById('crumbP').innerHTML=`<span class="ctrail">${crumbs(gi>=0?['grp']:[],cur.name)}</span><span class="cnav">${prev?`<a class="ghost" href="#${prev.id}" title="${prev.name}">‹ Prev</a>`:''}${next?`<a class="go" href="#${next.id}">Next station: ${next.name} ›</a>`:''}</span>`}
 function drawNav(){const ids=G.find(g=>g[0].toLowerCase()===grp)[1];let ci=0;
  const tile=(id,i)=>{const t=T.find(x=>x.id===id),s=S[id]||{r:0,a:0};return`<button class="tile c${i%6}" data-t="${id}"><span class="g">${GL[id]}</span><span><b>${t.name}</b><br>${pbar(pctOf(id))}<small>${pctOf(id)>=100?'Complete! ★':s.a?`${pctOf(id)}% · Lv ${s.lv||1}`:ADV.has(id)?'Grades 5–6':NEW.has(id)?'Tricky one!':'New!'}${s.a&&pctOf(id)<100?` · ${left(id)} to go`:''}</small></span></button>`};
  const groups=SG[grp],gpct=g=>Math.round(g[2].reduce((a,id)=>a+pctOf(id),0)/g[2].length),gdone=g=>g[2].filter(id=>pctOf(id)>=50).length;
  const nextG=groups.findIndex(g=>gdone(g)<g[2].length);
  if(openG==null||!groups[openG]){
-  nav.innerHTML=`<p class="ghelp">Pick a group to see its stations. Go in order if you're new; each group builds on the one before.</p><div class="gcards">${groups.map((g,i)=>{const pc=gpct(g),dn=gdone(g),n=g[2].length,st=i===0&&!dn?'Start here':i===nextG?'Next up':dn===n?'Done ✓':'';
+  nav.innerHTML=`<div class="gcards">${groups.map((g,i)=>{const pc=gpct(g),dn=gdone(g),n=g[2].length,st=i===0&&!dn?'Start here':i===nextG?'Next up':dn===n?'Done ✓':'';
    return`<button class="gcard c${i%6}${i===nextG?' next':''}" data-t="${grp}-${i}" aria-label="${g[0]}, ${n} stations, ${pc}% done"><span class="gnum">${i+1}</span><span class="gicon" aria-hidden="true">${GL[g[2][0]]||'★'}</span>
-   <span class="gbody"><b>${g[0]}</b>${st?`<em>${st}</em>`:''}<small class="gr">${g[1].replace('Start here · ','')}</small><span class="gdesc">${(GDESC[grp]||[])[i]||''}</span>${pbar(pc)}<small>${n} station${n>1?'s':''} · ${dn} done</small></span><span class="garrow" aria-hidden="true">›</span></button>`}).join('')}</div>`;return}
+   <span class="gbody"><span class="gtop"><b>${g[0]}</b>${st?`<em>${st}</em>`:''}</span><span class="gdesc">${(GDESC[grp]||[])[i]||''}</span><small class="gr">${g[1].replace('Start here · ','')} · ${dn}/${n} done</small>${pbar(pc)}</span><span class="garrow" aria-hidden="true">›</span></button>`}).join('')}</div>`;return}
  const g=groups[openG],i=openG;
  nav.innerHTML=`<div class="ghead"><div><h3>${i+1}. ${g[0]} <small>${g[1].replace('Start here · ','')}</small></h3><p>${(GDESC[grp]||[])[i]||''}</p>${g[3]?`<p class="pre">Helps to do first: ${g[3]}</p>`:''}</div></div>
  <div class="tiles">${g[2].map((id,k)=>tile(id,k)).join('')}</div>
@@ -608,12 +621,12 @@ function drawReport(){const esc=x=>String(x).replace(/[&<>]/g,c=>({'&':'&amp;','
 function show(v){for(const s of document.querySelectorAll('.view'))s.classList.toggle('on',s.id===v);scrollTo(0,0)}
 function route(){const h=location.hash.slice(1);const t=T.find(x=>x.id===h);
  const gm=h.match(/^(fractions|decimals|bakery)-(\d+)$/),sec=t?G.find(g=>g[1].includes(t.id))[0].toLowerCase():gm?gm[1]:h;document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href').slice(1)===sec));
- if(t){cur=t;grp=G.find(g=>g[1].includes(t.id))[0].toLowerCase();show('practice');render();say('sayP',pick(['Let\'s bake!','You\'ve got this!','Take your time.','Ready, chef?']),'happy')}
+ if(t){cur=t;grp=G.find(g=>g[1].includes(t.id))[0].toLowerCase();show('practice');drawCrumbP();render();say('sayP',pick(['Let\'s bake!','You\'ve got this!','Take your time.','Ready, chef?']),'happy')}
  else if(h==='report'){drawReport();show('report')}
  else if(h==='recipes'){drawRecipes();show('recipes')}
 
  else if(gm||h==='fractions'||h==='decimals'||h==='bakery'){grp=gm?gm[1]:h;openG=gm?+gm[2]:null;drawNav();drawPills();document.getElementById('mTitle').textContent={fractions:'Fractions',decimals:'Decimals',bakery:'Run the bakery'}[h];show('menu');
-  const gn=openG!=null&&SG[grp][openG]?SG[grp][openG][0]:null;document.querySelector('[data-go]').textContent=gn?'← All groups':'← Home';
+  const gn=openG!=null&&SG[grp][openG]?SG[grp][openG][0]:null;document.getElementById('crumbM').innerHTML=crumbs(gn?[grp]:[]);
   say('sayM',gn?`Here are the <b>${gn}</b> stations. Tap one to start!`:grp==='bakery'?'Customers are coming! Pick a group of bakery jobs. Every job uses your fraction and decimal skills.':grp==='fractions'?'Pick a group to start. Each one bakes up a different kind of fraction puzzle.':'Decimals are fractions in disguise! Pick a group to start.','happy')}
  else{drawNav();drawPills();show('home');drawShop();say('sayH',storyLine(),'happy')}}
 function drawSide(){
@@ -870,7 +883,6 @@ stage.addEventListener('keydown',e=>{if(e.target.id==='cup'&&!done){if(e.key==='
 stage.addEventListener('keydown',e=>{if(e.target.id==='ln'&&!done){if(e.key==='ArrowRight'){lineVal=Math.min(LD(),(lineVal??0)+1);drawLine()}if(e.key==='ArrowLeft'){lineVal=Math.max(0,(lineVal??0)-1);drawLine()}if(e.key==='Enter')check()}});
 nav.addEventListener('click',e=>{const b=e.target.closest('button');if(b)location.hash=b.dataset.t});
 document.querySelectorAll('.door').forEach(b=>b.addEventListener('click',()=>location.hash=b.dataset.g));
-document.querySelector('[data-go]').addEventListener('click',()=>location.hash=openG!=null&&location.hash.slice(1).startsWith(grp+'-')?grp:'');
 document.getElementById('homeBtn').addEventListener('click',()=>location.hash='');
 document.getElementById('backM').addEventListener('click',()=>{const i=SG[grp].findIndex(g=>g[2].includes(cur.id));location.hash=i>=0?grp+'-'+i:grp});
 addEventListener('hashchange',route);
