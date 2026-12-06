@@ -170,7 +170,13 @@ header{flex-wrap:wrap}.links{display:flex;gap:6px;flex-wrap:wrap}
 .crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:15px;margin:2px 0 6px}.crumbs a{color:var(--red);font-weight:700;text-decoration:none}.crumbs a:hover{text-decoration:underline}.crumbs span{color:var(--soft)}
 .mtitle{margin:0 0 4px}.pcrumbs{grid-column:1/-1;justify-content:space-between;margin:0}.ctrail{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}.cnav{display:flex;gap:8px;flex-wrap:wrap}
 .cnav a{text-decoration:none;display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:999px;font-size:15px}
-@media(max-width:600px){#menu .mrow #chefM{display:none}#menu .mrow{margin:4px 0 10px}.cnav a.go{font-size:14px}.mtitle{display:none}#nav .tiles{grid-template-columns:1fr 1fr;gap:10px}#nav .tile{padding:10px 8px}#nav .tile .g{font-size:26px}#nav .tile b{font-size:15px}}
+@media(max-width:600px){#menu .mrow #chefM{display:none}#menu .mrow{margin:4px 0 10px}.cnav a.go{font-size:14px}.mtitle{display:none}#nav .tiles{grid-template-columns:1fr;gap:10px}#nav .tile{padding:10px 12px;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;text-align:left}#nav .tile .g{font-size:24px;min-width:44px;text-align:center}#nav .tile b{font-size:17px}#nav .tile .tb{flex:1;min-width:0}}
+.tb{display:flex;flex-direction:column;gap:2px;min-width:0;text-align:left}.tb .tsk{font-size:14px;line-height:1.2}.tb .tdf{font-size:13px;font-weight:700;letter-spacing:.5px}.tb .tdf i{font-style:normal;font-weight:600;letter-spacing:0}
+.tb .tpre{font-size:12px;color:var(--soft);line-height:1.2}.tb .tst{font-weight:600}
+.todo{margin:-4px 0 10px;font-size:16px;font-weight:600;color:#1f6f99;background:#e9f8ff;border-radius:10px;padding:6px 10px;display:inline-block}
+.lvtxt{display:inline-flex;align-items:center;gap:6px}.togo2{display:block;width:100%;font-size:14px;color:var(--soft)}
+.startcta{margin:0 max(3vw,14px) 16px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.startbtn{display:inline-flex;align-items:center;min-height:52px;padding:10px 26px;font-size:20px;font-weight:700;border-radius:999px;text-decoration:none;box-shadow:0 5px 0 rgba(0,0,0,.2)}.startcta small{color:#fff;font-size:15px}
 .gnext{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px}.sk h3{font-size:22px;margin:0 0 2px}.sk h3 small{font-size:14px;color:var(--soft);font-weight:500;margin-left:6px}.sk .pre{margin:0 0 8px;color:var(--soft);font-size:14px}
 .togo{flex-basis:100%;color:var(--soft)}
 .lvmore{display:contents}.lvbtn{display:none;font:inherit;font-size:14px;font-weight:600;color:var(--redd);background:none;border:2px solid var(--line);border-radius:999px;padding:4px 12px;min-height:40px;cursor:pointer;margin-left:auto}
@@ -204,7 +210,7 @@ header{flex-wrap:wrap}.links{display:flex;gap:6px;flex-wrap:wrap}
  <div class="hero shop">
   <div class="awning" aria-hidden="true"></div>
   <div class="sign"><small>Est. today · fresh maths daily</small>Fraction Bakery</div>
-  <div class="chefrow"><div class="shelf sl" aria-hidden="true"><svg viewBox="0 0 300 300" width="100%" role="presentation"><defs><linearGradient id="glassL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9f8ff"/><stop offset="1" stop-color="#cdeefc"/></linearGradient></defs><rect x="4" y="4" width="292" height="292" rx="14" fill="#6b3420"/><rect x="14" y="14" width="272" height="250" rx="8" fill="url(#glassL)"/><path d="M40 22l-20 60" stroke="#fff" stroke-width="8" opacity=".45" stroke-linecap="round"/><rect x="14" y="128" width="272" height="10" fill="#c98a4b" stroke="#8a5a2b" stroke-width="3"/><rect x="14" y="252" width="272" height="16" fill="#c98a4b" stroke="#8a5a2b" stroke-width="3"/><g class="it" data-k="0" transform="translate(78,128) scale(0.82)">
+  <div class="startcta" id="startcta"></div><div class="chefrow"><div class="shelf sl" aria-hidden="true"><svg viewBox="0 0 300 300" width="100%" role="presentation"><defs><linearGradient id="glassL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9f8ff"/><stop offset="1" stop-color="#cdeefc"/></linearGradient></defs><rect x="4" y="4" width="292" height="292" rx="14" fill="#6b3420"/><rect x="14" y="14" width="272" height="250" rx="8" fill="url(#glassL)"/><path d="M40 22l-20 60" stroke="#fff" stroke-width="8" opacity=".45" stroke-linecap="round"/><rect x="14" y="128" width="272" height="10" fill="#c98a4b" stroke="#8a5a2b" stroke-width="3"/><rect x="14" y="252" width="272" height="16" fill="#c98a4b" stroke="#8a5a2b" stroke-width="3"/><g class="it" data-k="0" transform="translate(78,128) scale(0.82)">
   <rect x="-56" y="-38" width="112" height="38" rx="6" fill="#f3b8e0" stroke="#8a5a2b" stroke-width="3" stroke-linejoin="round"/><rect x="-42" y="-68" width="84" height="32" rx="6" fill="#fff8ec" stroke="#8a5a2b" stroke-width="3" stroke-linejoin="round"/><rect x="-28" y="-94" width="56" height="28" rx="6" fill="#f3b8e0" stroke="#8a5a2b" stroke-width="3" stroke-linejoin="round"/>
   <path d="M-56-30q8 10 14 0t14 0t14 0t14 0t14 0t14 0t14 0t14 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
   <path d="M-42-60q7 8 14 0t14 0t14 0t14 0t14 0t14 0" fill="none" stroke="#ff9ac0" stroke-width="5" stroke-linecap="round"/>
@@ -536,6 +542,15 @@ let RS={};try{RS=JSON.parse(localStorage.getItem(K+'r'))||{}}catch(e){}
 const GL={name:'¾',build:'◔',set:'●●',whole:'?',equiv:'=',simplify:'÷',compare:'<>',bench:'½',oddone:'≠',orderF:'1·2·3',fline:'⟷',add:'+',makewhole:'1',multw:'×',mixed:'2¾',
  todec:'.3',common:'.25',line:'0.5',place:'.07',expand:'4.36',cmpdec:'>',orderD:'↑',between:'.35',round:'≈',dadd:'+.1',dmake1:'=1',times10:'×10',money:'$',truth:'✓✗',fair:'▭▭',wholes:'○◯',bigpiece:'⅓⅛',fline2:'0·1·2',addwrong:'+?',estimate:'≈2',traps:'.5 .45',zeros:'.4 .40',match:'¼=.25',setup:'.|.',mixconv:'2¾⇄11/4',addunlike:'½+⅓',multfrac:'⅔×¾',divfrac:'3÷¼',decmul:'.3×.4',decdiv:'4.8÷4'};
 GL.cutpie='✂◔';GL.wpFrac='📖';GL.wpFracLeft='✂︎';GL.wpMoney='🛒';GL.wpDec='0.7';GL.ordCake='¾🎂'.slice(0,1)+'◕';GL.ordShare='3÷4';GL.ordScoop='⅓×2';GL.ordScale='×2 ½';GL.ordTill='$+';GL.ordChange='$−';GL.jugF='⅔▯';GL.jugD='0.6L';
+const SKILL={name:'Name a shaded fraction',build:'Shade a fraction',fair:'Equal parts or not?',wholes:'Same fraction, different wholes',bigpiece:'Bigger bottom, smaller piece',set:'Fraction of a group',whole:'Find the whole from a part',cutpie:'Cut and shade a pie',jugF:'Fractions on a jug',fair:'Equal parts or not?',
+ equiv:'Equivalent fractions',simplify:'Simplest form',oddone:'Spot the one that is not equal',compare:'Compare two fractions',bench:'Compare with 0, ½ and 1',orderF:'Put fractions in order',fline:'Fractions on a number line',fline2:'Number line past 1',estimate:'Estimate fraction sums',
+ add:'Add and take away, same bottoms',makewhole:'Make one whole',addwrong:'Spot adding mistakes',addunlike:'Add and take away, different bottoms',mixed:'Mixed numbers from pictures',mixconv:'Mixed numbers ⇄ improper fractions',multw:'Whole number × fraction',multfrac:'Fraction × fraction',divfrac:'Dividing with fractions',
+ todec:'Fractions as decimals',line:'Decimals on a number line',jugD:'Decimals on a jug',place:'Decimal place value',expand:'Build a number from its parts',zeros:'Which zeros matter',common:'Halves and quarters as decimals',match:'Match fractions and decimals',money:'Count money',
+ cmpdec:'Compare decimals',traps:'Decimal comparison traps',orderD:'Put decimals in order',between:'Find a decimal in between',round:'Round decimals',truth:'Check decimal claims',setup:'Line up the decimal points',dadd:'Add and take away decimals',dmake1:'Make 1 with decimals',
+ times10:'× and ÷ by 10 and 100',decmul:'Multiply decimals',decdiv:'Divide decimals',ordCake:'Cut a cake to order',ordShare:'Share pies fairly',ordScoop:'Measure with fraction scoops',ordScale:'Double or halve a recipe',ordTill:'Add up a bill',ordChange:'Give the right change',
+ wpFrac:'Story: part of a batch',wpFracLeft:'Story: how much is left',wpMoney:'Story: shopping change',wpDec:'Story: adding decimals'};
+// Difficulty: 1 Starter (grade 3 groups), 2 Core, 3 Harder (grade 5-6 stations).
+const diffOf=id=>{if(ADV.has(id))return 3;const g=Object.values(SG).flat().find(g=>g[2].includes(id));return g&&/Grades? 3/.test(g[1])?1:2};
 const ADV=new Set(['addunlike','multfrac','divfrac','decmul','decdiv']);
 const NEW=new Set(['fair','wholes','bigpiece','fline2','addwrong','estimate','traps','zeros','match','setup']);
 let grp='fractions';
@@ -584,7 +599,11 @@ function drawCrumbP(){const gi=SG[grp].findIndex(g=>g[2].includes(cur.id));openG
  const prev=k>0?T.find(x=>x.id===list[k-1]):null,next=k>=0&&k<list.length-1?T.find(x=>x.id===list[k+1]):null;
  document.getElementById('crumbP').innerHTML=`<span class="ctrail">${crumbs(gi>=0?['grp']:[],cur.name)}</span><span class="cnav">${prev?`<a class="ghost" href="#${prev.id}" title="${prev.name}">‹ Prev</a>`:''}${next?`<a class="go" href="#${next.id}">Next station: ${next.name} ›</a>`:''}</span>`}
 function drawNav(){const ids=G.find(g=>g[0].toLowerCase()===grp)[1];let ci=0;
- const tile=(id,i)=>{const t=T.find(x=>x.id===id),s=S[id]||{r:0,a:0};return`<button class="tile c${i%6}" data-t="${id}"><span class="g">${GL[id]}</span><span><b>${t.name}</b><br>${pbar(pctOf(id))}<small>${pctOf(id)>=100?'Complete! ★':s.a?`${pctOf(id)}% · Lv ${s.lv||1}`:ADV.has(id)?'Grades 5–6':NEW.has(id)?'Tricky one!':'New!'}${s.a&&pctOf(id)<100?` · ${left(id)} to go`:''}</small></span></button>`};
+ const tile=(id,i)=>{const t=T.find(x=>x.id===id),s=S[id]||{r:0,a:0},pc=pctOf(id),gi=SG[grp].findIndex(g=>g[2].includes(id)),g=SG[grp][gi]||['','',[],''],k=g[2].indexOf(id);
+  const dv=diffOf(id),dn=['','Starter','Core','Harder'][dv],pre=k>0?T.find(x=>x.id===g[2][k-1]).name:(g[3]||'');
+  const stt=pc>=100?'Complete ★':s.a?`${pc}% done · Level ${s.lv||1} of 3`:'Not started';
+  return`<button class="tile c${i%6}" data-t="${id}"><span class="g">${GL[id]}</span><span class="tb"><b>${t.name}</b><span class="tsk">${SKILL[id]||''}</span>
+  <span class="tdf" aria-label="Difficulty: ${dn}">${'●'.repeat(dv)}${'○'.repeat(3-dv)} ${dn}${NEW.has(id)?' · <i>mistake practice</i>':''}</span><span class="tpre">${pre?'Do first: '+pre:'No need to do anything first'}</span>${pbar(pc)}<small class="tst">${stt}</small></span></button>`};
  const groups=SG[grp],gpct=g=>Math.round(g[2].reduce((a,id)=>a+pctOf(id),0)/g[2].length),gdone=g=>g[2].filter(id=>pctOf(id)>=50).length;
  const nextG=groups.findIndex(g=>gdone(g)<g[2].length);
  if(openG==null||!groups[openG]){
@@ -628,7 +647,7 @@ function route(){const h=location.hash.slice(1);const t=T.find(x=>x.id===h);
  else if(gm||h==='fractions'||h==='decimals'||h==='bakery'){grp=gm?gm[1]:h;openG=gm?+gm[2]:null;drawNav();drawPills();document.getElementById('mTitle').textContent={fractions:'Fractions',decimals:'Decimals',bakery:'Run the bakery'}[h];show('menu');
   const gn=openG!=null&&SG[grp][openG]?SG[grp][openG][0]:null;document.getElementById('crumbM').innerHTML=crumbs(gn?[grp]:[]);
   say('sayM',gn?`Here are the <b>${gn}</b> stations. Tap one to start!`:grp==='bakery'?'Customers are coming! Pick a group of bakery jobs. Every job uses your fraction and decimal skills.':grp==='fractions'?'Pick a group to start. Each one bakes up a different kind of fraction puzzle.':'Decimals are fractions in disguise! Pick a group to start.','happy')}
- else{drawNav();drawPills();show('home');drawShop();say('sayH',storyLine(),'happy')}}
+ else{drawNav();drawPills();show('home');drawShop();drawStart();say('sayH',storyLine(),'happy')}}
 function drawSide(){
  const s=S[cur.id]||{r:0,a:0};
  document.getElementById('stats').innerHTML=`<div class="stat"><span>${cur.name}: right</span><b>${s.r} of ${s.a}</b></div><div class="stat"><span>Streak</span><b>${S._streak||0}</b></div>`}
@@ -675,7 +694,8 @@ function render(){
  else if(P.line){body=`<div class="vis"><svg id="ln" viewBox="0 0 520 120" width="520" style="touch-action:none;cursor:pointer" role="slider" tabindex="0" aria-label="number line" aria-valuemin="0" aria-valuemax="1"></svg></div><div class="row"><button class="go" id="check">Check</button></div>`}
  else{body=`<div class="vis">${P.vis}${P.input?`<input class="n" id="in" inputmode="decimal" aria-label="answer" style="width:140px">`:''}</div>`+
   (P.mc?`<div class="opts">${P.mc.map(o=>`<button class="opt" data-v="${o.v}"${/^\d+\/\d+$/.test(o.v)?` aria-label="${speak(...o.v.split('/'))}"`:{'<':' aria-label="is less than"','>':' aria-label="is greater than"','=':' aria-label="is equal to"'}[o.v]||''}>${o.h}</button>`).join('')}</div>`:`<div class="row"><button class="go" id="check">Check</button></div>`)}
- stage.innerHTML=`<p class="q">${P.q}</p>${body}<div id="fb"></div><details class="tipd"><summary>Tip</summary><div class="learn">${cur.learn}</div></details><div class="lvl" id="lvl"></div><div class="foot"><button class="ghost" id="hint">Hint</button><button class="ghost" id="next">Skip / Next →</button></div>`;
+ stage.innerHTML=`<p class="q">${P.q}</p><p class="todo" id="todo" aria-live="polite"></p>${body}<div id="fb"></div><details class="tipd"><summary>Tip</summary><div class="learn">${cur.learn}</div></details><div class="lvl" id="lvl"></div><div class="foot"><button class="ghost" id="hint">💡 Hint</button><button class="ghost" id="next">Skip this one ›</button></div>`;
+ setTodo(P.mc?'Your turn: tap the answer you think is right.':P.build||P.cut?'Your turn: tap the slices, then press '+(P.btn||'Check')+'.':P.line||P.cup?'Your turn: move it to the right spot, then press Check.':P.order?'Your turn: put them in order, then press Check.':'Your turn: type your answer, then press '+(P.btn||'Check')+'.');
  if(P.build)drawBuild();if(P.line)drawLine();if(P.cut)drawCut();if(P.cup)drawCup();if(P.cust){const cb=document.getElementById('check');if(cb)cb.textContent=P.btn||'Check'}if(P.order)drawSlots();drawLvl();
  const i=document.getElementById('in');if(i){i.focus();for(const el of stage.querySelectorAll('input.n'))el.addEventListener('keydown',e=>{if(e.key==='Enter')check()})}
  drawNav();drawPills();drawSide();
@@ -767,8 +787,11 @@ function score(ok){const rBefore=rCount();const s=S[cur.id]||(S[cur.id]={r:0,a:0
 
  {const nr=RECIPES.filter(rDone);if(nr.length>rBefore){const r=nr[nr.length-1];lvMsg=(lvMsg?lvMsg+'<br>':'')+`New recipe learned! A treat goes in the shop window. <a href="#recipes">See the recipe book</a>`}}
  save();drawNav();drawPills();drawSide();drawLvl()}
-function drawLvl(){const el=document.getElementById('lvl');if(!el)return;const s=S[cur.id]||{},lv=lvOf(cur.id),need=3-(s.up||0);
- const pc=pctOf(cur.id);el.innerHTML=`<span class="prog">${pbar(pc,1)}<b>${pc>=100?'Station complete!':pc+'% complete'}</b></span><span class="dots">${[1,2,3].map(i=>`<i class="${i<=lv?'on':''}"></i>`).join('')}</span> Level ${lv}: <b>${LVN[lv]}</b><button type="button" class="lvbtn" aria-expanded="${lvOpen}" aria-controls="lvmore">${lvOpen?'Hide details':'Level details'}</button><span id="lvmore" class="lvmore"><small>${lv<3?` · ${need} right in a row to level up to <b>${LVN[lv+1]}</b> (${LVD[lv+1]})`:' · top level: '+LVD[3]}</small><small class="togo">${pc>=100?'Every question here is done. Keep practising for fun!':`${left(cur.id)?left(cur.id)+' more right answer'+(left(cur.id)>1?'s':'')+(lv<3?' and reach Master Chef':'')+' to finish this station':'Reach Master Chef to finish this station'}`}</small></span>`;el.classList.toggle('open',lvOpen)}
+function drawLvl(){const el=document.getElementById('lvl');if(!el)return;const s=S[cur.id]||{},lv=lvOf(cur.id),need=3-(s.up||0),pc=pctOf(cur.id),lf=left(cur.id);
+ const togo=pc>=100?'This station is complete. Keep practising for fun!':[lf?`${lf} more first-try right answer${lf>1?'s':''}`:'',lv<3?'reach Master Chef (level 3)':''].filter(Boolean).join(' and ')+'.';
+ el.innerHTML=`<span class="prog">${pbar(pc,1)}<b>Station progress: ${pc}%</b></span><span class="lvtxt"><span class="dots">${[1,2,3].map(i=>`<i class="${i<=lv?'on':''}"></i>`).join('')}</span> Level ${lv} of 3: <b>${LVN[lv]}</b></span><span class="togo2">${pc>=100?togo:'To finish: '+togo}</span>
+ <button type="button" class="lvbtn" aria-expanded="${lvOpen}" aria-controls="lvmore">${lvOpen?'Hide':'What do these mean?'}</button><span id="lvmore" class="lvmore"><small><b>Progress</b> fills up as you practise: 15 first-try right answers fill 70%, and reaching Master Chef fills the last 30%.</small>
+ <small><b>Levels</b> change the numbers: Apprentice has ${LVD[1]}, Baker has ${LVD[2]}, Master Chef has ${LVD[3]}. ${lv<3?`Get <b>${need} right in a row</b> to move up to ${LVN[lv+1]}.`:'You are at the top level.'} Two misses in a row moves you down a level for a while.</small></span>`;el.classList.toggle('open',lvOpen)}
 let lvOpen=false;
 const cheers=['Yum, that\'s right!','Perfect slice!','You nailed it!','Sweet! Correct!','Fresh out of the oven: correct!'];
 const PICS=[`<g transform="translate(60,112) scale(0.86)">
@@ -829,6 +852,10 @@ function drawRecipes(){const n=rCount();
  <div class="recipes">${RECIPES.map(r=>{const d=rDone(r),got=r.ids.filter(id=>pctOf(id)>=50).length;return`<div class="rcard ${d?'done':'lock'}">${rPic(r.pic)}<h3>${r.name}</h3><small>Skill: ${r.skill} · ${d?'Learned!':got+' of '+r.ids.length+' stations'}</small>
  <ul>${r.ids.map(id=>{const t=T.find(x=>x.id===id),pc=pctOf(id);return`<li>${pc>=50?'✓':'○'} <a href="#${id}">${t.name}</a> <small>${pc}%</small></li>`}).join('')}</ul></div>`}).join('')}</div></div>`}
 // The shop window fills up as recipes are learned (the first two treats are always there).
+// One clear starting point: the next station on the guided path (fractions, then decimals, then bakery jobs).
+function drawStart(){const el=document.getElementById('startcta');if(!el)return;const path=[...PATH.fractions,...PATH.decimals,...PATH.bakery],any=T.some(t=>(S[t.id]||{}).a);
+ const next=path.find(id=>pctOf(id)<50)||path.find(id=>pctOf(id)<100);if(!next){el.innerHTML='';return}const t=T.find(x=>x.id===next);
+ el.innerHTML=`<a class="go startbtn" href="#${next}">${any?'Continue':'Start here'}: ${t.name} ›</a><small>${any?'Your next step on the guided path.':'New here? This is the first step. The path goes from fractions to decimals to running the bakery.'}</small>`}
 function drawShop(){const n=rCount();document.querySelectorAll('.shelf .it').forEach(el=>el.classList.toggle('lock',+el.dataset.k>=2+n))}
 // Bea, a regular customer, comes back each day and asks for the next recipe.
 function storyLine(){const st=S._story||(S._story={v:0,day:''}),today=new Date().toISOString().slice(0,10);if(st.day!==today){st.v++;st.day=today;save()}
@@ -839,17 +866,19 @@ function storyLine(){const st=S._story||(S._story={v:0,day:''}),today=new Date()
  const todo=next.ids.find(id=>pctOf(id)<50),t=T.find(x=>x.id===todo);
  return `${bea}Welcome back! <b>Bea</b>, our regular, is here ${st.v>2?'again ':''}and hoping for <b>${next.name}</b>.${n?` (${n} recipe${n>1?'s':''} learned so far!)`:''} Let's practise <a href="#${todo}">${t.name}</a>.`}
 
+function setTodo(t,doneNow){const el=document.getElementById('todo');if(el)el.innerHTML=t;const n=document.getElementById('next');if(n){n.textContent=doneNow?'Next problem ›':'Skip this one ›';n.className=doneNow?'go':'ghost'}}
 function result(ok,given){
  if(done)return;
  if(ok){ding();done=true;if(tries===0)score(true);feedback(true,pick(cheers)+' <button class="go" id="next2" style="margin-left:10px">Next</button>');
-  document.getElementById('next2').addEventListener('click',render);document.getElementById('next2').focus();if(P.line)drawLine()}
+  document.getElementById('next2').addEventListener('click',render);document.getElementById('next2').focus();setTodo('Well done! Press <b>Next problem</b> when you are ready.',true);if(P.line)drawLine()}
  else{tries++;const tag=P.why&&lastGiven!=null?P.why.call(P,lastGiven):null;
   if(tag&&MIS[tag]){const m=S._mist||(S._mist={});m[tag]=(m[tag]||0)+1;const st=S[cur.id]||(S[cur.id]={r:0,a:0});st.mt=[...(st.mt||[]),tag].slice(-8);save();
    if(tries===1&&reviewQ.length<3)reviewQ.push({station:cur.id,P:P,key:curKey,sc:curSc,due:renderN+3})}
   const tip=tag&&MIS[tag]?`<b>${MIS[tag][0]}?</b> ${MIS[tag][1]} `:'';
   const vis=explain(tag,tries>1),oo=vis?'':oopsHtml(tag);
-  if(tries===1){score(false);feedback(false,oo+coach((tip?'Not quite. '+tip:'Not quite. '+P.hint)+' Look at your answer below, fix it, and try again!',vis,tag))}
+  if(tries===1){score(false);feedback(false,oo+coach((tip?'Not quite. '+tip:'Not quite. '+P.hint)+' Look at your answer below, fix it, and try again!',vis,tag));setTodo('Fix your answer and press Check again, or tap <b>💡 Hint</b> for help.')}
   else{done=true;feedback(false,`${oo}${coach(`${tip}The answer is <b>${P.show??(P.line?fmt(P.line/10):P.build?F(P.build.n,P.build.d):P.ans)}</b>.`,vis,tag)}<div class="row"><button class="go" id="like2">Try a new one like this</button><button class="ghost" id="next2">Next</button></div>`);
+   setTodo('Now you know the answer. Try a new one like it, or press <b>Next problem</b>.',true);
    document.getElementById('next2').addEventListener('click',render);document.getElementById('like2').addEventListener('click',()=>{likeSc=curSc;render();say('sayP','Here is one just like it. You can do this!','happy')});if(P.line){lineVal=P.line;drawLine()}if(P.cup){cupVal=P.cup.t;drawCup()}}}
 }
 function check(){
