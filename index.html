@@ -173,7 +173,7 @@ header{flex-wrap:wrap}.links{display:flex;gap:6px;flex-wrap:wrap}
 @media(max-width:600px){#menu .mrow #chefM{display:none}#menu .mrow{margin:4px 0 10px}.cnav a.go{font-size:14px}.mtitle{display:none}#nav .tiles{grid-template-columns:1fr;gap:10px}#nav .tile{padding:10px 12px;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;text-align:left}#nav .tile .g{font-size:24px;min-width:44px;text-align:center}#nav .tile b{font-size:17px}#nav .tile .tb{flex:1;min-width:0}}
 .tb{display:flex;flex-direction:column;gap:2px;min-width:0;text-align:left}.tb .tsk{font-size:14px;line-height:1.2}.tb .tdf{font-size:13px;font-weight:700;letter-spacing:.5px}.tb .tdf i{font-style:normal;font-weight:600;letter-spacing:0}
 .tb .tpre{font-size:12px;color:var(--soft);line-height:1.2}.tb .tst{font-weight:600}
-.todo{margin:-4px 0 10px;font-size:16px;font-weight:600;color:#1f6f99;background:#e9f8ff;border-radius:10px;padding:6px 10px;display:inline-block}
+.clr{margin-top:24px;border-top:1px dashed #ccc;padding-top:8px}.todo{margin:-4px 0 10px;font-size:16px;font-weight:600;color:#1f6f99;background:#e9f8ff;border-radius:10px;padding:6px 10px;display:inline-block}
 .lvtxt{display:inline-flex;align-items:center;gap:6px}.togo2{display:block;width:100%;font-size:14px;color:var(--soft)}
 .startcta{margin:0 max(3vw,14px) 16px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
 .startbtn{display:inline-flex;align-items:center;min-height:52px;padding:10px 26px;font-size:20px;font-weight:700;border-radius:999px;text-decoration:none;box-shadow:0 5px 0 rgba(0,0,0,.2)}.startcta small{color:#fff;font-size:15px}
@@ -294,9 +294,9 @@ const fmt=x=>(+x.toFixed(2)).toString();
 const T=[
 {id:'name',name:'Name it',learn:'The <b>bottom number</b> (denominator) says how many equal parts. The <b>top number</b> (numerator) says how many are shaded.',
  gen(){const d=R(2,10),n=R(1,d-1),ans=`${n}/${d}`;const set=new Set([ans,`${d}/${n}`,`${n}/${d-n===0?d+1:d-n}`,`${d-n}/${d}`,`${n}/${d+1}`]);
-  return{q:'What fraction is shaded?',vis:shape(n,d),mc:shuffle([...set].slice(0,4)).map(x=>({h:F(...x.split('/')),v:x})),ans,hints:['The bottom number of a fraction is how many equal parts the whole has. The top number is how many of them are shaded.','Count every part first, shaded or not. How many are there altogether? That is your bottom number.'],hint:`Count all ${d} parts, then count the ${n} shaded ones.`}}},
+  return{q:'What fraction is shaded?',vis:shape(n,d),mc:shuffle([...set].slice(0,4)).map(x=>({h:F(...x.split('/')),v:x})),ans,why:v=>v===`${d}/${n}`?'flipfrac':v===`${n}/${d-n}`?'partpart':v===`${d-n}/${d}`?'countun':v===`${n}/${d+1}`?'miscount':null,hints:['The bottom number of a fraction is how many equal parts the whole has. The top number is how many of them are shaded.','Count every part first, shaded or not. How many are there altogether? That is your bottom number.'],hint:`Count all ${d} parts, then count the ${n} shaded ones.`}}},
 {id:'build',name:'Shade it',learn:'Tap pieces to shade them. Tap again to unshade.',
- gen(){const d=R(3,10),n=R(1,d-1);return{hints:['The bottom number tells you how many equal pieces the whole is cut into. The top number tells you how many pieces to shade.',`There are ${d} pieces, so each piece is ${F(1,d)}. How many ${F(1,d)} pieces make ${F(n,d)}?`],q:`Shade ${F(n,d)} of the ${d<=8&&Math.random()<.5?'pie':'cake bar'}.`,build:{n,d,kind:d<=8&&Math.random()<.5?'pie':'bar'},hint:`You need ${n} shaded pieces out of ${d}.`}}},
+ gen(){const d=R(3,10),n=R(1,d-1);return{why:g=>g===d-n?'countun':g===d?'shadeall':null,hints:['The bottom number tells you how many equal pieces the whole is cut into. The top number tells you how many pieces to shade.',`There are ${d} pieces, so each piece is ${F(1,d)}. How many ${F(1,d)} pieces make ${F(n,d)}?`],q:`Shade ${F(n,d)} of the ${d<=8&&Math.random()<.5?'pie':'cake bar'}.`,build:{n,d,kind:d<=8&&Math.random()<.5?'pie':'bar'},hint:`You need ${n} shaded pieces out of ${d}.`}}},
 {id:'equiv',name:'Equivalent',learn:'Multiply the top and bottom by the <b>same</b> number and the fraction stays the same size.',
  gen(){const d=R(2,6),n=R(1,d-1),k=R(2,4),top=Math.random()<.5;
   return{q:'Fill in the missing number.',vis:`<div class="big">${F(n,d)} = ${top?F('<input class="n small" id="in" inputmode="numeric" aria-label="missing numerator">',d*k):F(n*k,'<input class="n small" id="in" inputmode="numeric" aria-label="missing denominator">')}</div><div class="row">${bar(n,d,240,40)}${bar(n*k,d*k,240,40)}</div>`,
@@ -634,7 +634,9 @@ function drawReport(){const esc=x=>String(x).replace(/[&<>]/g,c=>({'&':'&amp;','
  ${weak.length?`<h3>Worth more practice</h3><p>${weak.map(esc).join(', ')} (below 60% right on the first try).</p>`:''}
  ${tbl('Fractions')}${tbl('Decimals')}${tbl('Bakery')}
  ${rows.length>st.length?`<h3>Not started yet</h3><p class="small">${rows.filter(r=>!r.s.a).map(r=>esc(r.t.name)).join(' · ')}</p>`:''}
- <p class="small">Progress: 15 right answers fill 70% of a station, reaching Master Chef fills the rest. Accuracy counts each problem's first try.</p></div>`;
+ <p class="small">Progress: 15 right answers fill 70% of a station, reaching Master Chef fills the rest. Accuracy counts each problem's first try.</p>
+ <div class="noprint clr"><h3>Start over</h3><p class="small">Clearing progress erases every station, level, mistake and recipe saved on this device. It cannot be undone.</p><span id="clrBox"><button class="ghost" id="clrBtn">Clear progress…</button></span></div></div>`;
+ document.getElementById('clrBtn').addEventListener('click',()=>{const bx=document.getElementById('clrBox');bx.innerHTML='<b>Erase all progress on this device?</b> <button class="go" id="clrYes" style="background:#c0392b">Yes, erase it</button> <button class="ghost" id="clrNo">Cancel</button>';document.getElementById('clrNo').onclick=drawReport;document.getElementById('clrYes').onclick=()=>{for(const k of Object.keys(S))delete S[k];save();drawReport();document.getElementById('clrBox').innerHTML='<b>Progress cleared.</b> Everything starts fresh.'}})
  document.querySelector('#report [data-back]').addEventListener('click',()=>history.length>1?history.back():location.hash='');
  document.getElementById('printBtn').addEventListener('click',()=>{try{window.print()}catch(e){}document.getElementById('printNote').textContent='If no print window opened, press Ctrl+P (or ⌘P).'})}
 function show(v){for(const s of document.querySelectorAll('.view'))s.classList.toggle('on',s.id===v);scrollTo(0,0)}
@@ -675,7 +677,7 @@ function render(){
  if(due>=0){const rv=reviewQ.splice(due,1)[0];P={...rv.P,q:'Quick review! This one tripped you up before. '+rv.P.q};key=rv.key;curSc=rv.sc}
  else{
  const cands=[],keys=new Set();
- while(cands.length<12&&++g<200){const p=cur.gen(),k=keyOf(p);if(seen.includes(k)||keys.has(k))continue;keys.add(k);cands.push([diff(p),p,k])}
+ while(cands.length<20&&++g<300){const p=cur.gen(),k=keyOf(p);if(seen.includes(k)||keys.has(k))continue;keys.add(k);cands.push([diff(p),p,k])}
  if(!cands.length){const p=cur.gen();cands.push([0,p,keyOf(p)])}
  // Pick a problem whose chance of success is close to the target (72%, or 60% after repeated mistakes), with a little randomness.
  const st0=S[cur.id]||(S[cur.id]={r:0,a:0});
@@ -683,8 +685,13 @@ function render(){
  const th=thetaOf(cur.id),tgt=easeOf(cur.id)?.6:.72;
  cands.sort((a,b)=>Math.abs(1/(1+Math.exp(a[0]-th))-tgt)-Math.abs(1/(1+Math.exp(b[0]-th))-tgt));
  const like=likeSc!=null;if(like){const ls=likeSc;cands.sort((a,b)=>Math.abs(a[0]-ls)-Math.abs(b[0]-ls));likeSc=null}
- const pick=cands[like?0:R(0,Math.min(2,cands.length-1))];
- [,P,key]=pick;curSc=pick[0];
+ let pick=cands[like?0:R(0,Math.min(2,cands.length-1))];
+ // Clear rules on top of the rating: after a miss, an easier one; after 3 first-try right in a row, a harder one; otherwise about the same. Same station, so the same skill.
+ const nx=st0.nx,ps=st0.ps;if(!like&&nx&&typeof ps==='number'&&cands.length>1){const m=.2,byS=[...cands].sort((a,b)=>a[0]-b[0]);
+  if(nx==='down'){const e=byS.filter(c=>c[0]<ps-m);pick=e.length?e[e.length-1]:byS[0]}
+  else if(nx==='up'){const h=byS.filter(c=>c[0]>ps+m);pick=h.length?h[0]:byS[byS.length-1]}
+  else{const k=[...cands].sort((a,b)=>Math.abs(a[0]-ps)-Math.abs(b[0]-ps));pick=k[R(0,Math.min(1,k.length-1))]}}
+ [,P,key]=pick;curSc=pick[0];st0.ps=curSc;
  }
  curKey=key;
  seen.push(key);if(seen.length>40)seen.shift();try{localStorage.setItem(K+'r',JSON.stringify(RS))}catch(e){}
@@ -737,7 +744,7 @@ sb.addEventListener('click',()=>{muted=!muted;try{localStorage.setItem(K+'m',mut
 function feedback(ok,msg){if(P&&P.cust&&document.getElementById('cust')){document.getElementById('cust').innerHTML=custSvg(P.cust,ok?'happy':'frown');const cs=document.getElementById('custSay');if(cs)cs.innerHTML=ok?pick(['Thank you! It looks delicious!','Perfect! You\'re the best baker in town!','Yum! Just what I wanted!']):pick(['Hmm, that\'s not quite what I asked for.','Ooh, close! Could you try again?'])}
  if(lvMsg){say('sayP',lvMsg,ok?'wow':'happy');lvMsg='';const fb=document.getElementById('fb');fb.className=ok?'ok pop':'no pop';fb.innerHTML=msg;return}
  if(document.getElementById('sayP'))say('sayP',ok?pick(['Delicious!','Chef\'s kiss!','Bravo!','Yummy work!']):pick(['Hmm, let\'s think…','Almost! Check the hint.','Try another way!']),ok?'wow':'think');const fb=document.getElementById('fb');fb.className=ok?'ok pop':'no pop';fb.innerHTML=msg;void fb.offsetWidth}
-const LVN=['','Apprentice','Baker','Master Chef'],LVD=['','smaller, friendlier numbers','bigger numbers and more pieces','the biggest numbers and trickiest problems'];
+const LVN=['','Apprentice','Baker','Master Chef'],LVX={name:'counting 9 or 10 parts instead of 4',build:'shading 7 of 10 pieces',cutpie:'cutting 12 slices for 3/4',ordCake:'cutting 12 slices for 2/3',compare:'5/8 against 4/6',add:'fractions over 12ths',dadd:'numbers like 4.75 + 2.38',cmpdec:'0.45 against 0.5',round:'rounding 3.46 to the nearest tenth',jugF:'filling to 5/8',equiv:'multiplying by 4 or 5',set:'3/8 of 40'},LVD=['','smaller, friendlier numbers','bigger numbers and more pieces','the biggest numbers and trickiest problems'];
 const left=id=>{const s=S[id]||{};return Math.max(0,GOAL-(s.r||0))};
 const lvOf=id=>(S[id]&&S[id].lv)||1;
 // Station progress (this device): 15 right answers fill 70%, reaching Master Chef fills the other 30%.
@@ -773,6 +780,11 @@ const MIS={
  carry:['Forgot to carry or borrow','If a column adds up to 10 or more, carry 1 to the next column. When taking away, if the top digit is smaller, borrow from the next column.'],
  nocommon:['Added the tops without a common bottom','The pieces are different sizes. Change both fractions to the same bottom first, then add or take away the tops.'],
  partwhole:['Mixed up the part and the whole','Is the number you were given the part or the whole? If it is the part, work backwards to find the whole.'],
+ flipfrac:['Turned the fraction upside down','You put the total on top. The shaded parts go on top, and all the parts go on the bottom.'],
+ partpart:['Compared shaded to unshaded','You counted the shaded parts, but on the bottom you put only the unshaded ones. The bottom counts all the parts, shaded and unshaded.'],
+ countun:['Counted the unshaded parts','You counted the parts that are not shaded. The top number counts the shaded parts.'],
+ miscount:['Miscounted the parts','You counted the shaded parts right, but miscounted all the parts. Count every part, one by one.'],
+ shadeall:['Shaded the whole thing','You shaded all the pieces. Shade only as many as the top number says.'],
  fracdec:['Copied the digits instead of converting','1/4 is not 0.14 or 0.4. Think money: 1/4 of a dollar is 25 cents, so 1/4 = 0.25.']};
 const OOPS={
  cake:['Whoops! That cake came out a bit wonky. Let\'s fix it!','<svg viewBox="0 0 120 90" width="96" aria-hidden="true"><ellipse cx="60" cy="84" rx="46" ry="5" fill="rgba(0,0,0,.12)"/><g transform="rotate(-9 60 70)"><rect x="22" y="52" width="76" height="28" rx="6" fill="#ffb547" stroke="#8a5a2b" stroke-width="3"/><rect x="32" y="30" width="52" height="24" rx="6" fill="#f3b8e0" stroke="#8a5a2b" stroke-width="3"/></g><path d="M74 22q6-14 14-4" fill="none" stroke="#d93a3a" stroke-width="3"/><circle cx="90" cy="18" r="6" fill="#d93a3a"/></svg>'],
@@ -785,7 +797,8 @@ function placeWhy(v){const a=parseFloat(v),b=parseFloat(this.ans);return a&&b&&a
 function lenWhy(v,o){const d=s=>(s.split('.')[1]||'').length;return d(v)>d(o)?'longer':d(v)<d(o)?'shorter':null}
 function score(ok){const rBefore=rCount();const s=S[cur.id]||(S[cur.id]={r:0,a:0});s.a++;s.lv=s.lv||1;
  const th=thetaOf(cur.id),pr=1/(1+Math.exp(curSc-th));s.th=Math.max(-5,Math.min(25,th+stepOf(cur.id)*Math.max(1,3-s.a/10)*((ok?1:0)-pr)));  // bigger steps for the first ~20 answers
- if(ok){s.r++;S._streak=(S._streak||0)+1;s.up=(s.up||0)+1;s.dn=0;if(s.up>=3&&s.lv<3){s.lv++;s.up=0;lvMsg=`Level up! You're a <b>${LVN[s.lv]}</b> now. Trickier ones coming!`}}
+ s.run=ok?(s.run||0)+1:0;s.nx=!ok?'down':s.run%3===0?'up':'same';
+ if(ok){s.r++;S._streak=(S._streak||0)+1;s.up=(s.up||0)+1;s.dn=0;if(s.up>=3&&s.lv<3){s.lv++;s.up=0;lvMsg=`Level up! You're a <b>${LVN[s.lv]}</b> now. Trickier ones coming: ${LVD[s.lv]}${LVX[cur.id]?`, like ${LVX[cur.id]}`:''}.`}}
  else{S._streak=0;s.dn=(s.dn||0)+1;s.up=0;if(s.dn>=2&&s.lv>1){s.lv--;s.dn=0;lvMsg=`Let's practise some easier ones for a bit. You'll be back up soon!`}}
 
  {const nr=RECIPES.filter(rDone);if(nr.length>rBefore){const r=nr[nr.length-1];lvMsg=(lvMsg?lvMsg+'<br>':'')+`New recipe learned! A treat goes in the shop window. <a href="#recipes">See the recipe book</a>`}}
