@@ -157,7 +157,17 @@ header{flex-wrap:wrap}.links{display:flex;gap:6px;flex-wrap:wrap}
 .path li a{display:flex;align-items:center;min-height:44px;padding:6px 14px;border-radius:999px;background:var(--empty);color:var(--ink);text-decoration:none;font-weight:600}
 .path li a::before{content:counter(st)". ";margin-right:4px;color:var(--soft)}.path li.ok a{background:#bff0db;color:#14563f}.path li.next a{background:var(--butter);color:#3a1f17;box-shadow:0 0 0 3px var(--redd)}
 .path li span{font-size:13px;color:var(--redd);font-weight:600}.path li:not(:last-child)::after{content:"→";color:var(--soft);margin-left:2px}
-.sk{margin:0 0 20px}.sk h3{font-size:22px;margin:0 0 2px}.sk h3 small{font-size:14px;color:var(--soft);font-weight:500;margin-left:6px}.sk .pre{margin:0 0 8px;color:var(--soft);font-size:14px}
+.sk{margin:0 0 20px}
+.ghelp{margin:4px 0 12px;color:var(--soft);font-size:17px}
+.gcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.gcard{display:flex;align-items:center;gap:12px;text-align:left;background:var(--card);border:3px solid var(--line);border-radius:20px;padding:14px;cursor:pointer;font-family:inherit;color:var(--ink);box-shadow:0 5px 0 rgba(0,0,0,.08);position:relative}
+.gcard:hover,.gcard:focus-visible{transform:translateY(-2px);border-color:var(--fill)}.gcard.next{border-color:var(--red);box-shadow:0 5px 0 rgba(217,58,58,.25)}
+.gnum{position:absolute;top:-10px;left:-8px;width:30px;height:30px;border-radius:50%;background:#3a1f17;color:#ffd36b;font-weight:700;display:grid;place-items:center;font-size:15px}
+.gicon{flex:none;width:58px;height:58px;border-radius:16px;display:grid;place-items:center;font-size:24px;font-weight:700;background:#fff3d6;color:#8a5a2b}
+.gbody{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.gbody b{font-size:20px;line-height:1.15}.gbody em{font-style:normal;align-self:flex-start;background:var(--red);color:#fff;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:700}
+.gbody .gr{color:var(--soft);font-weight:600}.gdesc{font-size:15px;line-height:1.35}.gbody small{color:var(--soft)}.garrow{flex:none;font-size:34px;color:var(--soft);line-height:1}
+.ghead{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;margin:4px 0 14px}.ghead h3{margin:0;font-size:24px}.ghead h3 small{font-size:15px;color:var(--soft)}.ghead p{margin:4px 0 0}
+.gnext{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px}.sk h3{font-size:22px;margin:0 0 2px}.sk h3 small{font-size:14px;color:var(--soft);font-weight:500;margin-left:6px}.sk .pre{margin:0 0 8px;color:var(--soft);font-size:14px}
 .togo{flex-basis:100%;color:var(--soft)}
 .lvmore{display:contents}.lvbtn{display:none;font:inherit;font-size:14px;font-weight:600;color:var(--redd);background:none;border:2px solid var(--line);border-radius:999px;padding:4px 12px;min-height:40px;cursor:pointer;margin-left:auto}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:14px;padding:0;max-width:none}
@@ -221,7 +231,7 @@ header{flex-wrap:wrap}.links{display:flex;gap:6px;flex-wrap:wrap}
 <main id="practice" class="view">
  <section class="card" id="stage" aria-live="polite"></section>
  <aside class="card side">
-  <button class="ghost" id="backM" style="width:100%;margin-bottom:12px">← All stations</button>
+  <button class="ghost" id="backM" style="width:100%;margin-bottom:12px">← Back to this group</button>
   <div class="chefside"><div id="chefP"></div><div class="bubble" id="sayP"></div></div>
   <h2>Your progress</h2>
   <p style="margin:0 0 10px;color:var(--soft);font-size:15px">First-try right answers fill your progress bars and help you level up. Progress is saved on this device, so it's here next time (but not on other devices).</p>
@@ -556,12 +566,24 @@ const SG={fractions:[
  ['The till','Uses: Decimals add and subtract · Grades 4–5',['ordTill','ordChange'],'Fractions, decimals and money (in Decimals)'],
  ['Customer stories','Word problems with customers · Grades 3–5',['wpFrac','wpFracLeft','wpMoney','wpDec'],'Any skill group above']]};
 const PATH={bakery:['ordCake','ordShare','ordScoop','ordTill','ordScale','ordChange'],fractions:['name','build','equiv','compare','add','mixconv','multw'],decimals:['todec','place','common','cmpdec','dadd','times10']};
+const GDESC={fractions:['Meet fractions: equal parts of pies, bars, jugs and groups.','Fractions that look different but are the same amount, and simplest form.','Which is bigger? Put fractions in order and on a number line.','Add and take away fractions, with the same or different bottoms.','Wholes and parts together, like 2¾ and 11/4.','Groups of fractions, fraction × fraction, and dividing.'],
+ decimals:['Tenths and hundredths on grids, number lines and place value charts.','Halves, quarters and fifths as decimals, plus dollars and cents.','Which decimal is bigger? Spot the traps, then round.','Line up the points to add and take away decimals.','× and ÷ by 10 and 100, then multiply and divide decimals.'],
+ bakery:['Cut cakes and share pies the way customers ask.','Scoop ingredients and double or halve a recipe.','Add up bills and give the right change.','Story problems told by your customers.']};
+let openG=null;
 function drawNav(){const ids=G.find(g=>g[0].toLowerCase()===grp)[1];let ci=0;
  const tile=(id,i)=>{const t=T.find(x=>x.id===id),s=S[id]||{r:0,a:0};return`<button class="tile c${i%6}" data-t="${id}"><span class="g">${GL[id]}</span><span><b>${t.name}</b><br>${pbar(pctOf(id))}<small>${pctOf(id)>=100?'Complete! ★':s.a?`${pctOf(id)}% · Lv ${s.lv||1}`:ADV.has(id)?'Grades 5–6':NEW.has(id)?'Tricky one!':'New!'}${s.a&&pctOf(id)<100?` · ${left(id)} to go`:''}</small></span></button>`};
- const path=PATH[grp],next=path.find(id=>pctOf(id)<50)||path.find(id=>pctOf(id)<100);
- nav.innerHTML=`<div class="path"><h3>Start here</h3><p>New to ${grp}? Follow these in order. Each one builds on the one before.</p><ol>${path.map(id=>{const t=T.find(x=>x.id===id),pc=pctOf(id);return`<li class="${pc>=50?'ok':''}${id===next?' next':''}"><a href="#${id}">${pc>=50?'✓ ':''}${t.name}</a>${id===next?'<span>Next up</span>':''}</li>`}).join('')}</ol></div>`+
- SG[grp].map(([nm,gr,list,pre])=>`<section class="sk"><h3>${nm} <small>${gr}</small></h3>${pre?`<p class="pre">Do first: ${pre}</p>`:''}<div class="tiles">${list.map(id=>tile(id,ci++)).join('')}</div></section>`).join('');
-  const gp=n=>{const ids=G.find(g=>g[0]===n)[1];return Math.round(ids.reduce((a,id)=>a+pctOf(id),0)/ids.length)};
+ const groups=SG[grp],gpct=g=>Math.round(g[2].reduce((a,id)=>a+pctOf(id),0)/g[2].length),gdone=g=>g[2].filter(id=>pctOf(id)>=50).length;
+ const nextG=groups.findIndex(g=>gdone(g)<g[2].length);
+ if(openG==null||!groups[openG]){
+  nav.innerHTML=`<p class="ghelp">Pick a group to see its stations. Go in order if you're new; each group builds on the one before.</p><div class="gcards">${groups.map((g,i)=>{const pc=gpct(g),dn=gdone(g),n=g[2].length,st=i===0&&!dn?'Start here':i===nextG?'Next up':dn===n?'Done ✓':'';
+   return`<button class="gcard c${i%6}${i===nextG?' next':''}" data-t="${grp}-${i}" aria-label="${g[0]}, ${n} stations, ${pc}% done"><span class="gnum">${i+1}</span><span class="gicon" aria-hidden="true">${GL[g[2][0]]||'★'}</span>
+   <span class="gbody"><b>${g[0]}</b>${st?`<em>${st}</em>`:''}<small class="gr">${g[1].replace('Start here · ','')}</small><span class="gdesc">${(GDESC[grp]||[])[i]||''}</span>${pbar(pc)}<small>${n} station${n>1?'s':''} · ${dn} done</small></span><span class="garrow" aria-hidden="true">›</span></button>`}).join('')}</div>`;return}
+ const g=groups[openG],i=openG;
+ nav.innerHTML=`<div class="ghead"><div><h3>${i+1}. ${g[0]} <small>${g[1].replace('Start here · ','')}</small></h3><p>${(GDESC[grp]||[])[i]||''}</p>${g[3]?`<p class="pre">Helps to do first: ${g[3]}</p>`:''}</div></div>
+ <div class="tiles">${g[2].map((id,k)=>tile(id,k)).join('')}</div>
+ <div class="gnext">${i>0?`<button class="ghost" data-t="${grp}-${i-1}">‹ ${groups[i-1][0]}</button>`:'<span></span>'}${i<groups.length-1?`<button class="go" data-t="${grp}-${i+1}">Next group: ${groups[i+1][0]} ›</button>`:''}</div>`;
+}
+function drawPills(){const gp=n=>{const ids=G.find(g=>g[0]===n)[1];return Math.round(ids.reduce((a,id)=>a+pctOf(id),0)/ids.length)};
  document.getElementById('pF').innerHTML=`${G[0][1].length} stations · ${gp('Fractions')}% done`+pbar(gp('Fractions'));document.getElementById('pD').innerHTML=`${G[1][1].length} stations · ${gp('Decimals')}% done`+pbar(gp('Decimals'));document.getElementById('pB').innerHTML=`${G[2][1].length} jobs · ${gp('Bakery')}% done`+pbar(gp('Bakery'))}
 function drawReport(){const esc=x=>String(x).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
  const rows=G.flatMap(([sec,ids])=>ids.map(id=>({id,sec,t:T.find(x=>x.id===id),s:S[id]||{}})));const st=rows.filter(r=>r.s.a);
@@ -585,14 +607,15 @@ function drawReport(){const esc=x=>String(x).replace(/[&<>]/g,c=>({'&':'&amp;','
  document.getElementById('printBtn').addEventListener('click',()=>{try{window.print()}catch(e){}document.getElementById('printNote').textContent='If no print window opened, press Ctrl+P (or ⌘P).'})}
 function show(v){for(const s of document.querySelectorAll('.view'))s.classList.toggle('on',s.id===v);scrollTo(0,0)}
 function route(){const h=location.hash.slice(1);const t=T.find(x=>x.id===h);
- const sec=t?G.find(g=>g[1].includes(t.id))[0].toLowerCase():h;document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href').slice(1)===sec));
+ const gm=h.match(/^(fractions|decimals|bakery)-(\d+)$/),sec=t?G.find(g=>g[1].includes(t.id))[0].toLowerCase():gm?gm[1]:h;document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href').slice(1)===sec));
  if(t){cur=t;grp=G.find(g=>g[1].includes(t.id))[0].toLowerCase();show('practice');render();say('sayP',pick(['Let\'s bake!','You\'ve got this!','Take your time.','Ready, chef?']),'happy')}
  else if(h==='report'){drawReport();show('report')}
  else if(h==='recipes'){drawRecipes();show('recipes')}
 
- else if(h==='fractions'||h==='decimals'||h==='bakery'){grp=h;drawNav();document.getElementById('mTitle').textContent={fractions:'Fractions',decimals:'Decimals',bakery:'Run the bakery'}[h];show('menu');
-  say('sayM',h==='bakery'?'Customers are coming! Cut cakes, scoop recipes and run the till. Every job uses your fraction and decimal skills.':h==='fractions'?'Pick a station! Each one bakes up a different kind of fraction puzzle.':'Decimals are fractions in disguise! Pick a station.','happy')}
- else{drawNav();show('home');drawShop();say('sayH',storyLine(),'happy')}}
+ else if(gm||h==='fractions'||h==='decimals'||h==='bakery'){grp=gm?gm[1]:h;openG=gm?+gm[2]:null;drawNav();drawPills();document.getElementById('mTitle').textContent={fractions:'Fractions',decimals:'Decimals',bakery:'Run the bakery'}[h];show('menu');
+  const gn=openG!=null&&SG[grp][openG]?SG[grp][openG][0]:null;document.querySelector('[data-go]').textContent=gn?'← All groups':'← Home';
+  say('sayM',gn?`Here are the <b>${gn}</b> stations. Tap one to start!`:grp==='bakery'?'Customers are coming! Pick a group of bakery jobs. Every job uses your fraction and decimal skills.':grp==='fractions'?'Pick a group to start. Each one bakes up a different kind of fraction puzzle.':'Decimals are fractions in disguise! Pick a group to start.','happy')}
+ else{drawNav();drawPills();show('home');drawShop();say('sayH',storyLine(),'happy')}}
 function drawSide(){
  const s=S[cur.id]||{r:0,a:0};
  document.getElementById('stats').innerHTML=`<div class="stat"><span>${cur.name}: right</span><b>${s.r} of ${s.a}</b></div><div class="stat"><span>Streak</span><b>${S._streak||0}</b></div>`}
@@ -642,7 +665,7 @@ function render(){
  stage.innerHTML=`<p class="q">${P.q}</p>${body}<div id="fb"></div><details class="tipd"><summary>Tip</summary><div class="learn">${cur.learn}</div></details><div class="lvl" id="lvl"></div><div class="foot"><button class="ghost" id="hint">Hint</button><button class="ghost" id="next">Skip / Next →</button></div>`;
  if(P.build)drawBuild();if(P.line)drawLine();if(P.cut)drawCut();if(P.cup)drawCup();if(P.cust){const cb=document.getElementById('check');if(cb)cb.textContent=P.btn||'Check'}if(P.order)drawSlots();drawLvl();
  const i=document.getElementById('in');if(i){i.focus();for(const el of stage.querySelectorAll('input.n'))el.addEventListener('keydown',e=>{if(e.key==='Enter')check()})}
- drawNav();drawSide();
+ drawNav();drawPills();drawSide();
 }
 function drawCut(){const v=document.getElementById('cv');if(shade.length!==cutN)shade=Array(cutN).fill(false);
  v.innerHTML=pie(0,cutN,230,true,shade);document.getElementById('cn').textContent=`${cutN} slice${cutN>1?'s':''}`;
@@ -730,7 +753,7 @@ function score(ok){const rBefore=rCount();const s=S[cur.id]||(S[cur.id]={r:0,a:0
  else{S._streak=0;s.dn=(s.dn||0)+1;s.up=0;if(s.dn>=2&&s.lv>1){s.lv--;s.dn=0;lvMsg=`Let's practise some easier ones for a bit. You'll be back up soon!`}}
 
  {const nr=RECIPES.filter(rDone);if(nr.length>rBefore){const r=nr[nr.length-1];lvMsg=(lvMsg?lvMsg+'<br>':'')+`New recipe learned! A treat goes in the shop window. <a href="#recipes">See the recipe book</a>`}}
- save();drawNav();drawSide();drawLvl()}
+ save();drawNav();drawPills();drawSide();drawLvl()}
 function drawLvl(){const el=document.getElementById('lvl');if(!el)return;const s=S[cur.id]||{},lv=lvOf(cur.id),need=3-(s.up||0);
  const pc=pctOf(cur.id);el.innerHTML=`<span class="prog">${pbar(pc,1)}<b>${pc>=100?'Station complete!':pc+'% complete'}</b></span><span class="dots">${[1,2,3].map(i=>`<i class="${i<=lv?'on':''}"></i>`).join('')}</span> Level ${lv}: <b>${LVN[lv]}</b><button type="button" class="lvbtn" aria-expanded="${lvOpen}" aria-controls="lvmore">${lvOpen?'Hide details':'Level details'}</button><span id="lvmore" class="lvmore"><small>${lv<3?` · ${need} right in a row to level up to <b>${LVN[lv+1]}</b> (${LVD[lv+1]})`:' · top level: '+LVD[3]}</small><small class="togo">${pc>=100?'Every question here is done. Keep practising for fun!':`${left(cur.id)?left(cur.id)+' more right answer'+(left(cur.id)>1?'s':'')+(lv<3?' and reach Master Chef':'')+' to finish this station':'Reach Master Chef to finish this station'}`}</small></span>`;el.classList.toggle('open',lvOpen)}
 let lvOpen=false;
@@ -847,12 +870,12 @@ stage.addEventListener('keydown',e=>{if(e.target.id==='cup'&&!done){if(e.key==='
 stage.addEventListener('keydown',e=>{if(e.target.id==='ln'&&!done){if(e.key==='ArrowRight'){lineVal=Math.min(LD(),(lineVal??0)+1);drawLine()}if(e.key==='ArrowLeft'){lineVal=Math.max(0,(lineVal??0)-1);drawLine()}if(e.key==='Enter')check()}});
 nav.addEventListener('click',e=>{const b=e.target.closest('button');if(b)location.hash=b.dataset.t});
 document.querySelectorAll('.door').forEach(b=>b.addEventListener('click',()=>location.hash=b.dataset.g));
-document.querySelector('[data-go]').addEventListener('click',()=>location.hash='');
+document.querySelector('[data-go]').addEventListener('click',()=>location.hash=openG!=null&&location.hash.slice(1).startsWith(grp+'-')?grp:'');
 document.getElementById('homeBtn').addEventListener('click',()=>location.hash='');
-document.getElementById('backM').addEventListener('click',()=>location.hash=grp);
+document.getElementById('backM').addEventListener('click',()=>{const i=SG[grp].findIndex(g=>g[2].includes(cur.id));location.hash=i>=0?grp+'-'+i:grp});
 addEventListener('hashchange',route);
 document.getElementById('artB').innerHTML=custSvg({name:'Bea',kind:'bear',col:'#c98a4b'},'happy')+pie(3,4,80);document.getElementById('artF').innerHTML=pie(3,4,90)+pie(5,8,90);document.getElementById('artD').innerHTML=grid100(35).replace('width="200" height="200"','width="90" height="90"')+bar(7,10,120,40);
-document.getElementById('reset').addEventListener('click',e=>{if(e.target.dataset.sure){S={};save();e.target.textContent='Start over';delete e.target.dataset.sure;drawNav();drawSide()}else{e.target.dataset.sure=1;e.target.textContent='Tap again to clear all progress'}});
+document.getElementById('reset').addEventListener('click',e=>{if(e.target.dataset.sure){S={};save();e.target.textContent='Start over';delete e.target.dataset.sure;drawNav();drawPills();drawSide()}else{e.target.dataset.sure=1;e.target.textContent='Tap again to clear all progress'}});
 route();
 if('serviceWorker' in navigator&&location.protocol==='https:'&&location.hostname.endsWith('github.io'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
