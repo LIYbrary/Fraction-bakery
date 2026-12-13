@@ -198,6 +198,7 @@ header{flex-wrap:wrap}.links{display:flex;gap:6px;flex-wrap:wrap}
  .q{font-size:21px}.vis{min-height:120px;margin:4px 0 12px}.big{font-size:34px}
  .sign{margin:30px auto 12px}.shop .doors{padding:12px}.door{padding:18px}}
 @media(prefers-reduced-motion:no-preference){.pop{animation:pop .35s}@keyframes pop{50%{transform:scale(1.06)}}}
+.lx-btn[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -625,7 +626,7 @@ function drawReport(){const esc=x=>String(x).replace(/[&<>]/g,c=>({'&':'&amp;','
  const tbl=sec=>{const rs=st.filter(r=>r.sec===sec);return rs.length?`<h3>${sec}</h3><div class="scroll"><table><thead><tr><th>Station</th><th>Progress</th><th>Level</th><th class="n">Right first try</th><th class="n">Accuracy</th></tr></thead><tbody>${rs.map(r=>`<tr><td>${esc(r.t.name)}</td><td>${pbar(pctOf(r.id))}<small>${pctOf(r.id)}%</small></td><td>${LVN[r.s.lv||1]}</td><td class="n">${r.s.r} of ${r.s.a}</td><td class="n${acc(r)<60?' low':''}">${acc(r)}%</td></tr>`).join('')}</tbody></table></div>`:''};
  const weak=st.filter(r=>r.s.a>=3&&acc(r)<60).map(r=>r.t.name);
  document.getElementById('report').innerHTML=`<div class="rep">
- <div class="noprint row" style="justify-content:space-between"><button class="ghost" data-back>← Back</button><button class="go" id="printBtn">Print report</button></div>
+ <div class="noprint row" style="justify-content:space-between"><button class="ghost" data-back>← Back</button><span><button class="ghost" id="shareBtn">📣 Share progress</button> <button class="go" id="printBtn">Print report</button></span></div>
  <p class="noprint" id="printNote" style="color:var(--soft);font-size:14px;text-align:right;margin:6px 0 0"></p>
  <h2>Fraction Bakery progress report</h2><p class="sub">Made ${new Date().toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'})} from the practice saved on this device.</p>
  <div class="kpi"><div><b>${st.length}</b> of ${rows.length}<span>stations started</span></div><div><b>${done}</b><span>stations complete</span></div><div><b>${A}</b><span>problems answered</span></div><div><b>${A?Math.round(Rt/A*100):0}%</b><span>right on the first try</span></div></div>
@@ -638,6 +639,9 @@ function drawReport(){const esc=x=>String(x).replace(/[&<>]/g,c=>({'&':'&amp;','
  <div class="noprint clr"><h3>Start over</h3><p class="small">Clearing progress erases every station, level, mistake and recipe saved on this device. It cannot be undone.</p><span id="clrBox"><button class="ghost" id="clrBtn">Clear progress…</button></span></div></div>`;
  document.getElementById('clrBtn').addEventListener('click',()=>{const bx=document.getElementById('clrBox');bx.innerHTML='<b>Erase all progress on this device?</b> <button class="go" id="clrYes" style="background:#c0392b">Yes, erase it</button> <button class="ghost" id="clrNo">Cancel</button>';document.getElementById('clrNo').onclick=drawReport;document.getElementById('clrYes').onclick=()=>{for(const k of Object.keys(S))delete S[k];save();drawReport();document.getElementById('clrBox').innerHTML='<b>Progress cleared.</b> Everything starts fresh.'}})
  document.querySelector('#report [data-back]').addEventListener('click',()=>history.length>1?history.back():location.hash='');
+ document.getElementById('shareBtn').addEventListener('click',async()=>{const x=6+Math.floor(Math.random()*4),y=6+Math.floor(Math.random()*4),r=prompt(`Grown-ups: sharing opens another app. What is ${x} × ${y}?`);if(r===null||+r.trim()!==x*y)return;
+  const url=location.origin+location.pathname,text=`I've finished ${done} of ${rows.length} stations in Fraction Bakery and answered ${A} problems. Can you beat it?`;
+  try{if(navigator.share)await navigator.share({title:'Fraction Bakery',text,url});else{await navigator.clipboard.writeText(text+' '+url);document.getElementById('shareBtn').textContent='Copied. Paste it in a message.'}}catch(e){}});
  document.getElementById('printBtn').addEventListener('click',()=>{try{window.print()}catch(e){}document.getElementById('printNote').textContent='If no print window opened, press Ctrl+P (or ⌘P).'})}
 function show(v){for(const s of document.querySelectorAll('.view'))s.classList.toggle('on',s.id===v);scrollTo(0,0)}
 function route(){const h=location.hash.slice(1);const t=T.find(x=>x.id===h);
@@ -942,5 +946,22 @@ route();
 if('serviceWorker' in navigator&&location.protocol==='https:'&&location.hostname.endsWith('github.io'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
+<script>try{if(document.referrer.startsWith('android-app://')||/[?&]liy-play=1/.test(location.search))localStorage.setItem('liy-play-app','1')}catch(e){}
+window.LIY_EXTRAS={pkg:'io.github.liybrary.fractionbakery',feedback:'https://github.com/LIYbrary/Fraction-bakery/issues/new',prefixes:['fracbakery'],
+  isHome:()=>document.getElementById('home').classList.contains('on'),
+  back:()=>false,
+  mount:el=>{el.style.maxWidth='900px';el.style.margin='18px auto';document.getElementById('home').append(el)},
+  steps:[
+    {title:'Welcome to Fraction Bakery!',text:'A quick tour of the bakery. You can replay it any time from the For grown-ups card at the bottom.'},
+    {sel:'#startcta .startbtn',title:'Start here',text:'Not sure where to begin? This button picks the next station on the guided path.'},
+    {sel:'.doors',title:'Three counters',text:'Fractions, Decimals, and Run the bakery with customers and word problems. Each opens a few groups of stations.'},
+    {sel:'header .links',title:'Get around',text:'Jump to any area, the Recipe book that fills in as skills improve, or the Report for grown-ups.'},
+    {sel:'#lx-card',title:'For grown-ups',text:'Tips, this tour, feedback and a backup to move progress to another device.'}],
+  tips:['Tap the hint button more than once: the first hint is a reminder, the next a clue, the last shows how.',
+    'After a miss the next problem is a little easier; after three right in a row it gets harder.',
+    'The Report lists the most common mistakes and which station practises each one.',
+    'Ten minutes a day works better than one long session a week.',
+    'Progress is saved on this device only. Use Save a backup to move it to another device.']};</script>
+<script src="extras.js"></script>
 </body>
 </html>
