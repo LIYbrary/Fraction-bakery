@@ -41,14 +41,14 @@
 
   /* ---------- walkthrough ---------- */
   let tourEl = null;
-  function tour() {
+  function tour(list) {
     endTour();
     tourEl = document.createElement('div');
     tourEl.className = 'lx-tour';
     tourEl.innerHTML = '<div class="lx-hole"></div><div class="lx-tip" role="dialog" aria-modal="true" aria-labelledby="lx-tt"><h3 id="lx-tt"></h3><p></p><div class="lx-row"><button type="button" class="lx-btn" data-skip>Skip</button><span class="lx-n"></span><span class="lx-row"><button type="button" class="lx-btn" data-back>Back</button><button type="button" class="lx-btn go" data-next>Next</button></span></div></div>';
     document.body.append(tourEl);
     let i = 0;
-    const steps = C.steps, hole = tourEl.querySelector('.lx-hole'), tip = tourEl.querySelector('.lx-tip');
+    const steps = Array.isArray(list) ? list : C.steps, hole = tourEl.querySelector('.lx-hole'), tip = tourEl.querySelector('.lx-tip');
     const show = () => {
       const s = steps[i], el = s.sel && document.querySelector(s.sel);
       tip.querySelector('h3').textContent = s.title;
@@ -168,5 +168,5 @@
   }
 
   window.LIY_TOUR = tour;
-  if (get(TOURED) !== '1' && C.isHome()) setTimeout(tour, 500);
+  if (get(TOURED) !== '1' && C.isHome()) setTimeout(() => tour(C.introSteps), 500);
 })();
