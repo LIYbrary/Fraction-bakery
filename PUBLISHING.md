@@ -18,7 +18,7 @@ The app is a PWA at https://liybrary.github.io/Fraction-bakery/. Both store pack
    - Privacy policy: https://liybrary.github.io/Fraction-bakery/privacy.html
    - Data safety: no data collected or shared.
    - Ads: no ads.
-   - Target audience: ages 5–8 and 9–12. This puts the app under the Families policy: no ads, no analytics, nothing collected (already true). Google Fonts is the only outside request; it sends no personal data.
+   - Target audience: ages 6–8 and 9–12 (grades 3–6 are roughly ages 8–12; do not tick 5 and under). This puts the app under the Families policy: no ads, no analytics, nothing collected (already true). Google Fonts is the only outside request; it sends no personal data.
    - Content rating questionnaire: Education category, no violence, no user interaction, no purchases. Expect "Everyone" / PEGI 3.
    - Store listing: paste from `STORE_LISTING.md`. Icon: `icons/icon-512.png`.
    - Feature graphic: `icons/feature-graphic-1024x500.png`. At least 2 phone screenshots: still to make (see "Still needed").
